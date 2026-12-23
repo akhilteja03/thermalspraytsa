@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermal Spray Association (TSA) | Connecting Knowledge, Research and Industry</title>
+  <meta name="description" content="An independent global platform dedicated to thermal spray technologies, advanced coatings, surface engineering, research and industrial innovation." />
+  <meta property="og:title" content="Thermal Spray Association (TSA)" />
+  <meta property="og:description" content="Connecting Knowledge, Research and Industry in thermal spray technology and surface engineering." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.thermalsprayassociation.com" />
+
+  <!-- Google Fonts: IBM Plex Sans (Editorial / Technical UI) & IBM Plex Mono (Specs / Chemistry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM — SWISS / METALLURGICAL ENGINEERING PALETTE
+       ========================================================================== */
+    :root {
+      --slate-950: #0B1220;
+      --slate-900: #111B2B;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #DDE3EB;
+      --slate-100: #EEF2F6;
+      --slate-50:  #F7F9FB;
+
+      --steel-blue: #1B4B7A;
+      --steel-blue-hover: #13375B;
+      --steel-blue-soft: rgba(27, 75, 122, 0.08);
+
+      --copper: #B85220;
+      --copper-hover: #9A4218;
+      --copper-soft: rgba(184, 82, 32, 0.09);
+
+      --bg-white: #FFFFFF;
+      --bg-canvas: #F7F9FB;
+      --text-primary: #0F172A;
+      --text-body: #334155;
+      --text-muted: #5B6778;
+      --border: #DDE3EB;
+      --border-strong: #C5CFD9;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 22px 48px rgba(15, 23, 42, 0.16);
+
+      --radius-sm: 5px;
+      --radius: 8px;
+      --radius-lg: 10px;
+
+      /* Natural physics-inspired motion curves */
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-press: cubic-bezier(0.4, 0, 0.2, 1);
+      --transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --nav-min-height: 74px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-body);
+      background-color: var(--bg-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      line-height: 1.24;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    img { max-width: 100%; display: block; object-fit: cover; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    :focus-visible { outline: 2px solid var(--steel-blue); outline-offset: 2px; }
+
+    /* ==========================================================================
+       1B. REALISTIC & NATURAL TACTILE HAPTICS (CURSOR + PRESS PHYSICS)
+       ========================================================================== */
+    .tactile {
+      -webkit-tap-highlight-color: transparent;
+      will-change: transform, box-shadow;
+      transition:
+        transform 0.24s var(--ease-spring),
+        background-color 0.22s var(--ease-spring),
+        border-color 0.22s var(--ease-spring),
+        box-shadow 0.26s var(--ease-spring),
+        color 0.2s var(--ease-spring);
+    }
+    .tactile:active {
+      transform: translateY(1px) scale(0.982) !important;
+      transition-duration: 0.08s;
+      transition-timing-function: var(--ease-press);
+    }
+
+    .haptic-surface { position: relative; overflow: hidden; }
+    .haptic-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(27, 75, 122, 0.075),
+        rgba(184, 82, 32, 0.04) 40%,
+        transparent 70%
+      );
+      transition: opacity 0.3s var(--ease-spring);
+      z-index: 1;
+    }
+    .haptic-surface:hover::before { opacity: 1; }
+    .haptic-surface > * { position: relative; z-index: 2; }
+
+    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 1.75rem; }
+    .section { padding: 4.75rem 0; }
+    .section-light { background-color: var(--bg-canvas); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .section-header { max-width: 720px; margin-bottom: 2.75rem; }
+    .section-header.center { margin-left: auto; margin-right: auto; text-align: center; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--copper); margin-bottom: 0.65rem;
+    }
+    .section-title { font-size: clamp(1.7rem, 2.8vw, 2.25rem); margin-bottom: 0.75rem; font-weight: 700; }
+    .section-subtitle { font-size: 1rem; color: var(--text-muted); line-height: 1.68; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--copper); z-index: 1200; transition: width 0.08s linear;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.76rem 1.45rem; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.89rem;
+      white-space: nowrap; letter-spacing: 0.005em; position: relative;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16); }
+    .btn-primary {
+      background-color: var(--steel-blue); color: #FFFFFF;
+      border: 1px solid var(--steel-blue); box-shadow: var(--shadow-xs);
+    }
+    .btn-primary:hover { background-color: var(--steel-blue-hover); border-color: var(--steel-blue-hover); }
+    .btn-copper {
+      background-color: var(--copper); color: #FFFFFF;
+      border: 1px solid var(--copper); box-shadow: 0 2px 10px rgba(184, 82, 32, 0.22);
+    }
+    .btn-copper:hover {
+      background-color: var(--copper-hover); border-color: var(--copper-hover);
+      box-shadow: 0 10px 24px rgba(184, 82, 32, 0.34);
+    }
+    .btn-outline { border: 1px solid rgba(255, 255, 255, 0.42); color: #FFFFFF; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(6px); }
+    .btn-outline:hover { background-color: #FFFFFF; color: var(--slate-900); border-color: #FFFFFF; }
+    .btn-outline-dark { border: 1px solid var(--border-strong); color: var(--text-primary); background: #FFFFFF; }
+    .btn-outline-dark:hover { border-color: var(--steel-blue); color: var(--steel-blue); background: var(--slate-50); box-shadow: var(--shadow-sm); }
+    .btn-sm { padding: 0.52rem 1.05rem; font-size: 0.82rem; }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
+      background-color: rgba(11, 18, 32, 0.94);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: var(--nav-min-height); padding: 0.65rem 0;
+      transition: box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .site-header.scrolled { box-shadow: 0 10px 28px rgba(7, 13, 23, 0.38); background-color: rgba(11, 18, 32, 0.98); }
+
+    .nav-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 46px; }
+    .brand { display: inline-flex; align-items: center; gap: 0.8rem; color: #FFFFFF; flex-shrink: 0; }
+    .brand:hover .brand-mark { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.38); box-shadow: 0 4px 12px rgba(27, 75, 122, 0.35); }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      background: var(--steel-blue); border: 1px solid rgba(255, 255, 255, 0.18);
+      display: grid; place-items: center; font-family: var(--font-mono);
+      font-weight: 600; font-size: 0.88rem; color: #FFFFFF; letter-spacing: 0.04em;
+      flex-shrink: 0; position: relative; transition: var(--transition);
+    }
+    .brand-mark::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--copper); border-radius: 0 0 4px 4px;
+    }
+    .brand-text { display: flex; flex-direction: column; gap: 0.12rem; line-height: 1.2; }
+    .brand-name { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; white-space: nowrap; color: #FFFFFF; }
+    .brand-tag { font-family: var(--font-mono); font-size: 0.64rem; color: #94A3B8; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+
+    .nav-menu { display: flex; align-items: center; gap: 0.15rem; flex-wrap: nowrap; }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: flex; align-items: center; gap: 0.28rem; color: #CBD5E1;
+      font-size: 0.83rem; font-weight: 500; padding: 0.5rem 0.62rem;
+      border-radius: var(--radius-sm); white-space: nowrap;
+    }
+    .nav-link .caret {
+      display: inline-block; font-size: 0.72rem; opacity: 0.75;
+      transition: transform 0.24s var(--ease-spring), opacity 0.2s ease;
+    }
+    .nav-item:hover > .nav-link .caret { transform: rotate(180deg); opacity: 1; }
+    .nav-link:hover, .nav-link.active { color: #FFFFFF; background: rgba(255, 255, 255, 0.09); }
+    .nav-link.active { box-shadow: inset 0 -2px 0 var(--copper); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+
+    .dropdown {
+      position: absolute; top: calc(100% + 8px); left: 0; min-width: 265px;
+      background-color: #FFFFFF; border-radius: var(--radius); box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border); padding: 0.45rem;
+      opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.985);
+      transform-origin: top left;
+      transition: opacity 0.22s var(--ease-spring), transform 0.26s var(--ease-spring), visibility 0.22s;
+      z-index: 100;
+    }
+    .dropdown::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    .dropdown a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.54rem 0.9rem; font-size: 0.83rem; border-radius: var(--radius-sm);
+      color: var(--text-body); font-weight: 500; position: relative;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.2s var(--ease-spring);
+    }
+    .dropdown a::before {
+      content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 2.5px;
+      border-radius: 2px; background: var(--copper); opacity: 0; transform: scaleY(0.4);
+      transition: opacity 0.2s ease, transform 0.22s var(--ease-spring);
+    }
+    .dropdown a:hover { background-color: var(--slate-50); color: var(--steel-blue); transform: translateX(3px); }
+    .dropdown a:hover::before { opacity: 1; transform: scaleY(1); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0; }
+    .mobile-toggle { display: none; color: #FFFFFF; font-size: 1.45rem; padding: 0.35rem 0.55rem; border-radius: var(--radius-sm); }
+    .mobile-toggle:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* ==========================================================================
+       3. PAGE VIEW SYSTEM
+       ========================================================================== */
+    .page-view { display: none; animation: fadeIn 0.26s var(--ease-spring); }
+    .page-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==========================================================================
+       4. HERO SECTION — LIVE THERMAL SPRAY GUN SCHEMATIC & PARTICLE PLUME
+       ========================================================================== */
+    .hero {
+      position: relative; min-height: 78vh; display: flex; align-items: center;
+      background:
+        radial-gradient(ellipse at 72% 50%, rgba(27, 75, 122, 0.24) 0%, transparent 56%),
+        radial-gradient(ellipse at 85% 52%, rgba(184, 82, 32, 0.14) 0%, transparent 44%),
+        linear-gradient(108deg, #070D17 0%, #0D1727 52%, #13243B 100%);
+      color: #FFFFFF; padding: 5.25rem 0;
+      border-bottom: 3px solid var(--copper);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.95) 65%, rgba(0,0,0,0.5) 100%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: linear-gradient(95deg, rgba(7, 13, 23, 0.90) 0%, rgba(11, 18, 32, 0.72) 42%, rgba(11, 18, 32, 0.12) 76%, rgba(7, 13, 23, 0.35) 100%);
+    }
+    .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+    .hero .container { position: relative; z-index: 3; }
+    .hero-content { max-width: 680px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #E2E8F0; border-left: 2.5px solid var(--copper);
+      padding-left: 0.75rem; margin-bottom: 1.35rem;
+    }
+    .hero h1 {
+      color: #FFFFFF; font-size: clamp(2.25rem, 4.6vw, 3.55rem);
+      font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.75rem;
+      text-shadow: 0 4px 24px rgba(7, 13, 23, 0.55);
+    }
+    .hero-tagline { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 500; color: #CBD5E1; margin-bottom: 1.25rem; }
+    .hero-desc { font-size: 1.02rem; color: #94A3B8; max-width: 610px; margin-bottom: 2.2rem; line-height: 1.72; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.75rem; }
+    .hero-pillars {
+      display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono); font-size: 0.76rem;
+      color: #94A3B8; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       4B. COMING SOON — NIGHT SKY & SHOOTING STARS
+       ========================================================================== */
+    .night-coming-soon {
+      position: relative; min-height: calc(100vh - var(--nav-min-height));
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(184, 82, 32, 0.10) 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 75%, rgba(27, 75, 122, 0.25) 0%, transparent 50%),
+        linear-gradient(180deg, #070D17 0%, #0F172A 55%, #162235 100%);
+      padding: 4.5rem 1.5rem; color: #FFFFFF;
+    }
+    .stars-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .star {
+      position: absolute; border-radius: 50%; background: #FFFFFF; opacity: 0.55;
+      animation: twinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+    @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.85); } 50% { opacity: 0.9; transform: scale(1.2); } }
+    .shooting-star {
+      position: absolute; top: var(--start-top, 10%); left: var(--start-left, 80%);
+      width: 150px; height: 1.5px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(203, 213, 225, 0.65) 65%, #FFFFFF 100%);
+      border-radius: 999px; filter: drop-shadow(0 0 5px rgba(184, 82, 32, 0.55));
+      opacity: 0; transform: rotate(215deg) translateX(0);
+      animation: shoot var(--shoot-dur, 6s) linear infinite; animation-delay: var(--shoot-delay, 0s);
+    }
+    .shooting-star::after {
+      content: ''; position: absolute; right: 0; top: 50%; width: 4px; height: 4px;
+      border-radius: 50%; background: #FFFFFF; transform: translateY(-50%);
+    }
+    @keyframes shoot {
+      0% { opacity: 0; transform: rotate(215deg) translateX(0); }
+      5% { opacity: 1; }
+      22% { opacity: 0; transform: rotate(215deg) translateX(-680px); }
+      100% { opacity: 0; transform: rotate(215deg) translateX(-680px); }
+    }
+    .coming-soon-card {
+      position: relative; z-index: 2; max-width: 640px; width: 100%;
+      padding: 3.25rem 2.5rem; border-radius: var(--radius-lg); background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .coming-soon-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.32rem 0.9rem;
+      border-radius: 4px; background: rgba(184, 82, 32, 0.16);
+      border: 1px solid rgba(184, 82, 32, 0.45); color: #FDBA74;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.35rem;
+    }
+    .coming-soon-pill .pulse-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #FB923C;
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .coming-soon-card h1 { color: #FFFFFF; font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 700; margin-bottom: 0.85rem; }
+    .coming-soon-card .cs-sub { color: #CBD5E1; font-size: 1rem; line-height: 1.7; max-width: 500px; margin: 0 auto 2rem; }
+    .coming-soon-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
+
+    /* ==========================================================================
+       5. GRIDS, CARDS, TECHNICAL GUIDES & MATERIALS
+       ========================================================================== */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.35rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+
+    .spec-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem; margin-bottom: 2.25rem;
+    }
+    .spec-card {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-top: 2px solid var(--steel-blue); border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem; transition: var(--transition);
+    }
+    .spec-card:hover { transform: translateY(-2px); border-top-color: var(--copper); box-shadow: var(--shadow-sm); background: #FFFFFF; }
+    .spec-label {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.25rem;
+    }
+    .spec-val { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+
+    .info-callout {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-left: 3.5px solid var(--steel-blue); border-radius: var(--radius);
+      padding: 1.6rem 1.85rem; margin-bottom: 2rem;
+    }
+    .info-callout h3 { margin-bottom: 0.55rem; font-size: 1.15rem; }
+    .info-callout p { color: var(--text-body); font-size: 0.95rem; line-height: 1.72; }
+
+    .ecosystem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.95rem; margin-top: 2rem; }
+    .ecosystem-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-left: 3px solid var(--steel-blue);
+      padding: 1.1rem 1.25rem; border-radius: var(--radius-sm); font-weight: 600;
+      color: var(--text-primary); font-size: 0.92rem; transition: var(--transition);
+    }
+    .ecosystem-card:hover { border-left-color: var(--copper); border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+    .mat-tabs {
+      display: inline-flex; flex-wrap: wrap; background: var(--slate-100); padding: 0.3rem;
+      border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 2rem; gap: 0.25rem;
+    }
+    .mat-tab {
+      padding: 0.58rem 1.2rem; border-radius: var(--radius-sm);
+      font-size: 0.88rem; font-weight: 600; color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .mat-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.55); }
+    .mat-tab.active { background: #FFFFFF; color: var(--text-primary); box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+    .mat-tab .tab-count {
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 0.1rem 0.45rem;
+      border-radius: 4px; background: var(--slate-100); color: var(--steel-blue);
+    }
+    .mat-panel { display: none; animation: fadeIn 0.24s var(--ease-spring); }
+    .mat-panel.active { display: block; }
+
+    .card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; transition: var(--transition);
+    }
+    .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .card-img { height: 185px; width: 100%; background-color: var(--slate-800); position: relative; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; transition: transform 0.55s var(--ease-spring); }
+    .card:hover .card-img img { transform: scale(1.05); }
+    .card-badge {
+      position: absolute; top: 0.75rem; left: 0.75rem; background: rgba(15, 23, 42, 0.9);
+      color: #FFFFFF; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 0.24rem 0.55rem; border-radius: 3px;
+    }
+    .card-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
+    .card-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); margin-bottom: 0.45rem; display: flex; gap: 0.6rem; align-items: center; }
+    .card-title { font-size: 1.06rem; margin-bottom: 0.55rem; color: var(--text-primary); font-weight: 600; transition: color 0.2s ease; }
+    .card:hover .card-title { color: var(--steel-blue); }
+    .card-text { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 1.15rem; flex: 1; line-height: 1.6; }
+    .card-link { font-size: 0.84rem; font-weight: 600; color: var(--steel-blue); display: inline-flex; align-items: center; gap: 0.35rem; margin-top: auto; }
+    .card:hover .card-link { color: var(--copper); gap: 0.6rem; }
+
+    .materials-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.9rem; margin-bottom: 1.75rem; }
+    .stat-tile { background: var(--bg-canvas); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; transition: var(--transition); }
+    .stat-tile:hover { border-color: var(--border-strong); background: #FFFFFF; box-shadow: var(--shadow-xs); }
+    .stat-tile .stat-num { font-family: var(--font-mono); font-size: 1.55rem; font-weight: 600; color: var(--text-primary); line-height: 1.15; }
+    .stat-tile .stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.25rem; }
+
+    .material-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.35rem; border-top: 2.5px solid var(--slate-800);
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .material-card.wire-card { border-top-color: var(--steel-blue); }
+    .material-card.cored-card { border-top-color: var(--copper); }
+    .material-card.clickable { cursor: pointer; }
+    .material-card:hover { border-color: var(--border-strong); border-top-color: var(--copper); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .material-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .material-index {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--steel-blue);
+      background: var(--steel-blue-soft); padding: 0.16rem 0.5rem; border-radius: 4px;
+    }
+    .material-index.wire { color: var(--steel-blue); background: var(--steel-blue-soft); }
+    .material-index.cored { color: var(--copper); background: var(--copper-soft); }
+    .material-card h3 { font-size: 1rem; color: var(--text-primary); transition: color 0.2s ease; }
+    .material-card:hover h3 { color: var(--steel-blue); }
+    .material-comp { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; flex: 1; }
+
+    .process-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem; }
+    .process-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; padding: 0.18rem 0.48rem;
+      border-radius: 3px; background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--border);
+    }
+    .process-tag.hvof { background: #FEF3EC; color: #9A4218; border-color: #F5D0B9; }
+    .process-tag.hvolf { background: #F4EFFA; color: #5B21B6; border-color: #DDD6FE; }
+    .process-tag.plasma { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+    .process-tag.arc { background: #ECFEFF; color: #155E75; border-color: #A5F3FC; }
+    .process-tag.flame { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+    .process-tag.hardness { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+
+    .kb-reference-panel {
+      background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem; margin-bottom: 1.5rem;
+    }
+    .kb-ref-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .kb-ref-header h2 { font-size: 1.55rem; margin-bottom: 0.35rem; }
+    .kb-ref-header p { color: var(--text-muted); max-width: 720px; font-size: 0.94rem; }
+
+    .kb-class-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem;
+      border-top: 2.5px solid var(--steel-blue); transition: var(--transition);
+    }
+    .kb-class-card:hover { border-color: var(--border-strong); border-top-color: var(--copper); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .kb-class-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--copper);
+      text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+    }
+    .kb-class-card h3 { font-size: 1.08rem; color: var(--text-primary); }
+    .kb-class-card p { font-size: 0.88rem; color: var(--text-body); line-height: 1.62; }
+    .kb-spec-row {
+      margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--slate-100);
+      font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .kb-spec-row strong { color: var(--text-primary); font-weight: 600; }
+
+    .kb-list-box {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .kb-list-box h3 { font-size: 1.12rem; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
+    .kb-bullet-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; }
+    .kb-bullet-item {
+      background: var(--bg-canvas); border: 1px solid var(--border); border-left: 2.5px solid var(--copper);
+      border-radius: var(--radius-sm); padding: 0.9rem 1rem; font-size: 0.88rem; color: var(--text-body);
+      transition: var(--transition);
+    }
+    .kb-bullet-item:hover { background: #FFFFFF; box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+    .kb-bullet-item strong { display: block; color: var(--text-primary); margin-bottom: 0.2rem; font-size: 0.9rem; }
+
+    .kb-table-wrap { overflow-x: auto; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 1.5rem; }
+    .kb-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+    .kb-table th {
+      background: var(--slate-100); color: var(--text-primary); font-family: var(--font-mono);
+      font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 0.85rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    .kb-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--slate-100); color: var(--text-body); vertical-align: top; transition: background-color 0.16s ease; }
+    .kb-table tbody tr:hover td { background-color: var(--slate-50); }
+    .kb-table tr:last-child td { border-bottom: none; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(11, 18, 32, 0.65); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem; z-index: 3000;
+      opacity: 0; visibility: hidden; transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .modal-card {
+      background: #FFFFFF; width: 100%; max-width: 560px; border-radius: var(--radius-lg); padding: 2rem;
+      box-shadow: var(--shadow-lg); border-top: 3.5px solid var(--steel-blue);
+      transform: translateY(12px) scale(0.985); transition: transform 0.26s var(--ease-spring); position: relative;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-overlay.open .modal-card { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem; width: 32px; height: 32px; border-radius: var(--radius-sm);
+      background: var(--slate-100); color: var(--text-primary); font-size: 1.15rem; display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { background: var(--slate-900); color: #FFFFFF; transform: rotate(90deg); }
+    .modal-detail-box { background: var(--bg-canvas); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem 1.1rem; margin: 0.8rem 0; }
+    .modal-detail-label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 600; margin-bottom: 0.28rem; }
+    .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+    .faq-item { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
+    .faq-item:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .faq-item.open { border-color: var(--steel-blue); box-shadow: var(--shadow-sm); }
+    .faq-question {
+      width: 100%; text-align: left; padding: 1.15rem 1.4rem; display: flex; align-items: center;
+      justify-content: space-between; gap: 1rem; font-size: 0.98rem; font-weight: 600; color: var(--text-primary);
+    }
+    .faq-question:hover { color: var(--steel-blue); }
+    .faq-icon {
+      width: 26px; height: 26px; border-radius: 4px; background: var(--slate-100);
+      color: var(--text-primary); display: grid; place-items: center; font-size: 1rem;
+      flex-shrink: 0; transition: var(--transition);
+    }
+    .faq-item.open .faq-icon { background: var(--steel-blue); color: #FFFFFF; transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s var(--ease-spring), padding 0.3s var(--ease-spring); padding: 0 1.4rem; color: var(--text-muted); font-size: 0.93rem; line-height: 1.7; }
+    .faq-item.open .faq-answer { max-height: 360px; padding: 0 1.4rem 1.3rem; }
+
+    .app-card {
+      position: relative; height: 245px; border-radius: var(--radius); overflow: hidden;
+      background-color: var(--slate-900); display: flex; align-items: flex-end;
+      border: 1px solid var(--border); transition: var(--transition);
+    }
+    .app-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--copper); }
+    .app-card.highlighted { box-shadow: 0 0 0 3px var(--copper), var(--shadow-lg); transform: translateY(-4px); }
+    .app-card img { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 0.6s var(--ease-spring); }
+    .app-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11, 18, 32, 0.94) 14%, rgba(11, 18, 32, 0.22) 100%); transition: opacity 0.3s ease; }
+    .app-card:hover img { transform: scale(1.07); }
+    .app-card-content { position: relative; z-index: 2; padding: 1.25rem; color: #FFFFFF; transition: transform 0.26s var(--ease-spring); }
+    .app-card:hover .app-card-content { transform: translateY(-3px); }
+    .app-card-content h3 { color: #FFFFFF; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .app-card-content p { font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
+
+    .newsletter { background-color: var(--bg-canvas); border-top: 1px solid var(--border); }
+    .newsletter-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+    .newsletter-form { display: flex; gap: 0.65rem; max-width: 520px; margin: 1.65rem auto 0; }
+    .newsletter-form input {
+      flex: 1; padding: 0.78rem 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      font-size: 0.92rem; font-family: inherit; outline: none; background: #FFFFFF; transition: var(--transition);
+    }
+    .newsletter-form input:focus { border-color: var(--steel-blue); box-shadow: 0 0 0 3px var(--steel-blue-soft); }
+
+    /* ==========================================================================
+       6. SUB-PAGE BANNERS, FILTERS & CONTACT
+       ========================================================================== */
+    .page-banner {
+      background: linear-gradient(105deg, var(--slate-950) 0%, var(--slate-900) 65%, #192B42 100%);
+      color: #FFFFFF; padding: 3.75rem 0 3.25rem; border-bottom: 3px solid var(--copper);
+    }
+    .page-banner h1 { color: #FFFFFF; font-size: clamp(1.85rem, 3.3vw, 2.55rem); margin-bottom: 0.6rem; }
+    .page-banner p { color: #CBD5E1; max-width: 760px; font-size: 0.98rem; line-height: 1.65; }
+    .breadcrumb { font-family: var(--font-mono); font-size: 0.75rem; color: #94A3B8; margin-bottom: 0.9rem; }
+    .breadcrumb a:hover { color: #FFFFFF; }
+
+    .hub-controls { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 1.35rem; }
+    .search-box {
+      width: 100%; max-width: 440px; padding: 0.72rem 1rem; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); font-size: 0.9rem; outline: none; background: #FFFFFF; transition: var(--transition);
+    }
+    .search-box:focus { border-color: var(--steel-blue); box-shadow: 0 0 0 3px var(--steel-blue-soft); }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 2rem; }
+    .pill {
+      padding: 0.46rem 0.95rem; border-radius: var(--radius-sm); font-size: 0.81rem; font-weight: 500;
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--text-body);
+    }
+    .pill:hover { border-color: var(--steel-blue); color: var(--steel-blue); transform: translateY(-1px); box-shadow: var(--shadow-xs); }
+    .pill.active { background: var(--slate-900); color: #FFFFFF; border-color: var(--slate-900); box-shadow: var(--shadow-sm); }
+    .pill.featured-pill { border-color: rgba(184, 82, 32, 0.35); }
+    .pill.featured-pill.active { background: var(--steel-blue); border-color: var(--steel-blue); }
+
+    .tech-detail-grid { display: grid; grid-template-columns: 250px 1fr; gap: 2.5rem; align-items: start; }
+    .tech-toc { position: sticky; top: calc(var(--nav-min-height) + 1.5rem); background: var(--bg-canvas); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .tech-toc h4 { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.8rem; color: var(--text-muted); }
+    .tech-toc a { display: block; font-size: 0.83rem; padding: 0.38rem 0; color: var(--text-body); border-bottom: 1px solid var(--slate-100); }
+    .tech-toc a:hover { color: var(--steel-blue); transform: translateX(3px); }
+    .tech-section-block { margin-bottom: 2rem; padding-bottom: 1.65rem; border-bottom: 1px solid var(--border); }
+    .tech-section-block h2 { font-size: 1.25rem; margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.55rem; }
+    .tech-num { font-family: var(--font-mono); color: var(--copper); font-weight: 600; font-size: 1.05rem; }
+
+    .contact-card-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      background: #FFFFFF; border: 1px solid var(--border); border-left: 3px solid var(--steel-blue);
+      padding: 1rem 1.2rem; border-radius: var(--radius-sm); margin-bottom: 0.85rem; transition: var(--transition);
+    }
+    .contact-card-link:hover { border-left-color: var(--copper); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .contact-card-label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); display: block; margin-bottom: 0.15rem; }
+    .contact-card-val { font-weight: 600; color: var(--text-primary); font-size: 0.92rem; word-break: break-all; }
+
+    .contact-form { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.72rem 0.9rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      font-family: inherit; font-size: 0.9rem; transition: var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--steel-blue); box-shadow: 0 0 0 3px var(--steel-blue-soft); outline: none;
+    }
+
+    /* ==========================================================================
+       7. FOOTER
+       ========================================================================== */
+    .site-footer { background-color: var(--slate-950); color: #94A3B8; padding: 4.25rem 0 2rem; font-size: 0.86rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.15fr; gap: 2.5rem; padding-bottom: 2.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); align-items: start; }
+    .footer-brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.15rem; }
+    .footer-brand-desc { color: #94A3B8; line-height: 1.68; max-width: 340px; }
+    .footer-col h4 { color: #FFFFFF; font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.1rem; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul a { display: inline-block; }
+    .footer-col ul a:hover { color: #FFFFFF; transform: translateX(3px); }
+    .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.6rem; font-size: 0.8rem; color: #64748B; }
+
+    .toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--slate-900); color: #FFFFFF;
+      padding: 0.85rem 1.3rem; border-radius: var(--radius-sm); border-left: 3px solid var(--copper);
+      box-shadow: var(--shadow-lg); font-size: 0.86rem; opacity: 0; transform: translateY(14px);
+      pointer-events: none; transition: var(--transition); z-index: 4000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       8. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 1220px) {
+      .nav-menu {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--slate-900); flex-direction: column; align-items: stretch;
+        padding: 1rem 1.5rem 2rem; border-bottom: 2px solid var(--copper);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        max-height: calc(100vh - var(--nav-min-height)); overflow-y: auto;
+      }
+      .nav-menu.open { display: flex; }
+      .dropdown {
+        position: static; opacity: 1; visibility: visible; transform: none;
+        background: rgba(255, 255, 255, 0.04); border: none; box-shadow: none; margin: 0.2rem 0 0.5rem 1rem;
+      }
+      .dropdown::before { display: none; }
+      .dropdown a { color: #CBD5E1; }
+      .dropdown a:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+      .mobile-toggle { display: block; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .tech-detail-grid, .footer-grid, .modal-grid-2 { grid-template-columns: 1fr; }
+      .tech-toc { position: static; }
+      .newsletter-form { flex-direction: column; }
+    }
+
+    @media (max-width: 580px) {
+      .container { padding: 0 1.2rem; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .section { padding: 3.5rem 0; }
+      .nav-actions .btn { display: none; }
+      .brand-name { font-size: 0.92rem; }
+      .brand-tag { font-size: 0.58rem; }
+      .mat-tabs { width: 100%; }
+      .mat-tab { flex: 1; justify-content: center; padding: 0.55rem 0.5rem; font-size: 0.8rem; }
+      .kb-reference-panel { padding: 1.35rem; }
+      .coming-soon-card { padding: 2.25rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ========================================================================
+       HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand tactile" onclick="navigate('home')">
+        <div class="brand-mark">TSA</div>
+        <div class="brand-text">
+          <span class="brand-name">Thermal Spray Association</span>
+          <span class="brand-tag">Surface Engineering Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <div class="nav-item"><a href="#home" class="nav-link active tactile" data-page="home" onclick="navigate('home')">Home</a></div>
+
+        <div class="nav-item">
+          <a href="#technologies" class="nav-link tactile" data-page="technologies" onclick="navigate('technologies')">Technologies <span class="caret">▾</span></a>
+          <div class="dropdown" id="techDropdown"></div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#materials" class="nav-link tactile" data-page="materials" onclick="openMaterialsTab('powder')">Materials <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#materials-powder" onclick="openMaterialsTab('powder')">Thermal Spray Powders (54)</a>
+            <a href="#materials-wire" onclick="openMaterialsTab('wire')">Thermal Spray Wires (34)</a>
+            <a href="#materials-cored" onclick="openMaterialsTab('cored')">Cored Wires Guide</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#applications" class="nav-link tactile" data-page="applications" onclick="navigate('applications')">Applications <span class="caret">▾</span></a>
+          <div class="dropdown" id="appDropdown"></div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#knowledge-hub" class="nav-link tactile" data-page="knowledge-hub" onclick="navigate('knowledge-hub')">Knowledge Hub <span class="caret">▾</span></a>
+          <div class="dropdown">
+            <a href="#knowledge-hub" onclick="filterAndGo('Coating Materials')">Coating Materials Guide</a>
+            <a href="#knowledge-hub" onclick="filterAndGo('Surface Preparation')">Surface Preparation (Grit Blasting)</a>
+            <a href="#knowledge-hub" onclick="filterAndGo('Thermal Spray Fundamentals')">Fundamentals</a>
+            <a href="#knowledge-hub" onclick="filterAndGo('Process Technologies')">Process Technologies</a>
+            <a href="#knowledge-hub" onclick="filterAndGo('Process Parameters')">Process Parameters</a>
+            <a href="#knowledge-hub" onclick="filterAndGo('Coating Characterization')">Characterization</a>
+            <a href="#knowledge-hub" onclick="filterAndGo('Testing Standards')">Testing Standards</a>
+            <a href="#knowledge-hub" onclick="filterAndGo('Failure Analysis')">Failure Analysis</a>
+          </div>
+        </div>
+
+        <div class="nav-item"><a href="#research" class="nav-link tactile" data-page="research" onclick="navigate('research')">Research & Publications</a></div>
+        <div class="nav-item"><a href="#workshops" class="nav-link tactile" data-page="workshops" onclick="navigate('workshops')">Workshops & Events</a></div>
+        <div class="nav-item"><a href="#about" class="nav-link tactile" data-page="about" onclick="navigate('home', 'about-section')">About TSA</a></div>
+        <div class="nav-item"><a href="#profile" class="nav-link tactile" data-page="profile" onclick="navigate('profile')">My Profile</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-copper btn-sm tactile" onclick="navigate('contact')">Contact</a>
+        <button class="mobile-toggle tactile" id="mobileToggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         PAGE 1: HOMEPAGE
+         ====================================================================== -->
+    <div id="page-home" class="page-view active">
+      <section class="hero" id="heroSection">
+        <canvas class="hero-canvas" id="sprayCanvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <div class="hero-content">
+            <span class="hero-badge">International Technical Knowledge Platform</span>
+            <h1>THERMAL SPRAY ASSOCIATION</h1>
+            <p class="hero-tagline">Connecting Knowledge, Research and Industry.</p>
+            <p class="hero-desc">
+              An independent global platform dedicated to thermal spray technologies, advanced coatings, surface engineering, research, and industrial innovation.
+            </p>
+            <div class="hero-cta">
+              <a href="#technologies" class="btn btn-copper tactile" onclick="navigate('technologies')">Explore Technologies</a>
+              <a href="#knowledge-hub" class="btn btn-outline tactile" onclick="navigate('knowledge-hub')">Open Knowledge Hub</a>
+            </div>
+            <div class="hero-pillars">
+              <span>Scientific Knowledge</span><span>/</span><span>Industrial Innovation</span><span>/</span><span>Global Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-light" id="about-section">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">About Thermal Spray Association</span>
+            <h2 class="section-title">Uniting the Global Surface Engineering Ecosystem</h2>
+            <p class="section-subtitle">
+              Thermal Spray Association (TSA) serves as an independent technical knowledge hub, bridging scientific research and real-world industrial coating deployment across the entire value chain.
+            </p>
+          </div>
+          <div class="ecosystem-grid">
+            <div class="ecosystem-card haptic-surface tactile">Researchers & Academics</div>
+            <div class="ecosystem-card haptic-surface tactile">Surface Engineers</div>
+            <div class="ecosystem-card haptic-surface tactile">Industrial Professionals</div>
+            <div class="ecosystem-card haptic-surface tactile">Graduate & PhD Students</div>
+            <div class="ecosystem-card haptic-surface tactile">Equipment Manufacturers</div>
+            <div class="ecosystem-card haptic-surface tactile">Powder Manufacturers</div>
+            <div class="ecosystem-card haptic-surface tactile">Coating Service Providers</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq-section">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">Technical FAQ</span>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Concise technical answers on thermal spray processes, coating materials, surface preparation, and quality evaluation.</p>
+          </div>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+
+      <section class="section newsletter">
+        <div class="container newsletter-inner">
+          <span class="eyebrow">Technical Bulletins</span>
+          <h2 class="section-title">Stay Updated with Thermal Spray Association</h2>
+          <p class="section-subtitle">Receive new technical guides, handbook summaries, workshop announcements, and surface engineering developments.</p>
+          <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+            <input type="email" id="newsletterEmail" placeholder="Enter your institutional or professional email" required />
+            <button type="submit" class="btn btn-primary tactile">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 2: TECHNOLOGIES DIRECTORY
+         ====================================================================== -->
+    <div id="page-technologies" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / Technologies</div>
+          <h1>Thermal Spray Technologies</h1>
+          <p>Select a process technology below to inspect its technical reference compiled from the ASM <em>Handbook of Thermal Spray Technology</em>.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container"><div class="grid-3" id="allTechGrid"></div></div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 3: INDIVIDUAL TECHNOLOGY DETAIL TEMPLATE
+         ====================================================================== -->
+    <div id="page-tech-detail" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="#home" onclick="navigate('home')">Home</a> /
+            <a href="#technologies" onclick="navigate('technologies')">Technologies</a> /
+            <span id="tdBreadcrumb">Technology</span>
+          </div>
+          <h1 id="tdTitle">Technology Name</h1>
+          <p id="tdSubtitle">Detailed scientific and industrial reference.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container tech-detail-grid">
+          <aside class="tech-toc">
+            <h4>Contents</h4>
+            <a href="#td-1">1. Introduction & History</a>
+            <a href="#td-2">2. Working Principle</a>
+            <a href="#td-3">3. Feedstock & Special Coatings</a>
+            <a href="#td-4">4. Equipment & Components</a>
+            <a href="#td-5">5. Process Parameters</a>
+            <a href="#td-6">6. Coating Characteristics</a>
+            <a href="#td-7">7. Advantages & Limitations</a>
+            <a href="#td-8">8. Industrial Applications</a>
+            <a href="#td-9">9. References</a>
+          </aside>
+          <div id="tdContent"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 4: MATERIALS (POWDERS, WIRES & CORED WIRES)
+         ====================================================================== -->
+    <div id="page-materials" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / Materials</div>
+          <h1>Thermal Spray Materials Library</h1>
+          <p>Browse our feedstock database divided into <strong>Powders</strong> (54 coating systems), <strong>Wires</strong> (34 industrial alloys), and a dedicated <strong>Cored Wires</strong> reference section.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="mat-tabs" role="tablist">
+            <button class="mat-tab active tactile" id="tab-powder" role="tab" onclick="switchMaterialsTab('powder')">Powders <span class="tab-count">54</span></button>
+            <button class="mat-tab tactile" id="tab-wire" role="tab" onclick="switchMaterialsTab('wire')">Wires <span class="tab-count">34</span></button>
+            <button class="mat-tab tactile" id="tab-cored" role="tab" onclick="switchMaterialsTab('cored')">Cored Wires <span class="tab-count">Guide</span></button>
+          </div>
+
+          <div class="mat-panel active" id="panel-powder">
+            <div class="materials-stats">
+              <div class="stat-tile"><div class="stat-num">54</div><div class="stat-label">Total Powders</div></div>
+              <div class="stat-tile"><div class="stat-num" id="matShownCount">54</div><div class="stat-label">Showing Now</div></div>
+              <div class="stat-tile"><div class="stat-num">5</div><div class="stat-label">Core Processes</div></div>
+            </div>
+            <div class="hub-controls">
+              <input type="search" id="materialSearch" class="search-box" placeholder="Search powder, element (e.g., WC, Cr, Al2O3, Inconel)..." oninput="renderMaterials()" />
+            </div>
+            <div class="filter-pills" id="materialFilters"></div>
+            <div class="grid-3" id="materialsGrid"></div>
+          </div>
+
+          <div class="mat-panel" id="panel-wire">
+            <div class="materials-stats">
+              <div class="stat-tile"><div class="stat-num">34</div><div class="stat-label">Total Wires</div></div>
+              <div class="stat-tile"><div class="stat-num" id="wireShownCount">34</div><div class="stat-label">Showing Now</div></div>
+              <div class="stat-tile"><div class="stat-num">6</div><div class="stat-label">Alloy Families</div></div>
+            </div>
+            <div class="hub-controls">
+              <input type="search" id="wireSearch" class="search-box" placeholder="Search alloy name (e.g., Inconel, Stellite, Al Bronze), equivalent, or element..." oninput="renderWires()" />
+            </div>
+            <div class="filter-pills" id="wireFilters"></div>
+            <div class="grid-3" id="wiresGrid"></div>
+          </div>
+
+          <div class="mat-panel" id="panel-cored">
+            <div class="info-callout">
+              <h3>What Are Cored Wires?</h3>
+              <p>
+                Traditional wire manufacturing by extrusion and drawing is typically limited to ductile materials that can be drawn to ~0.8 mm (0.032 in.) diameter. <strong>Cored wires</strong> overcome this limitation by using a tubular metallic sheath packed with powdered core materials—usually hard carbides or amorphous alloys—or by wrapping a smaller-gage wire with a sheath of a dissimilar alloy. This enables electric wire-arc spray systems to deposit wear-resistant <strong>cermet (ceramic-metal composite)</strong> and amorphous coatings using standard wire-feed equipment.
+              </p>
+            </div>
+            <div class="grid-3">
+              <div class="material-card cored-card haptic-surface">
+                <div class="material-card-top"><span class="material-index cored">Structure</span></div>
+                <h3>Tubular Sheath + Powder Core</h3>
+                <p class="material-comp">A conductive outer metallic strip is rolled into a tube around carbide, alloy, or amorphous powder particles, maintaining the electrical continuity required by twin-wire electric arc guns.</p>
+              </div>
+              <div class="material-card cored-card haptic-surface">
+                <div class="material-card-top"><span class="material-index cored">Advantage</span></div>
+                <h3>Expanded Wire-Arc Capabilities</h3>
+                <p class="material-comp">Allows high-deposition-rate electric arc spray to apply hard, abrasion-resistant cermets and amorphous alloys that cannot be drawn into solid monolithic wires.</p>
+              </div>
+              <div class="material-card cored-card haptic-surface">
+                <div class="material-card-top"><span class="material-index cored">Pseudo-Alloys</span></div>
+                <h3>Dissimilar Wire Pairing</h3>
+                <p class="material-comp">In addition to cored wires, twin-wire arc spray can feed two different wires simultaneously (one per electrode) to form <strong>pseudo-alloy coatings</strong> tailored for bearing, wear, or corrosion service.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 5: INDUSTRIAL APPLICATIONS
+         ====================================================================== -->
+    <div id="page-applications" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / Applications</div>
+          <h1>Industrial Applications</h1>
+          <p>Protecting critical components operating under extreme thermal, mechanical, corrosive, and biological environments.</p>
+        </div>
+      </section>
+      <section class="section"><div class="container"><div class="grid-4" id="applicationsGrid"></div></div></section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 6: KNOWLEDGE HUB (TECHNICAL GUIDES ONLY — NO ARTICLE CARDS)
+         ====================================================================== -->
+    <div id="page-knowledge-hub" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / Knowledge Hub</div>
+          <h1>Knowledge Hub</h1>
+          <p>Structured technical reference covering coating material classes, ASM Handbook surface preparation, process fundamentals, characterization, and testing standards.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="hub-controls">
+            <input type="search" id="hubSearch" class="search-box" placeholder="Search within active technical guide..." oninput="renderKnowledgeHub()" />
+          </div>
+          <div class="filter-pills" id="hubFilters"></div>
+          <div id="hubSpecialPanel"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 7: RESEARCH & PUBLICATIONS (COMING SOON — NIGHT SKY)
+         ====================================================================== -->
+    <div id="page-research" class="page-view">
+      <section class="night-coming-soon">
+        <div class="stars-layer" id="researchStars"></div>
+        <div class="coming-soon-card">
+          <span class="coming-soon-pill"><span class="pulse-dot"></span> Coming Soon</span>
+          <h1>Research & Publications</h1>
+          <p class="cs-sub">
+            We are curating a dedicated archive of peer-reviewed studies, characterization guides, advanced coating developments, and industrial case studies for the Thermal Spray Association community.
+          </p>
+          <div class="coming-soon-actions">
+            <a href="#knowledge-hub" class="btn btn-copper tactile" onclick="navigate('knowledge-hub')">Browse Knowledge Hub</a>
+            <a href="#home" class="btn btn-outline tactile" onclick="navigate('home')">Back to Home</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 8: WORKSHOPS & EVENTS
+         ====================================================================== -->
+    <div id="page-workshops" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / Workshops & Events</div>
+          <h1>Workshops & Events</h1>
+          <p>Technical Workshops and Industry Events – Coming Soon. Built to scale into a full international event and training module.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Module Architecture</span>
+            <h2 class="section-title">Planned Event & Training Capabilities</h2>
+            <p class="section-subtitle">The frontend structure is prepared to seamlessly integrate event listings, registrations, and recorded sessions as TSA grows.</p>
+          </div>
+          <div class="grid-3">
+            <div class="material-card haptic-surface"><div class="material-index">01</div><h3>Event Listing & Details</h3><p class="card-text" style="margin:0;">Structured cards for online workshops, webinars, expert lectures, and international conferences with agendas and schedules.</p></div>
+            <div class="material-card haptic-surface"><div class="material-index">02</div><h3>Speaker Profiles</h3><p class="card-text" style="margin:0;">Dedicated speaker bios, institutional affiliations, and session topics for academic and industry leaders.</p></div>
+            <div class="material-card haptic-surface"><div class="material-index">03</div><h3>Registration & Payments</h3><p class="card-text" style="margin:0;">Ready for seamless integration with registration forms, payment gateways, and automated confirmation emails.</p></div>
+            <div class="material-card haptic-surface"><div class="material-index">04</div><h3>Digital Certificates</h3><p class="card-text" style="margin:0;">Verification-ready participation and completion certificate generation for attendees.</p></div>
+            <div class="material-card haptic-surface"><div class="material-index">05</div><h3>Event Galleries</h3><p class="card-text" style="margin:0;">Curated technical photographs and highlights from conferences, symposiums, and live demonstrations.</p></div>
+            <div class="material-card haptic-surface"><div class="material-index">06</div><h3>Recorded Sessions</h3><p class="card-text" style="margin:0;">On-demand video archive allowing members to revisit lectures and technical Q&A sessions.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 9: MY PROFILE (COMING SOON — NIGHT SKY)
+         ====================================================================== -->
+    <div id="page-profile" class="page-view">
+      <section class="night-coming-soon">
+        <div class="stars-layer" id="profileStars"></div>
+        <div class="coming-soon-card">
+          <span class="coming-soon-pill"><span class="pulse-dot"></span> Coming Soon</span>
+          <h1>My Profile</h1>
+          <p class="cs-sub">
+            The founder profile, academic background, publications, and technical portfolio are being thoughtfully prepared and will be live shortly.
+          </p>
+          <div class="coming-soon-actions">
+            <a href="#contact" class="btn btn-copper tactile" onclick="navigate('contact')">Get in Touch</a>
+            <a href="#home" class="btn btn-outline tactile" onclick="navigate('home')">Back to Home</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 10: CONTACT
+         ====================================================================== -->
+    <div id="page-contact" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / Contact</div>
+          <h1>Contact Thermal Spray Association</h1>
+          <p>Connect for technical discussions, research collaborations, workshop inquiries, or platform contributions.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container grid-2">
+          <div>
+            <span class="eyebrow">Direct Channels</span>
+            <h2 class="section-title">Collaborate With TSA</h2>
+            <p style="color:var(--text-muted); margin-bottom:1.65rem;">
+              Whether you are a researcher, surface engineer, graduate student, or industry representative, reach out directly to contribute technical references, propose webinars, or discuss collaborations.
+            </p>
+
+            <div class="contact-card-link haptic-surface">
+              <div>
+                <span class="contact-card-label">Official Email</span>
+                <a href="mailto:thermalsprayassociation@gmail.com" class="contact-card-val" style="color:var(--steel-blue);">thermalsprayassociation@gmail.com</a>
+              </div>
+              <button type="button" class="btn btn-outline-dark btn-sm tactile" onclick="copyEmail()">Copy</button>
+            </div>
+
+            <a href="https://www.linkedin.com/company/thermalsprayassociation" target="_blank" rel="noopener noreferrer" class="contact-card-link haptic-surface tactile">
+              <div>
+                <span class="contact-card-label">LinkedIn Page</span>
+                <span class="contact-card-val" style="color:var(--steel-blue);">www.linkedin.com/company/thermalsprayassociation</span>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:0.85rem; color:var(--copper);">↗</span>
+            </a>
+
+            <div class="contact-card-link haptic-surface">
+              <div>
+                <span class="contact-card-label">Platform Scope</span>
+                <span class="contact-card-val">Independent International Surface Engineering Knowledge Hub</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" onsubmit="handleContact(event)">
+            <div class="form-group"><label for="cName">Full Name</label><input type="text" id="cName" required placeholder="Your full name" /></div>
+            <div class="form-group"><label for="cEmail">Email Address</label><input type="email" id="cEmail" required placeholder="you@institution-or-company.com" /></div>
+            <div class="form-group">
+              <label for="cTopic">Inquiry Category</label>
+              <select id="cTopic">
+                <option>Technical Collaboration</option>
+                <option>Technical Guide Contribution</option>
+                <option>Workshops & Webinars</option>
+                <option>Industry Partnership</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="cMsg">Message</label><textarea id="cMsg" rows="4" required placeholder="Write your message..."></textarea></div>
+            <button type="submit" class="btn btn-primary tactile" style="width:100%;">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MATERIAL DETAIL MODAL (POWDERS) -->
+  <div class="modal-overlay" id="materialModal" onclick="closeMaterialModal(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalMatName">
+      <button class="modal-close tactile" aria-label="Close" onclick="closeMaterialModal()">×</button>
+      <span class="material-index" id="modalMatNo">Powder #01</span>
+      <h2 id="modalMatName" style="margin-top:0.6rem; font-size:1.35rem;">Material Name</h2>
+      <div class="modal-detail-box">
+        <div class="modal-detail-label">Chemical Composition</div>
+        <div id="modalMatComp" style="font-family:var(--font-mono); font-size:0.88rem; color:var(--text-primary);"></div>
+      </div>
+      <div class="modal-detail-box">
+        <div class="modal-detail-label">Compatible Thermal Spray Process(es)</div>
+        <div class="process-tags" id="modalMatProcs" style="margin-top:0.25rem;"></div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem;">Thermal Spray Association — Coating Powders Reference Library.</p>
+    </div>
+  </div>
+
+  <!-- WIRE DETAIL MODAL -->
+  <div class="modal-overlay" id="wireModal" onclick="closeWireModal(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalWireName">
+      <button class="modal-close tactile" aria-label="Close" onclick="closeWireModal()">×</button>
+      <span class="material-index wire" id="modalWireNo">Wire #01</span>
+      <h2 id="modalWireName" style="margin-top:0.6rem; font-size:1.35rem;">Wire Name</h2>
+      <p id="modalWireCat" style="font-size:0.82rem; color:var(--text-muted); font-weight:600; margin-top:0.2rem;"></p>
+      <div class="modal-detail-box">
+        <div class="modal-detail-label">Nominal Chemical Composition (%)</div>
+        <div id="modalWireComp" style="font-family:var(--font-mono); font-size:0.86rem; color:var(--text-primary);"></div>
+      </div>
+      <div class="modal-grid-2">
+        <div class="modal-detail-box" style="margin:0;">
+          <div class="modal-detail-label">Equivalent (Metco & Others)</div>
+          <div id="modalWireMetco" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:600; color:var(--text-primary);">—</div>
+        </div>
+        <div class="modal-detail-box" style="margin:0;">
+          <div class="modal-detail-label">Rockwell Hardness</div>
+          <div id="modalWireHard" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:600; color:#065F46;">—</div>
+        </div>
+      </div>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.85rem;">Thermal Spray Association — Coating Wires Reference Library.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <div class="brand-mark">TSA</div>
+            <div class="brand-text">
+              <span class="brand-name">Thermal Spray Association</span>
+              <span class="brand-tag">www.thermalsprayassociation.com</span>
+            </div>
+          </div>
+          <p class="footer-brand-desc">
+            An independent international platform connecting knowledge, research, and industry in thermal spray technology and surface engineering.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home" onclick="navigate('home')">Home</a></li>
+            <li><a href="#about" onclick="navigate('home', 'about-section')">About TSA</a></li>
+            <li><a href="#knowledge-hub" onclick="filterAndGo('Coating Materials')">Coating Materials Guide</a></li>
+            <li><a href="#knowledge-hub" onclick="filterAndGo('Surface Preparation')">Surface Preparation Guide</a></li>
+            <li><a href="#materials-powder" onclick="openMaterialsTab('powder')">Powders Library</a></li>
+            <li><a href="#materials-wire" onclick="openMaterialsTab('wire')">Wires Library</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Technologies</h4>
+          <ul>
+            <li><a href="#tech" onclick="openTechDetail('hvof')">HVOF Spray</a></li>
+            <li><a href="#tech" onclick="openTechDetail('hvolf')">HVOLF Spray</a></li>
+            <li><a href="#tech" onclick="openTechDetail('flame')">Flame Spray (LVOF)</a></li>
+            <li><a href="#tech" onclick="openTechDetail('aps')">Atmospheric Plasma Spray</a></li>
+            <li><a href="#tech" onclick="openTechDetail('cold-spray')">Cold Spray</a></li>
+            <li><a href="#technologies" onclick="navigate('technologies')">View All 9 Processes →</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:thermalsprayassociation@gmail.com">thermalsprayassociation@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/company/thermalsprayassociation" target="_blank" rel="noopener noreferrer">LinkedIn — Thermal Spray Association ↗</a></li>
+            <li><a href="#contact" onclick="navigate('contact')">Contact Form</a></li>
+            <li><a href="#research" onclick="navigate('research')">Research & Publications</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Thermal Spray Association (TSA). All rights reserved.</span>
+        <span>Scientific Knowledge · Industrial Innovation · Global Collaboration</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    const HAPTICS = { detent: 6, select: 10, confirm: [8, 28, 12] };
+    function triggerHaptic(pattern = HAPTICS.detent) {
+      if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (_) {} }
+    }
+
+    document.addEventListener('pointermove', (e) => {
+      const surface = e.target.closest('.haptic-surface');
+      if (!surface) return;
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      surface.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('siteHeader');
+      const bar = document.getElementById('scrollProgress');
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle('scrolled', scrollTop > 12);
+      if (docHeight > 0) bar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('materialModal').classList.remove('open');
+        document.getElementById('wireModal').classList.remove('open');
+      }
+    });
+
+    /* ========================================================================
+       HOMEPAGE HERO — LIVE THERMAL SPRAY GUN SCHEMATIC & PARTICLE STREAM
+       ======================================================================== */
+    function initHeroSpraySchematic() {
+      const canvas = document.getElementById('sprayCanvas');
+      const hero = document.getElementById('heroSection');
+      if (!canvas || !hero) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0, height = 0, dpr = 1;
+      let mouse = { x: -999, y: -999, active: false };
+      let particles = [], splats = [], tick = 0;
+
+      function resize() {
+        const rect = hero.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height;
+        canvas.width = width * dpr; canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top; mouse.active = true;
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => { mouse.active = false; });
+      window.addEventListener('resize', resize);
+      resize();
+
+      function getLayout() {
+        const isCompact = width < 900;
+        const gunX = isCompact ? width * 0.28 : width * 0.50;
+        const gunY = isCompact ? height * 0.72 : height * 0.52;
+        const nozzleTipX = gunX + (isCompact ? 115 : 152);
+        const substrateX = Math.min(width - (isCompact ? 26 : 56), nozzleTipX + (isCompact ? 240 : 390));
+        return { gunX, gunY, nozzleTipX, substrateX, isCompact };
+      }
+
+      function spawnParticle(nozzleTipX, gunY) {
+        const spread = (Math.random() - 0.5) * 0.24;
+        const speed = 4.2 + Math.random() * 5.8;
+        const isHotCore = Math.random() < 0.34;
+        const isSteel = Math.random() < 0.16;
+        particles.push({
+          x: nozzleTipX + Math.random() * 8,
+          y: gunY + (Math.random() - 0.5) * 9,
+          vx: Math.cos(spread) * speed,
+          vy: Math.sin(spread) * speed,
+          r: isHotCore ? (1.2 + Math.random() * 1.9) : (0.9 + Math.random() * 2.1),
+          alpha: 0.55 + Math.random() * 0.45,
+          hot: isHotCore, steel: isSteel, life: 0
+        });
+      }
+
+      function drawGunSchematic(gunX, gunY, nozzleTipX, substrateX) {
+        ctx.save();
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)'; ctx.lineWidth = 1; ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(gunX - 75, gunY); ctx.lineTo(substrateX + 18, gunY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.34)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(gunX + 44, gunY - 62); ctx.lineTo(gunX + 44, gunY - 22); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(gunX + 32, gunY - 78); ctx.lineTo(gunX + 56, gunY - 78);
+        ctx.lineTo(gunX + 48, gunY - 62); ctx.lineTo(gunX + 40, gunY - 62); ctx.closePath(); ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(gunX - 62, gunY - 12); ctx.lineTo(gunX - 18, gunY - 12);
+        ctx.moveTo(gunX - 62, gunY + 12); ctx.lineTo(gunX - 18, gunY + 12); ctx.stroke();
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)'; ctx.strokeStyle = 'rgba(203, 213, 225, 0.46)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(gunX - 18, gunY - 26, 78, 52, 5); ctx.fill(); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.45)'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.roundRect(gunX - 6, gunY - 13, 56, 26, 3); ctx.stroke();
+
+        const coreGrad = ctx.createRadialGradient(gunX + 28, gunY, 2, gunX + 28, gunY, 34);
+        coreGrad.addColorStop(0, 'rgba(251, 146, 60, 0.28)'); coreGrad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        ctx.fillStyle = coreGrad; ctx.beginPath(); ctx.arc(gunX + 28, gunY, 34, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)'; ctx.strokeStyle = 'rgba(203, 213, 225, 0.52)'; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(gunX + 60, gunY - 20); ctx.lineTo(gunX + 92, gunY - 13); ctx.lineTo(nozzleTipX, gunY - 10);
+        ctx.lineTo(nozzleTipX, gunY + 10); ctx.lineTo(gunX + 92, gunY + 13); ctx.lineTo(gunX + 60, gunY + 20);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.30)'; ctx.lineWidth = 1;
+        for (let rx = gunX + 74; rx < nozzleTipX - 10; rx += 14) {
+          ctx.beginPath(); ctx.moveTo(rx, gunY - 11); ctx.lineTo(rx, gunY + 11); ctx.stroke();
+        }
+
+        const plumeLen = Math.max(90, (substrateX - nozzleTipX) * 0.55);
+        const plumeGrad = ctx.createLinearGradient(nozzleTipX, gunY, nozzleTipX + plumeLen, gunY);
+        plumeGrad.addColorStop(0, 'rgba(253, 186, 116, 0.34)');
+        plumeGrad.addColorStop(0.28, 'rgba(184, 82, 32, 0.16)');
+        plumeGrad.addColorStop(0.65, 'rgba(56, 189, 248, 0.08)');
+        plumeGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = plumeGrad;
+        ctx.beginPath();
+        ctx.moveTo(nozzleTipX, gunY - 8); ctx.lineTo(nozzleTipX + plumeLen, gunY - 46);
+        ctx.lineTo(nozzleTipX + plumeLen, gunY + 46); ctx.lineTo(nozzleTipX, gunY + 8);
+        ctx.closePath(); ctx.fill();
+
+        for (let i = 0; i < 4; i++) {
+          const dx = nozzleTipX + 14 + i * 24;
+          const pulse = 1 + Math.sin(tick * 0.08 - i) * 0.14;
+          const w = (10 - i * 1.4) * pulse, h = (5.5 - i * 0.8) * pulse;
+          ctx.fillStyle = `rgba(254, 240, 215, ${(0.28 - i * 0.055).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(dx - w, gunY); ctx.lineTo(dx, gunY - h); ctx.lineTo(dx + w, gunY); ctx.lineTo(dx, gunY + h);
+          ctx.closePath(); ctx.fill();
+        }
+
+        const subH = 190, subTop = gunY - subH / 2;
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.34)'; ctx.fillStyle = 'rgba(15, 23, 42, 0.45)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.roundRect(substrateX, subTop, 16, subH, 2); ctx.fill(); ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)'; ctx.lineWidth = 1;
+        for (let hy = subTop + 8; hy < subTop + subH; hy += 12) {
+          ctx.beginPath(); ctx.moveTo(substrateX + 1, hy); ctx.lineTo(substrateX + 15, hy - 8); ctx.stroke();
+        }
+
+        const coatGrad = ctx.createLinearGradient(0, subTop + 20, 0, subTop + subH - 20);
+        coatGrad.addColorStop(0, 'rgba(184, 82, 32, 0.1)');
+        coatGrad.addColorStop(0.5, 'rgba(251, 146, 60, 0.55)');
+        coatGrad.addColorStop(1, 'rgba(184, 82, 32, 0.1)');
+        ctx.fillStyle = coatGrad;
+        ctx.beginPath();
+        ctx.moveTo(substrateX, subTop + 18);
+        ctx.quadraticCurveTo(substrateX - 9, gunY, substrateX, subTop + subH - 18);
+        ctx.closePath(); ctx.fill();
+
+        ctx.font = '500 10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.fillText('FEEDSTOCK', gunX + 14, gunY - 86);
+        ctx.fillText('NOZZLE', nozzleTipX - 44, gunY - 22);
+        ctx.fillText('SUBSTRATE', substrateX - 24, subTop - 10);
+        ctx.restore();
+      }
+
+      function animate() {
+        tick++;
+        ctx.clearRect(0, 0, width, height);
+        const { gunX, gunY, nozzleTipX, substrateX } = getLayout();
+        drawGunSchematic(gunX, gunY, nozzleTipX, substrateX);
+
+        for (let i = 0; i < 4; i++) { if (particles.length < 230) spawnParticle(nozzleTipX, gunY); }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += (Math.random() - 0.5) * 0.05; p.life++;
+
+          if (mouse.active) {
+            const dx = p.x - mouse.x, dy = p.y - mouse.y, distSq = dx * dx + dy * dy;
+            if (distSq < 9000 && distSq > 4) {
+              const force = (1 - Math.sqrt(distSq) / 95) * 0.35;
+              p.vy += (dy / Math.sqrt(distSq)) * force;
+            }
+          }
+
+          if (p.x >= substrateX - 3) {
+            if (Math.abs(p.y - gunY) < 95) {
+              splats.push({ x: substrateX - 2, y: p.y, r: p.r * 1.4, alpha: 0.85, hot: p.hot });
+            }
+            particles.splice(i, 1); continue;
+          }
+          if (p.x > width + 20 || p.y < -20 || p.y > height + 20) { particles.splice(i, 1); continue; }
+
+          const color = p.hot
+            ? `rgba(254, 215, 170, ${p.alpha.toFixed(2)})`
+            : p.steel
+              ? `rgba(125, 211, 252, ${(p.alpha * 0.78).toFixed(2)})`
+              : `rgba(234, 118, 56, ${p.alpha.toFixed(2)})`;
+
+          ctx.strokeStyle = p.hot
+            ? `rgba(251, 146, 60, ${(p.alpha * 0.32).toFixed(2)})`
+            : `rgba(184, 82, 32, ${(p.alpha * 0.22).toFixed(2)})`;
+          ctx.lineWidth = Math.max(0.8, p.r * 0.85);
+          ctx.beginPath(); ctx.moveTo(p.x - p.vx * 1.6, p.y - p.vy * 1.6); ctx.lineTo(p.x, p.y); ctx.stroke();
+
+          ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+
+        for (let i = splats.length - 1; i >= 0; i--) {
+          const s = splats[i];
+          s.alpha -= 0.035;
+          if (s.alpha <= 0) { splats.splice(i, 1); continue; }
+          ctx.fillStyle = s.hot ? `rgba(254, 240, 215, ${s.alpha.toFixed(2)})` : `rgba(251, 146, 60, ${s.alpha.toFixed(2)})`;
+          ctx.beginPath(); ctx.ellipse(s.x, s.y, 1.4, s.r * 1.7, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    function populateNightSky(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      let html = '';
+      for (let i = 0; i < 65; i++) {
+        const size = (Math.random() * 2 + 0.8).toFixed(2);
+        const top = (Math.random() * 100).toFixed(2);
+        const left = (Math.random() * 100).toFixed(2);
+        const dur = (Math.random() * 4 + 2.5).toFixed(2);
+        const delay = (Math.random() * 5).toFixed(2);
+        html += `<span class="star" style="width:${size}px;height:${size}px;top:${top}%;left:${left}%;--twinkle-dur:${dur}s;--twinkle-delay:${delay}s;"></span>`;
+      }
+      const meteors = [
+        { top: '8%',  left: '82%', dur: '5.5s', delay: '0s' },
+        { top: '20%', left: '95%', dur: '7s',   delay: '1.8s' },
+        { top: '4%',  left: '58%', dur: '6.2s', delay: '3.4s' },
+        { top: '34%', left: '88%', dur: '8s',   delay: '4.9s' },
+        { top: '14%', left: '72%', dur: '6.8s', delay: '6.2s' }
+      ];
+      meteors.forEach(m => {
+        html += `<span class="shooting-star" style="--start-top:${m.top};--start-left:${m.left};--shoot-dur:${m.dur};--shoot-delay:${m.delay};"></span>`;
+      });
+      container.innerHTML = html;
+    }
+
+    /* ========================================================================
+       DATA: KNOWLEDGE HUB, TECHNOLOGIES, MATERIALS, WIRES, APPLICATIONS, FAQS
+       ======================================================================== */
+    const COATING_MATERIAL_CLASSES = [
+      { code: 'CM-01', name: 'Carbides', summary: 'Refractory hard-phase compounds—primarily tungsten carbide (WC) and chromium carbide (Cr₃C₂)—engineered for extreme abrasive, erosive, and sliding wear resistance. Almost always sprayed with a metallic binder to form tough cermet coatings.', examples: 'WC-12Co, WC-10Co-4Cr, WC-17Co, Cr₃C₂-25NiCr', processes: 'HVOF / HVOLF / D-Gun / APS', tempLimit: 'WC: up to ~540 °C (1000 °F) · Cr₃C₂: up to ~870 °C (1600 °F)' },
+      { code: 'CM-02', name: 'Oxides', summary: 'Chemically stable metallic oxides offering high hardness, dielectric insulation, thermal resistance, and inertness in corrosive or molten-metal environments. Because of their high melting points, they are predominantly deposited by plasma spray.', examples: 'Al₂O₃, Cr₂O₃, TiO₂, Al₂O₃-TiO₂, ZrO₂-8Y₂O₃ (YSZ)', processes: 'APS / SPS / Flame Rod', tempLimit: 'Service up to 1000–1250 °C (TBC systems)' },
+      { code: 'CM-03', name: 'Ceramics', summary: 'Inorganic, non-metallic crystalline or amorphous compounds encompassing oxide ceramics (alumina, chromia, zirconia, titania) and specialized non-oxide phases. Valued for thermal barrier insulation, dielectric strength, and wear resistance; require bond coats to manage CTE mismatch.', examples: 'Yttria-Stabilized Zirconia, Spinels (MgAl₂O₄), Hydroxyapatite (HAP), Mullite', processes: 'APS / SPS / SPPS / Flame Rod', tempLimit: 'High thermal stability; low fracture toughness' },
+      { code: 'CM-04', name: 'Cermets', summary: 'Composite feedstocks combining hard, wear-resistant ceramic particles (typically carbides or oxides) dispersed within a ductile metallic matrix (Co, Ni, NiCr, or CoCr). This architecture delivers both high surface hardness and impact/fracture toughness.', examples: 'WC-Co, WC-CoCr, Cr₃C₂-NiCr, TiC-Ni, NiCr-Cr₂O₃', processes: 'HVOF / HVOLF / APS / Cored-Wire Arc', tempLimit: 'Tailored by binder oxidation & carbide decarburization' },
+      { code: 'CM-05', name: 'Complex Alloys', summary: 'Multi-element nickel-, cobalt-, and iron-based superalloys designed to resist high-temperature oxidation, hot corrosion, sulfidation, and galling. Includes MCrAlY bond coats for gas turbine thermal barrier coatings and wear-resistant Co-Cr-W/Mo alloys.', examples: 'MCrAlY (NiCoCrAlY), Inconel 625/718, Hastelloy C-276, Stellite 6/12, Tribaloy T-400/T-800', processes: 'HVOF / HVOLF / APS / VPS / Wire Arc', tempLimit: 'High-temp oxidation & hot-corrosion service (up to 1050 °C)' },
+      { code: 'CM-06', name: 'Self-Fluxing Alloys', summary: 'Nickel- or cobalt-based alloys containing boron (B) and silicon (Si) additions that lower the melting point and dissolve surface oxides during a post-spray fusing step (~1000–1150 °C). Fusing eliminates porosity and creates a true metallurgical bond to the substrate.', examples: 'NiCrBSi (Colmonoy 6/69/88, Metco 12C/15E/16C), CoCrBSi (Wallex 50/55)', processes: 'Flame Spray (LVOF) / HVOF / HVOLF + Induction or Torch Fusing', tempLimit: 'Near-zero porosity (<0.5%) after fusing; HRC 35–62' },
+      { code: 'CM-07', name: 'Metal Powders', summary: 'Pure elemental metals and conventional binary/ternary alloy powders used for atmospheric and marine corrosion protection, dimensional restoration, electrical/thermal conductivity, abradable seals, and exothermic bond coats.', examples: 'Al, Zn, Zn-15Al, Cu, Mo, Ti, 316L/420 Stainless Steel, Ni-5Al, Ni-20Cr, Al-Bronze', processes: 'HVOF / APS / Cold Spray / Flame (LVOF)', tempLimit: 'Broad range from cryogenic to ~850 °C depending on alloy' },
+      { code: 'CM-08', name: 'Polymer Powders', summary: 'Thermoplastic and thermosetting polymer feedstocks applied at low thermal input to form seamless, pinhole-free barrier coatings for chemical resistance, anti-stick/low-friction surfaces, electrical insulation, and architectural corrosion protection.', examples: 'PEEK, PTFE, Nylon (Polyamide 11/12), Polyethylene (PE), EVA, EMAA, PVC, Epoxy', processes: 'Low-Temp Flame Spray (LVOF) / HVOF (modified) / Cold Spray', tempLimit: 'Continuous service typically 60–260 °C (PEEK up to 250 °C)' }
+    ];
+
+    const SURFACE_PREP_ADVANTAGES = [
+      { title: 'Contaminant & Oxide Removal', desc: 'Strips mill scale, rust, heat-treat oxides, and surface films to expose fresh, chemically active substrate metal.' },
+      { title: 'Mechanical Interlocking Profile', desc: 'Cuts an angular, irregular anchor-tooth topography (typically 50–100 µm Rz / 6–12 µm Ra) that physically locks solidifying thermal spray splats.' },
+      { title: 'Increased Interfacial Surface Area', desc: 'Significantly expands the true contact area between the substrate and the first coating pass, directly raising tensile bond strength (ASTM C 633).' },
+      { title: 'Surface Activation & Compressive Stress', desc: 'Plastic deformation of the near-surface layer raises surface energy and introduces mild compressive residual stress that helps resist fatigue crack initiation.' },
+      { title: 'Process Repeatability & Versatility', desc: 'Economical, inspectable via replica tape (ASTM D4417) or profilometry, and adaptable to flat, cylindrical, and complex industrial geometries.' }
+    ];
+
+    const GRIT_BLASTING_TYPES = [
+      { type: 'Direct-Pressure (Pressure-Pot) Blasting', mechanism: 'Abrasive is held inside a sealed pressurized vessel and metered directly into the compressed air stream before exiting the nozzle.', characteristics: 'Highest grit velocity, fastest cleaning and roughening rates, uniform abrasive flow.', applications: 'Hard metallic substrates (steels, superalloys), heavy industrial parts, aerospace turbine hardware, and high-production thermal spray cells.' },
+      { type: 'Suction (Siphon / Induction) Blasting', mechanism: 'Compressed air passes through an air jet inside the gun, creating a Venturi vacuum that draws grit upward from an unpressurized hopper.', characteristics: 'Lower particle velocity and gentler impact energy; lower capital cost and continuous non-pressurized refilling.', applications: 'Thin-walled components, soft non-ferrous substrates (Al, Mg, Cu alloys), manual blast cabinets, and delicate repair work.' },
+      { type: 'Centrifugal Wheel (Airless) Blasting', mechanism: 'A high-speed rotating bladed turbine wheel accelerates and hurls abrasive media onto the workpiece mechanically without compressed air.', characteristics: 'Very high throughput, high energy efficiency, and consistent coverage across large surface areas.', applications: 'Automated production lines, large structural steel plates, pipe exteriors, boiler panels, and industrial rolls.' },
+      { type: 'Wet / Slurry Blasting (Hydro-Blasting)', mechanism: 'Abrasive grit is suspended in water (often with a flash-rust inhibitor) and propelled via compressed air or high-pressure pump.', characteristics: 'Eliminates airborne silica/oxide dust, reduces substrate heating, and lowers grit embedment; requires thorough drying before spraying.', applications: 'Dust-sensitive facilities, soft/thin aerospace alloys, and removal of tenacious coatings or hazardous residues.' },
+      { type: 'Micro-Blasting (Precision Cabinet)', mechanism: 'Miniaturized direct-pressure nozzles using fine-mesh angular alumina (e.g., 80–220 mesh) at tightly regulated low air pressures.', characteristics: 'Localized, minimal-distortion surface activation with tightly controlled micro-roughness.', applications: 'Biomedical implants, precision aerospace seals, electronics, and small-bore internal features.' }
+    ];
+
+    const KB_TECHNICAL_GUIDES = {
+      'Thermal Spray Fundamentals': {
+        eyebrow: 'Core Science · Deposition Physics', title: 'Thermal Spray Fundamentals',
+        subtitle: 'Foundational mechanisms governing particle heating, supersonic acceleration, splat flattening, and lamellar coating build-up.',
+        items: [
+          { code: 'FN-01', title: 'Thermal & Kinetic Energy Balance', desc: 'Every thermal spray process balances thermal energy (melting/softening) and kinetic energy (particle velocity). High kinetic processes (HVOF, Cold Spray) yield denser, lower-oxide coatings, while high thermal processes (APS) melt refractory ceramics.' },
+          { code: 'FN-02', title: 'Splat Formation & Solidification', desc: 'Upon impacting the prepared substrate at 50–1200 m/s, molten or semi-molten droplets flatten rapidly into thin lamellae (splats) and solidify at cooling rates of 10⁵–10⁷ K/s.' },
+          { code: 'FN-03', title: 'Adhesion & Bonding Mechanisms', desc: 'Coating adhesion occurs primarily via mechanical interlocking with grit-blasted surface peaks, supplemented by localized metallurgical diffusion, chemical bonding, or solid-state adiabatic shear (in Cold Spray).' },
+          { code: 'FN-04', title: 'Lamellar Microstructure', desc: 'Repeated torch passes build a layered microstructure containing overlapping splats, inter-splat boundaries, controlled porosity, oxide stringers, and occasional unmelted particles.' }
+        ]
+      },
+      'Process Technologies': {
+        eyebrow: 'Process Selection · Energy Sources', title: 'Process Technologies Comparison',
+        subtitle: 'Engineering overview comparing combustion, electric arc, plasma, and solid-state kinetic thermal spray families.',
+        items: [
+          { code: 'PT-01', title: 'Combustion Processes (LVOF, HVOF, HVOLF, D-Gun)', desc: 'Use oxy-fuel chemical combustion. LVOF handles powders, wires, and rods at low velocity; HVOF, HVOLF, and D-Gun achieve supersonic velocities for dense carbide and superalloy coatings.' },
+          { code: 'PT-02', title: 'Electric Arc Spray (Twin-Wire)', desc: 'Strictly wire-fed process striking a DC arc between two conductive wires. Offers the highest thermal efficiency and deposition rate with minimal substrate heating.' },
+          { code: 'PT-03', title: 'Plasma Processes (APS, VPS, SPS, SPPS)', desc: 'Ionized plasma jets (>10,000 °C) capable of melting high-temperature ceramic oxides, thermal barrier coatings, and nanostructured liquid suspensions/precursors.' },
+          { code: 'PT-04', title: 'Solid-State Cold Spray', desc: 'Accelerates unmelted metallic powders above critical velocity through a de Laval nozzle using preheated N₂ or He, eliminating melting-induced oxidation and phase degradation.' }
+        ]
+      },
+      'Process Parameters': {
+        eyebrow: 'Parameter Control · In-Flight Diagnostics', title: 'Critical Process Parameters',
+        subtitle: 'Key operational variables controlling particle temperature, velocity, deposition efficiency, and residual stress.',
+        items: [
+          { code: 'PP-01', title: 'Stand-Off Distance (SOD)', desc: 'Distance between nozzle exit and workpiece. Too short overheats the substrate and increases tensile stress; too long causes particle cooling, deceleration, and elevated porosity.' },
+          { code: 'PP-02', title: 'Gas Flow, Fuel Ratio & Power Input', desc: 'Controls jet enthalpy, plasma/flame temperature, and velocity. Fuel-rich flames minimize oxidation; hydrogen/helium additions raise plasma thermal conductivity.' },
+          { code: 'PP-03', title: 'Feedstock Injection & Feed Rate', desc: 'Carrier gas flow and injector angle place particles into the hot core of the plume. Excessive feed rates overload the jet and generate unmelted inclusions.' },
+          { code: 'PP-04', title: 'Traverse Speed, Step Index & Cooling', desc: 'Robot kinematics and air-jet cooling govern pass thickness, inter-pass temperature, and whether final coating stresses remain compressive or tensile.' }
+        ]
+      },
+      'Coating Characterization': {
+        eyebrow: 'Metallography & Analytical Methods', title: 'Coating Characterization',
+        subtitle: 'Laboratory techniques used to quantify microstructure, phase integrity, porosity, and mechanical properties.',
+        items: [
+          { code: 'CC-01', title: 'Metallographic Preparation & Optical Microscopy', desc: 'Vacuum epoxy mounting, precision diamond sectioning, and automated polishing (ASTM E1920) prevent pull-out artifacts when measuring thickness, porosity, and interface cleanliness.' },
+          { code: 'CC-02', title: 'Scanning Electron Microscopy (SEM / EDS)', desc: 'High-magnification backscattered imaging resolves carbide distribution, splat boundaries, micro-cracks, and elemental diffusion zones across the coating-substrate interface.' },
+          { code: 'CC-03', title: 'X-Ray Diffraction (XRD)', desc: 'Verifies crystalline phase retention and detects undesirable thermal decomposition—such as WC decarburization to brittle W₂C or amorphous/tetragonal shifts in YSZ.' },
+          { code: 'CC-04', title: 'Microhardness & Elastic Modulus', desc: 'Vickers (HV₀.₃) or Knoop indentation across polished cross-sections quantifies coating hardness uniformity and detects soft binder-rich or brittle oxide zones.' }
+        ]
+      },
+      'Testing Standards': {
+        eyebrow: 'Quality Assurance · ASTM & ISO', title: 'Testing Standards Reference',
+        subtitle: 'Primary international standards governing thermal spray qualification, adhesion, wear, and process control.',
+        items: [
+          { code: 'TS-01', title: 'ASTM C633 — Tensile Adhesion (Bond Strength)', desc: 'Standard test method measuring cohesive and adhesive tensile strength of thermal spray coatings bonded to cylindrical test fixtures using structural epoxy.' },
+          { code: 'TS-02', title: 'ASTM E1920 — Metallographic Preparation', desc: 'Standard guide for sectioning, mounting, grinding, and polishing thermal sprayed coatings without introducing false porosity or edge rounding.' },
+          { code: 'TS-03', title: 'ASTM G65 / G76 / G99 — Wear & Erosion', desc: 'Evaluates dry-sand rubber-wheel abrasion (G65), solid-particle impingement erosion (G76), and pin-on-disk sliding wear (G99) performance.' },
+          { code: 'TS-04', title: 'ISO 14919 / AWS C2.25 — Feedstock & Qualification', desc: 'Defines chemical, size-distribution, and quality requirements for thermal spray wires, rods, cords, and powders alongside operator/procedure qualification.' }
+        ]
+      },
+      'Failure Analysis': {
+        eyebrow: 'Root-Cause Diagnostics', title: 'Coating Failure Analysis',
+        subtitle: 'Identifying delamination, spallation, corrosion undercutting, and thermal fatigue mechanisms in service.',
+        items: [
+          { code: 'FA-01', title: 'Adhesive Delamination at Interface', desc: 'Clean separation along the substrate boundary typically traces back to inadequate degreasing, insufficient grit-blast anchor profile, embedded grit, or delayed spraying after blasting.' },
+          { code: 'FA-02', title: 'Cohesive Spallation & Residual Stress', desc: 'Cracking through the coating thickness caused by excessive pass thickness, high quenching/thermal mismatch stresses, or poor inter-splat cohesion.' },
+          { code: 'FA-03', title: 'Thermally Grown Oxide (TGO) Spallation', desc: 'In high-temperature TBC systems, excessive TGO growth at the bond-coat/top-coat interface generates out-of-plane stresses leading to ceramic top-coat spallation.' },
+          { code: 'FA-04', title: 'Interconnected Porosity & Substrate Corrosion', desc: 'Corrosive media penetrating through open pores attacks the underlying base metal, forming expansive corrosion products that lift the coating from beneath.' }
+        ]
+      }
+    };
+
+    const TECHNOLOGIES = [
+      {
+        id: 'hvof', name: 'High-Velocity Oxy-Fuel (HVOF)',
+        short: 'The high-velocity form of flame spray, using internal supersonic combustion to produce dense, low-porosity carbide and metallic coatings.',
+        img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Jet Temp': '2500–3100 °C (5500 K)', 'Jet Velocity': '500–1200 m/s', 'Particle Velocity': '200–1000 m/s', 'Density': '>95% (<1% porosity)', 'Bond Strength': '≥68 MPa (up to ~83 MPa)', 'Oxide Content': 'Moderate to dispersed' },
+        intro: 'HVOF (High-Velocity Oxy-Fuel) is the high-velocity form of flame spray. First invented in 1958 by Union Carbide (now Praxair Surface Technologies, Inc.), HVOF did not become commercially significant until the early 1980s when the JetKote system (Deloro Stellite) was introduced by James Browning. Like detonation spraying, HVOF uses extended internal, confined combustion—but operates on a continuous, steady-state basis.',
+        principle: 'High-volume combustible gases (hydrogen, propylene, propane, acetylene, MAPP, or kerosene) are mixed with oxygen in a combustion chamber and accelerated through an 8–30 cm (3–12 in.) confining nozzle/barrel. Gas exit velocities reach 1525–1825 m/s (5000–6000 ft/s), producing visible supersonic shock diamonds.',
+        feedstock: 'Primarily powders (WC/Co, Cr3C2/NiCr, MCrAlY, Ni/Co superalloys, stainless steels); some systems can also spray wire feedstock at rates of 2.3–14 kg/h (5–30 lb/h). Volumetric powder feed rates are tightly controlled (~6–9 cm³/min in low-pressure designs).',
+        equipment: 'High-flow oxygen/fuel/carrier gas circuits with flashback arrestors, HVOF spray gun (combustion chamber, powder injector, OFHC copper nozzle), active water- or air-cooling circuits, high-pressure powder feeder, safety interlocks, and console purging.',
+        parameters: 'Chamber pressures exceed 241 kPa (35 psi) for high-velocity gas systems (~527 MJ heat input) and reach 620–827 kPa (90–120 psi) for hypervelocity kerosene-fueled systems (~1 GJ input). Noise levels range from ~125+ dBA (low-pressure) to 133+ dBA (high-pressure kerosene).',
+        characteristics: 'Coating porosity is typically <1% with bond strengths often exceeding the ~83 MPa (12 ksi) limit of ASTM C 633 adhesives. Lower average particle temperatures than plasma spray minimize WC decomposition (to W2C) and preserve high hardness. High-pressure kerosene guns promote beneficial compressive residual stresses.',
+        advantages: 'Produces extremely dense, hard, wear-resistant coatings comparable to D-Gun with lower oxide content and better carbide retention than plasma spray. Disadvantage: high noise levels require acoustic enclosures, and liquid-fuel DE (35–50%) is lower than gas-fuel HVOF DE (50–70%).',
+        applications: 'Aerospace turbine components (MCrAlY, WC/Co), oil & gas valves and pump shafts, power generation, printing rolls, steel rolls, and hard-chrome replacement.'
+      },
+      {
+        id: 'hvolf', name: 'High-Velocity Oxy-Liquid Fuel (HVOLF)',
+        short: 'Supersonic liquid-fuel combustion process (e.g., kerosene) delivering ultra-dense carbide and metallic coatings at high deposition rates.',
+        img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Fuel Type': 'Liquid (Kerosene)', 'Chamber Pressure': '620–827 kPa (90–120 psi)', 'Heat Input': '~1 GJ (~1M Btu)', 'Fuel Flow': '23–26 L/h (6–7 gal/h)', 'DE Range': '35–50%', 'Noise Level': '133+ dBA' },
+        intro: 'High-Velocity Oxy-Liquid Fuel (HVOLF) is the high-pressure, liquid-fueled class of HVOF combustion spraying, typically fueled with kerosene and pure oxygen (or air in HVAF variants) for hypervelocity particle acceleration.',
+        principle: 'Liquid fuel such as kerosene is atomized and combusted with oxygen in a water-cooled chamber at 620–827 kPa (90–120 psi). Powders are radially injected downstream of the combustor exit and accelerated to supersonic velocities.',
+        feedstock: 'Tungsten carbide cermets (WC-Co, WC-CoCr), chromium carbide (Cr3C2-NiCr), MCrAlY, Inconel 625/718, Stellite, and corrosion-resistant metallic powders.',
+        equipment: 'Liquid fuel pumps and metering controls, high-volume oxygen/air supply, water-cooled combustion chamber and barrel, radial powder injector, and acoustic enclosure.',
+        parameters: 'Typical kerosene flow: 23–26 L/h (6–7 gal/h); oxygen flow: ~944 sLm (2000 scfh). High chamber pressure drives peening action by coarser particles in the feed distribution.',
+        characteristics: 'Generates very dense (<1% porosity) coatings with low oxidation and beneficial compressive residual stress, making it suitable for thick, fatigue-sensitive wear and corrosion coatings.',
+        advantages: 'Ultra-high particle kinetic energy, low thermal degradation of carbides, and strong compressive stress control. Trade-off: lower deposition efficiency (35–50%) compared to gas-fueled HVOF (50–70%) and loud operating noise (133+ dBA).',
+        applications: 'Aircraft landing gear, gas turbine blades (MCrAlY), hydraulic rods, petrochemical valve gates, and heavy industrial wear components.'
+      },
+      {
+        id: 'aps', name: 'Atmospheric Plasma Spray (APS)',
+        short: 'High-temperature plasma jet ideal for melting high-melting-point ceramic oxides and thermal barrier coatings.',
+        img: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Jet Temp': '6000–15,000 °C (Core >20,000 °C)', 'Jet Velocity': '300–1000 m/s', 'Particle Velocity': '200–800 m/s', 'Power Input': '40–200 kW', 'Feed Rate': '50–150 g/min', 'Bond Strength': '<68 MPa (<10 ksi)' },
+        intro: 'Atmospheric Plasma Spray (APS) is the most flexible thermal spray process with respect to sprayable materials because its plasma temperatures exceed the melting point of any known substance. The first plasma spray coating process was introduced by Reinecke in 1939.',
+        principle: 'A dc electric arc struck between a 1–2% thoriated tungsten cathode and a water-cooled OFHC copper anode/nozzle ionizes plasma-forming gases (Ar, Ar/He, Ar/H2, N2, or N2/H2). Vortex gas flow stabilizes the arc and rotates the anode attachment to reduce erosion.',
+        feedstock: 'Powder feedstock (typically 10–100 µm; preferred 10–45 µm), including oxide ceramics (Al2O3, Cr2O3, TiO2, YSZ), carbides, pure metals, superalloys, and MCrAlY bond coats.',
+        equipment: 'Constant-current dc power supply (SCR or inverter), high-frequency RF arc starter, plasma torch (anode/cathode/gas injector/powder injector), mass flow controllers, high-pressure water-cooling circuit (1.0–1.7 MPa), and powder feeder.',
+        parameters: 'Commercial guns operate at 20–200 kW with gas flows of 100–200 sLm. Internal powder injection yields longer dwell times and uniform heating, while external injection separates nozzle and port alignment.',
+        characteristics: 'Coating density typically ranges from 90–95% (up to >99% depending on parameters) with porosity adjustable from <1% up to 40% (e.g., for medical implants or TBCs). Air entrainment produces moderate oxide inclusions.',
+        advantages: 'Unmatched material flexibility and high deposition rates for high-melting-point ceramics. Limitation: higher thermal load than arc spray, line-of-sight access, and electrode wear over time.',
+        applications: 'Thermal barrier coatings (YSZ), electrical insulation (Al2O3), wear-resistant ceramics (Cr2O3), biomedical implants (HAP, porous Ti), and abradable turbine seals.'
+      },
+      {
+        id: 'flame', name: 'Flame Spray (LVOF)',
+        short: 'Versatile low-velocity oxy-fuel (LVOF) combustion process capable of both powder and wire (as well as rod) feedstocks.',
+        img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Jet Temp': '2600–3500 K (>2600 °C)', 'Jet Velocity': '50–100 m/s', 'Particle Velocity': '50–100 m/s', 'Feedstock': 'Powder, Wire & Rod', 'Density Range': '85–98%', 'Bond Strength': '7–18 MPa (1–3 ksi)' },
+        intro: 'Conventional Flame Spray (LVOF — Low-Velocity Oxy-Fuel) was the first thermal spray process developed (~1910, originating from M.U. Schoop’s patents from 1882–1889). Unlike HVOF, it uses external, open-flame combustion at low velocity. Flame spray (LVOF) is capable of spraying both powder feedstock and wire feedstock (as well as ceramic rods).',
+        principle: 'A fuel gas (most commonly acetylene) mixed with oxygen combusts externally at the front of the nozzle. Powder is aspirated or carrier-fed axially into the flame, while wires or rods are mechanically driven through the nozzle center and atomized by a concentrated air cap jet.',
+        feedstock: 'Capable of both powder and wire feedstock (plus ceramic rods). Powders include self-fluxing alloys (NiCrBSi), metals, ceramics, and polymers (EVA, nylon, PVC). Wires and rods melt more completely than powders, yielding finer droplets and denser, smoother coatings.',
+        equipment: 'Gas supply (oxygen, fuel), air supply, hoses, regulators, rotameters, flashback arrestors, flame spray gun (torch body, nozzle, atomizing air cap), gravity-fed powder canister or external carrier-gas powder feeder, and air-turbine drive rolls for wire/rod feeding.',
+        parameters: 'Power equivalent ~20 kW; gas flow 100–200 sLm; typical feed rates of 30–50 g/min for powders and 2–9 kg/h for wires. Fuel-to-oxygen ratio is tuned to neutral or slightly reducing to minimize in-flight oxidation.',
+        characteristics: 'Porosity typically ranges from 2–15% (10–15% for standard as-sprayed powders; <0.5% for fused self-fluxing alloys). Bond strength is lower than HVOF/APS unless fused metallurgically.',
+        advantages: 'Low capital cost, portability for field/on-site repairs, and versatility across powders, wires, rods, and polymers. Limitation: lower particle velocity yields higher porosity and lower bond strength in as-sprayed metallic coatings.',
+        applications: 'Corrosion protection (Zn, Al), shaft reclamation, self-fluxing wear coatings (NiCrBSi), polymer barrier coatings, and ceramic rod spraying.'
+      },
+      {
+        id: 'arc', name: 'Twin-Wire Electric Arc Spray',
+        short: 'High-deposition, strictly wire-fed process using a DC electric arc between two consumable wires; supports cored wires and pseudo-alloys.',
+        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Arc Temp': '4000–6000 °C', 'Particle Velocity': '100–300 m/s', 'Feedstock': 'Wire Only (Solid & Cored)', 'Deposition Rate': '5–30 kg/h', 'Bond Strength': '25–50 MPa', 'Thermal Efficiency': 'Very High' },
+        intro: 'Twin-Wire Electric Arc Spray is a strictly wire-fed thermal spray process in which a direct current (DC) electric arc is struck between two continuously fed, electrically conductive wires. No external combustion gases or plasma gases are required for melting.',
+        principle: 'Two consumable wires (one positive, one negative) are driven to converge at an arc point. The resulting DC arc melts the wire tips, and a high-velocity compressed air (or nitrogen) atomizing jet strips and propels the molten droplets toward the substrate.',
+        feedstock: 'Strictly wire feedstock only—including solid ductile metal/alloy wires (Zn, Al, Zn-15Al, stainless steels, NiAl, bronzes) and tubular cored wires containing carbides or amorphous alloys. Feeding two dissimilar wires simultaneously creates unique pseudo-alloy coatings (e.g., steel + bronze).',
+        equipment: 'Constant-voltage DC power supply (20–40 V, 100–600 A), twin-wire push/pull feeder, arc spray gun with contact tips and air cap, and clean, dry compressed air or nitrogen supply.',
+        parameters: 'Arc voltage (24–36 V) controls droplet size and coating roughness; amperage controls spray rate; atomizing air pressure (0.4–0.7 MPa) governs particle velocity and density.',
+        characteristics: 'High bond strength (especially with Ni-5Al bond coats), low substrate heat input (minimizing distortion), and moderate porosity (3–10%). Nitrogen atomization significantly reduces oxide content.',
+        advantages: 'Highest thermal efficiency and deposition rate of conventional processes, low operating cost, minimal substrate heating, and capability to deposit pseudo-alloys and cored-wire cermets. Limitation: restricted to electrically conductive wire feedstocks.',
+        applications: 'Infrastructure corrosion protection (bridges, wind towers, marine structures with Zn/Al), boiler tube erosion-corrosion shields, roll resurfacing, and automotive cylinder bores.'
+      },
+      {
+        id: 'cold-spray', name: 'Cold Spray (Kinetic Metallization)',
+        short: 'Solid-state supersonic deposition process accelerating unmelted metal powders above critical velocity to form oxide-free, dense coatings.',
+        img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Gas Temp': '200–1000 °C (Below Melting)', 'Particle Velocity': '500–1200 m/s', 'State': 'Solid-State', 'Porosity': '<0.5%', 'Oxide Content': 'Virtually Zero', 'Residual Stress': 'Compressive' },
+        intro: 'Cold Spray (Cold Gas Dynamic Spray) is a solid-state deposition technology developed in the mid-1980s. Because particles remain below their melting point throughout flight, oxidation, phase transformations, and thermal shrinkage stresses are virtually eliminated.',
+        principle: 'High-pressure preheated propellant gas (nitrogen, helium, or air at 1–5 MPa) expands through a converging-diverging de Laval nozzle to supersonic velocities. Powder particles are accelerated above a material-specific critical velocity and bond upon impact via localized adiabatic shear instability and severe plastic deformation.',
+        feedstock: 'Ductile metallic powders (5–45 µm) such as Cu, Al, Ti, Ni, Ta, stainless steels, Inconel, and metal-matrix composites (e.g., Cu-graphene, Al-Al₂O₃, Cu-WC). Brittle pure ceramics cannot be cold sprayed alone without a ductile metallic binder.',
+        equipment: 'High-pressure gas heater, de Laval supersonic nozzle (WC, SiC, or PBI), high-pressure powder feeder, gas control console, and optional helium recovery system.',
+        parameters: 'Gas stagnation pressure (up to 5 MPa), gas preheat temperature (up to 1000 °C), nozzle geometry/expansion ratio, stand-off distance (15–40 mm), and powder size distribution.',
+        characteristics: 'Near-wrought density (>99.5%), virtually zero oxide content, retention of original feedstock phases/nanostructures, high electrical/thermal conductivity, and beneficial compressive residual stresses enabling thick additive build-ups.',
+        advantages: 'Eliminates melting-induced defects (oxidation, decarburization, tensile cracking), supports additive manufacturing and dimensional repair of heat-sensitive alloys (Al, Mg, Ti). Limitation: high helium cost (when required) and limited to ductile feedstocks.',
+        applications: 'Aerospace structural repair (Mg/Al gearboxes), copper-based heat spreaders and cold-spray additive manufacturing, sputtering targets, corrosion barriers, and biomedical Ti coatings.'
+      },
+      {
+        id: 'd-gun', name: 'Detonation Gun (D-Gun)',
+        short: 'Pulsed supersonic detonation process delivering ultra-dense, high-hardness carbide and ceramic coatings with exceptional bond strength.',
+        img: 'https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Jet Temp': '3000–4000 °C', 'Particle Velocity': '800–1200 m/s', 'Firing Rate': '3–10 Hz', 'Porosity': '<0.5–1%', 'Bond Strength': '>80 MPa', 'Noise Level': '>145 dBA' },
+        intro: 'Developed by Union Carbide in the 1950s, Detonation Gun (D-Gun) spraying uses controlled, repetitive explosive detonations inside a long water-cooled barrel to heat and accelerate powder particles to extreme kinetic energies.',
+        principle: 'Metered charges of oxygen, acetylene, and powder are injected into a ~1 m barrel and ignited by a spark plug. The resulting detonation wave travels down the barrel at ~3000 m/s, heating and propelling particles onto the substrate, followed by a nitrogen purge cycle.',
+        feedstock: 'Tungsten carbide (WC-Co), chromium carbide (Cr₃C₂-NiCr), alumina, chromia, and high-temperature superalloys.',
+        equipment: 'Water-cooled detonation barrel, precision gas-metering valves, spark ignition unit, nitrogen purge system, and heavily sound-attenuated robotic enclosure.',
+        parameters: 'O₂/C₂H₂ ratio, barrel fill volume, firing frequency (typically 4–8 shots/sec), and stand-off distance (~100–150 mm).',
+        characteristics: 'Ultra-dense (<1% porosity), extremely high hardness and wear resistance, compressive residual stresses, and low substrate heating due to pulsed duty cycle.',
+        advantages: 'Benchmark wear resistance and coating density for critical aerospace and industrial parts. Limitation: proprietary/specialized equipment, lower throughput than continuous HVOF, and extreme acoustic noise.',
+        applications: 'Jet engine compressor blades, mid-span stiffeners, nuclear valve seats, and high-wear precision shafts.'
+      },
+      {
+        id: 'vps', name: 'Vacuum / Low-Pressure Plasma Spray (VPS / LPPS)',
+        short: 'Controlled-atmosphere plasma spraying inside a vacuum chamber for oxide-free reactive metals and dense MCrAlY bond coats.',
+        img: 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Chamber Pressure': '50–200 mbar', 'Jet Velocity': '1500–3000 m/s', 'Oxide Content': 'Ultra-Low (<0.1%)', 'Porosity': '<0.5%', 'Substrate Temp': '600–900 °C', 'Bond Type': 'Metallurgical / Diffusion' },
+        intro: 'Vacuum Plasma Spray (VPS), also called Low-Pressure Plasma Spray (LPPS), operates a plasma torch inside an evacuated chamber backfilled with inert argon, eliminating atmospheric oxygen interaction.',
+        principle: 'Operating at reduced pressure (50–200 mbar) lengthens and accelerates the plasma plume. A transferred arc is often used prior to spraying to sputter-clean and preheat the substrate, promoting metallurgical diffusion bonding.',
+        feedstock: 'Reactive metals (Ti, Ta, Nb), MCrAlY bond coats, refractory alloys, and solid oxide fuel cell (SOFC) electrolytes.',
+        equipment: 'Vacuum chamber, roughing/roots pumping system, inert gas backfill, high-power plasma torch, transferred-arc power supply, and multi-axis internal robotics.',
+        parameters: 'Chamber pressure, plasma power (60–120 kW), transferred-arc cleaning current, and longer stand-off distances (250–400 mm).',
+        characteristics: 'Oxide-free, near-100% dense microstructures with strong metallurgical bonding and uniform high-temperature performance.',
+        advantages: 'Unmatched purity for reactive metals and premium turbine bond coats. Limitation: high capital cost, batch-processing cycle times, and part size restricted by chamber dimensions.',
+        applications: 'Industrial gas turbine blades (MCrAlY), biomedical porous titanium implants, rocket nozzles, and SOFC layers.'
+      },
+      {
+        id: 'sps', name: 'Suspension & Solution Precursor Plasma Spray (SPS / SPPS)',
+        short: 'Liquid-feedstock plasma processes enabling nanostructured, columnar, and finely engineered ceramic coatings.',
+        img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=75',
+        specs: { 'Particle Size': '50 nm – 5 µm', 'Feedstock': 'Liquid Suspension / Precursor', 'Microstructure': 'Columnar / Nanostructured', 'Thermal Cond.': 'Ultra-Low (TBC)', 'Stand-Off': '40–80 mm', 'Process': 'High-Enthalpy Plasma' },
+        intro: 'Suspension Plasma Spray (SPS) and Solution Precursor Plasma Spray (SPPS) replace conventional dry powders with sub-micron ceramic suspensions or chemical salt solutions to overcome flowability limits of nanoparticles.',
+        principle: 'Liquid droplets are atomized or injected as a stream into the plasma core. The liquid solvent (water or ethanol) rapidly evaporates, leaving fine nanoparticles (SPS) or precipitating/pyrolyzing oxides in-flight (SPPS) that impact the substrate at short stand-off distances.',
+        feedstock: 'YSZ, gadolinium zirconate, Al₂O₃, TiO₂, Cr₂O₃, and hydroxyapatite dispersed in water/alcohol or metal-salt precursor solutions.',
+        equipment: 'High-power/cascaded plasma torch (e.g., Axial III, Triplex), pressurized liquid feed tank, peristaltic/mass-flow liquid delivery, and precision atomizing/stream injectors.',
+        parameters: 'Solid loading (10–30 wt%), liquid feed rate, injector nozzle diameter, short stand-off distance (40–80 mm), and high plasma enthalpy.',
+        characteristics: 'Produces strain-tolerant columnar TBC microstructures (similar to EB-PVD at lower cost), ultra-smooth wear surfaces, or dense thin electrolyte membranes (<20 µm).',
+        advantages: 'Tailorable nano/sub-micron microstructures and superior thermal shock resistance. Limitation: lower deposition efficiency and higher energy consumption to evaporate carrier liquid.',
+        applications: 'Next-generation aerospace TBCs, solid oxide fuel cells (SOFC), photocatalytic TiO₂ surfaces, and superhydrophobic coatings.'
+      }
+    ];
+
+    const POWDERS = [
+      { no: 1, name: 'WC-12Co', comp: '88% WC, 12% Co', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 2, name: 'WC-17Co', comp: '83% WC, 17% Co', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 3, name: 'WC-10Co-4Cr', comp: '86% WC, 10% Co, 4% Cr', procs: ['HVOF', 'HVOLF'] },
+      { no: 4, name: 'WC-10Ni', comp: '90% WC, 10% Ni', procs: ['HVOF', 'HVOLF'] },
+      { no: 5, name: 'WC-20Cr₃C₂-7Ni', comp: '73% WC, 20% Cr₃C₂, 7% Ni', procs: ['HVOF', 'HVOLF'] },
+      { no: 6, name: 'Cr₃C₂-25NiCr', comp: '75% Cr₃C₂, 20% Ni, 5% Cr', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 7, name: 'Cr₃C₂-20NiCr', comp: '80% Cr₃C₂, 16% Ni, 4% Cr', procs: ['HVOF', 'HVOLF'] },
+      { no: 8, name: 'Cr₃C₂-35NiCr', comp: '65% Cr₃C₂, 28% Ni, 7% Cr', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 9, name: 'Al₂O₃ (White Alumina)', comp: '99.5% Al₂O₃', procs: ['Plasma', 'Flame'] },
+      { no: 10, name: 'Al₂O₃-3TiO₂', comp: '97% Al₂O₃, 3% TiO₂', procs: ['Plasma'] },
+      { no: 11, name: 'Al₂O₃-13TiO₂', comp: '87% Al₂O₃, 13% TiO₂', procs: ['Plasma'] },
+      { no: 12, name: 'Al₂O₃-40TiO₂', comp: '60% Al₂O₃, 40% TiO₂', procs: ['Plasma'] },
+      { no: 13, name: 'Cr₂O₃ (Chromia)', comp: '99% Cr₂O₃', procs: ['Plasma'] },
+      { no: 14, name: 'Cr₂O₃-5SiO₂-3TiO₂', comp: '92% Cr₂O₃, 5% SiO₂, 3% TiO₂', procs: ['Plasma'] },
+      { no: 15, name: 'TiO₂ (Titania)', comp: '99% TiO₂', procs: ['Plasma', 'HVOF'] },
+      { no: 16, name: 'ZrO₂-8Y₂O₃ (YSZ)', comp: '92% ZrO₂, 8% Y₂O₃', procs: ['Plasma'] },
+      { no: 17, name: 'ZrO₂-20Y₂O₃', comp: '80% ZrO₂, 20% Y₂O₃', procs: ['Plasma'] },
+      { no: 18, name: 'ZrO₂-24MgO', comp: '76% ZrO₂, 24% MgO', procs: ['Plasma'] },
+      { no: 19, name: 'ZrO₂-5CaO', comp: '95% ZrO₂, 5% CaO', procs: ['Plasma'] },
+      { no: 20, name: 'MgAl₂O₄ (Spinel)', comp: '71.7% Al₂O₃, 28.3% MgO', procs: ['Plasma'] },
+      { no: 21, name: 'Hydroxyapatite (HAP)', comp: 'Ca₁₀(PO₄)₆(OH)₂', procs: ['Plasma'] },
+      { no: 22, name: 'Ni-5Al (Bond Coat)', comp: '95% Ni, 5% Al', procs: ['Plasma', 'HVOF', 'Flame'] },
+      { no: 23, name: 'Ni-20Al', comp: '80% Ni, 20% Al', procs: ['Plasma', 'Flame'] },
+      { no: 24, name: 'Ni-20Cr', comp: '80% Ni, 20% Cr', procs: ['HVOF', 'HVOLF', 'Plasma', 'Flame'] },
+      { no: 25, name: 'Ni-50Cr', comp: '50% Ni, 50% Cr', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 26, name: 'NiCrAlY', comp: 'Ni-22Cr-10Al-1Y', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 27, name: 'CoNiCrAlY', comp: 'Co-32Ni-21Cr-8Al-0.5Y', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 28, name: 'NiCoCrAlY', comp: 'Ni-23Co-17Cr-12.5Al-0.5Y', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 29, name: 'Inconel 625', comp: 'Ni-21.5Cr-9Mo-3.6Nb', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 30, name: 'Inconel 718', comp: 'Ni-19Cr-18.5Fe-5.1Nb-3Mo', procs: ['HVOF', 'HVOLF', 'Cold Spray'] },
+      { no: 31, name: 'Hastelloy C-276', comp: 'Ni-16Cr-16Mo-5.5Fe-4W', procs: ['HVOF', 'HVOLF'] },
+      { no: 32, name: 'Stellite 6', comp: 'Co-28Cr-4.5W-1.2C', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 33, name: 'Stellite 12', comp: 'Co-29Cr-8.5W-1.4C', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 34, name: 'Tribaloy T-400', comp: 'Co-28.5Mo-8.5Cr-2.6Si', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 35, name: 'Tribaloy T-800', comp: 'Co-28.5Mo-17.5Cr-3.4Si', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 36, name: 'NiCrBSi (HRC 40)', comp: 'Ni-10Cr-2B-3Si-0.4C', procs: ['Flame', 'HVOF', 'HVOLF'] },
+      { no: 37, name: 'NiCrBSi (HRC 50)', comp: 'Ni-13Cr-2.8B-3.8Si-0.6C', procs: ['Flame', 'HVOF', 'HVOLF'] },
+      { no: 38, name: 'NiCrBSi (HRC 60)', comp: 'Ni-16Cr-3.5B-4.2Si-0.8C', procs: ['Flame', 'HVOF', 'HVOLF'] },
+      { no: 39, name: 'NiCrBSi + 35% WC', comp: '65% NiCrBSi, 35% WC', procs: ['Flame', 'HVOF', 'HVOLF'] },
+      { no: 40, name: '316L Stainless Steel', comp: 'Fe-17Cr-12Ni-2.5Mo', procs: ['HVOF', 'HVOLF', 'Plasma', 'Cold Spray'] },
+      { no: 41, name: '420 Stainless Steel', comp: 'Fe-13Cr-0.35C', procs: ['HVOF', 'HVOLF', 'Flame'] },
+      { no: 42, name: 'FeCrAlY', comp: 'Fe-20Cr-5Al-0.5Y', procs: ['HVOF', 'HVOLF', 'Plasma'] },
+      { no: 43, name: 'Pure Molybdenum', comp: '99.5% Mo', procs: ['Plasma', 'Flame'] },
+      { no: 44, name: 'Mo-NiCrBSi Blend', comp: '75% Mo, 25% NiCrBSi', procs: ['Plasma', 'HVOF'] },
+      { no: 45, name: 'Pure Aluminum', comp: '99.5% Al', procs: ['Cold Spray', 'Plasma', 'Flame'] },
+      { no: 46, name: 'Al-12Si', comp: '88% Al, 12% Si', procs: ['Cold Spray', 'Plasma', 'Flame'] },
+      { no: 47, name: 'Al-Si-Polyester (Abradable)', comp: 'Al-12Si + 40% Polyester', procs: ['Plasma'] },
+      { no: 48, name: 'Pure Copper', comp: '99.8% Cu', procs: ['Cold Spray', 'Plasma', 'HVOF'] },
+      { no: 49, name: 'Cu-38Ni-5In', comp: 'Cu-38Ni-5In', procs: ['Plasma', 'HVOF'] },
+      { no: 50, name: 'Aluminum Bronze', comp: 'Cu-9.5Al-1Fe', procs: ['Plasma', 'HVOF', 'Flame'] },
+      { no: 51, name: 'Pure Titanium', comp: '99.5% Ti', procs: ['Cold Spray', 'Plasma'] },
+      { no: 52, name: 'Ti-6Al-4V', comp: 'Ti-6Al-4V', procs: ['Cold Spray', 'Plasma'] },
+      { no: 53, name: 'Pure Zinc', comp: '99.9% Zn', procs: ['Flame', 'Cold Spray'] },
+      { no: 54, name: 'PEEK Polymer Powder', comp: 'Polyether Ether Ketone', procs: ['Flame', 'Cold Spray'] }
+    ];
+
+    const WIRES = [
+      { no: 1, name: 'Pure Zinc (99.99%)', cat: 'Zinc & Aluminum', comp: '99.99% Zn', metco: 'Metco Zinc', hard: 'HRB 20–30' },
+      { no: 2, name: 'Pure Aluminum (1100/1350)', cat: 'Zinc & Aluminum', comp: '99.5% Al', metco: 'Metco Aluminum', hard: 'HRB 25–35' },
+      { no: 3, name: 'Zinc-Aluminum 85/15', cat: 'Zinc & Aluminum', comp: '85% Zn, 15% Al', metco: 'Metco 85/15', hard: 'HRB 30–40' },
+      { no: 4, name: 'Aluminum-5% Magnesium', cat: 'Zinc & Aluminum', comp: '95% Al, 5% Mg', metco: 'Al-5Mg', hard: 'HRB 40–50' },
+      { no: 5, name: 'Aluminum-12% Silicon', cat: 'Zinc & Aluminum', comp: '88% Al, 12% Si', metco: 'SF Aluminum', hard: 'HRB 45–55' },
+      { no: 6, name: 'Aluminum-2% Zinc', cat: 'Zinc & Aluminum', comp: '98% Al, 2% Zn', metco: 'Al-2Zn', hard: 'HRB 28–38' },
+      { no: 7, name: 'Carbon Steel 1010', cat: 'Carbon & Alloy Steels', comp: 'Fe-0.10C-0.4Mn', metco: 'Sprasteel 10', hard: 'HRB 85–95' },
+      { no: 8, name: 'Carbon Steel 1025', cat: 'Carbon & Alloy Steels', comp: 'Fe-0.25C-0.6Mn', metco: 'Sprasteel 25', hard: 'HRC 25–30' },
+      { no: 9, name: 'Carbon Steel 1080', cat: 'Carbon & Alloy Steels', comp: 'Fe-0.80C-0.7Mn', metco: 'Sprasteel 80', hard: 'HRC 35–42' },
+      { no: 10, name: 'Low-Shrinkage Steel', cat: 'Carbon & Alloy Steels', comp: 'Fe-0.18C-1.8Mn-0.5Mo', metco: 'Sprasteel LS', hard: 'HRC 28–34' },
+      { no: 11, name: '13% Cr Martensitic SS (420)', cat: 'Stainless Steels', comp: 'Fe-13Cr-0.35C-0.5Mn', metco: 'Metcoloy 2', hard: 'HRC 35–42' },
+      { no: 12, name: '304L Stainless Steel', cat: 'Stainless Steels', comp: 'Fe-18.5Cr-9.5Ni-0.03C', metco: 'Metcoloy 1', hard: 'HRB 78–85' },
+      { no: 13, name: '316L Stainless Steel', cat: 'Stainless Steels', comp: 'Fe-17Cr-12Ni-2.5Mo', metco: 'Metcoloy 4', hard: 'HRB 75–82' },
+      { no: 14, name: '308L Stainless Steel', cat: 'Stainless Steels', comp: 'Fe-20Cr-10Ni-0.03C', metco: 'ER308L', hard: 'HRB 78–86' },
+      { no: 15, name: '431 Stainless Steel', cat: 'Stainless Steels', comp: 'Fe-16Cr-2Ni-0.15C', metco: 'Metcoloy 33', hard: 'HRC 30–36' },
+      { no: 16, name: '18-8-6 Mn Stainless', cat: 'Stainless Steels', comp: 'Fe-18Cr-8Ni-6Mn', metco: 'Metcoloy 5', hard: 'HRB 85–92' },
+      { no: 17, name: 'Nickel-5% Aluminum (95/5)', cat: 'Nickel & Superalloys', comp: '95% Ni, 5% Al', metco: 'Metco 8400', hard: 'HRB 75–85' },
+      { no: 18, name: 'Nickel-20% Chromium (80/20)', cat: 'Nickel & Superalloys', comp: '80% Ni, 20% Cr', metco: 'Metco 8420', hard: 'HRB 85–92' },
+      { no: 19, name: 'Nickel-45% Chromium', cat: 'Nickel & Superalloys', comp: '55% Ni, 45% Cr', metco: 'Ni-45Cr', hard: 'HRC 35–42' },
+      { no: 20, name: 'Inconel 625 Wire', cat: 'Nickel & Superalloys', comp: 'Ni-21.5Cr-9Mo-3.6Nb', metco: 'Metco 8625', hard: 'HRC 25–32' },
+      { no: 21, name: 'Monel 400 Wire', cat: 'Nickel & Superalloys', comp: '67% Ni, 30% Cu, 2% Fe', metco: 'Metcoloy 400', hard: 'HRB 72–80' },
+      { no: 22, name: 'Pure Nickel 200', cat: 'Nickel & Superalloys', comp: '99.2% Ni', metco: 'Metco Nickel', hard: 'HRB 65–75' },
+      { no: 23, name: 'Hastelloy C-276 Wire', cat: 'Nickel & Superalloys', comp: 'Ni-16Cr-16Mo-5Fe-4W', metco: 'ERNiCrMo-4', hard: 'HRC 28–35' },
+      { no: 24, name: 'Pure Copper', cat: 'Copper & Bronzes', comp: '99.9% Cu', metco: 'Metco Copper', hard: 'HRB 40–50' },
+      { no: 25, name: 'Aluminum Bronze (90/10)', cat: 'Copper & Bronzes', comp: 'Cu-9.5Al-1Fe', metco: 'Sprabronze AA', hard: 'HRB 75–85' },
+      { no: 26, name: 'Phosphor Bronze', cat: 'Copper & Bronzes', comp: 'Cu-5Sn-0.2P', metco: 'Sprabronze P', hard: 'HRB 60–70' },
+      { no: 27, name: 'Silicon Bronze', cat: 'Copper & Bronzes', comp: 'Cu-3Si-1Mn', metco: 'ERCusi-A', hard: 'HRB 65–75' },
+      { no: 28, name: 'Naval Brass (60/40)', cat: 'Copper & Bronzes', comp: '60% Cu, 39% Zn, 1% Sn', metco: 'Sprabrass Y', hard: 'HRB 55–65' },
+      { no: 29, name: 'Pure Molybdenum Wire', cat: 'Refractory & Special', comp: '99.9% Mo', metco: 'Sprabond', hard: 'HRC 38–45' },
+      { no: 30, name: 'Pure Tin (Babbitt Base)', cat: 'Refractory & Special', comp: '99.8% Sn', metco: 'Metco Tin', hard: 'HB 10–15' },
+      { no: 31, name: 'Babbitt Alloy (Sn-Sb-Cu)', cat: 'Refractory & Special', comp: '89% Sn, 7.5% Sb, 3.5% Cu', metco: 'Sprababbitt A', hard: 'HB 22–28' },
+      { no: 32, name: 'Pure Titanium Wire', cat: 'Refractory & Special', comp: '99.5% Ti', metco: 'ERTi-1', hard: 'HRB 80–90' },
+      { no: 33, name: 'FeCrAlY Cored Wire', cat: 'Refractory & Special', comp: 'Fe-22Cr-6Al-0.5Y', metco: 'Cored FeCrAl', hard: 'HRC 32–40' },
+      { no: 34, name: 'NiCr-WC Cored Wire', cat: 'Refractory & Special', comp: 'NiCr Sheath + WC Core', metco: 'Cored Carbide', hard: 'HRC 58–65' }
+    ];
+
+    const APPLICATIONS = [
+      { id: 'aerospace', title: 'Aerospace & Aviation', desc: 'Thermal barrier coatings (YSZ), MCrAlY bond coats, abradable seals, and HVOF WC-CoCr on landing gear.', img: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=800&q=75' },
+      { id: 'power', title: 'Power Generation', desc: 'Boiler tube erosion-corrosion shields (NiCr, FeCrAl), gas turbine blades, and hydro-turbine runner cavitation protection.', img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=75' },
+      { id: 'oilgas', title: 'Oil, Gas & Petrochemical', desc: 'Ball valves, pump plungers, mud rotors, and compressor rods coated with HVOF WC-CoCr and Stellite alloys.', img: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=800&q=75' },
+      { id: 'steel', title: 'Steel, Paper & Printing Rolls', desc: 'Anilox rolls (Cr₂O₃), yankee dryers, hearth rolls, and sink rolls engineered for wear and molten-metal resistance.', img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=75' },
+      { id: 'automotive', title: 'Automotive & Mobility', desc: 'Twin-wire arc sprayed cylinder bores, piston rings (Mo), synchronizer rings, and EV battery thermal management plates.', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=75' },
+      { id: 'biomedical', title: 'Biomedical Implants', desc: 'Plasma-sprayed hydroxyapatite (HAP) and porous titanium coatings promoting osseointegration on hip and knee prostheses.', img: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=75' },
+      { id: 'marine', title: 'Marine & Infrastructure', desc: 'Long-life Zn, Al, and Zn-15Al cathodic corrosion protection for bridges, offshore platforms, and ship decks.', img: 'https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=75' },
+      { id: 'electronics', title: 'Semiconductor & Electronics', desc: 'High-purity Y₂O₃ and Al₂O₃ plasma-etch resistant chamber liners, dielectric layers, and cold-sprayed copper heat spreaders.', img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=75' }
+    ];
+
+    const FAQS = [
+      { q: 'What is thermal spray?', a: 'Thermal spray is a family of surface engineering processes in which metallic, ceramic, cermet, or polymeric feedstocks (in powder, wire, rod, or suspension form) are heated and accelerated by a combustion flame, electric arc, plasma jet, or supersonic gas stream onto a prepared substrate. Upon impact, particles flatten into thin lamellae (splats) that build up a functional coating without significantly heating or distorting the base component.' },
+      { q: 'How do HVOF and Atmospheric Plasma Spray (APS) differ?', a: 'HVOF uses supersonic oxy-fuel combustion (lower temperature ~2800 °C, very high particle velocity up to 1000 m/s), making it ideal for dense, low-oxide carbides (WC-CoCr) and superalloys. APS uses a much hotter ionized plasma jet (>10,000 °C) at lower velocity, making it the primary choice for melting high-melting-point oxide ceramics like Al₂O₃, Cr₂O₃, and YSZ thermal barrier coatings.' },
+      { q: 'Why is grit blasting required before thermal spraying?', a: 'Most thermal spray coatings rely primarily on mechanical interlocking with the substrate. Angular grit blasting (e.g., aluminum oxide or chilled iron grit) removes surface oxides/contaminants and creates an anchor-tooth roughness profile (typically 50–100 µm Rz) that maximizes tensile bond strength (ASTM C633).' },
+      { q: 'What is the difference between Flame Spray (LVOF) and Electric Arc Spray?', a: 'Flame Spray (LVOF) uses an external oxy-fuel flame and can spray powders, wires, ceramic rods, and polymers. Twin-Wire Electric Arc Spray is strictly a wire-fed process that strikes a DC arc between two conductive wires, delivering much higher deposition rates, lower substrate heating, and the ability to spray cored wires or dissimilar-wire pseudo-alloys.' },
+      { q: 'When should Cold Spray be selected over molten thermal spray processes?', a: 'Cold Spray is selected when oxidation, phase decomposition, or thermal distortion must be avoided—such as depositing pure copper, aluminum, titanium, or repairing heat-sensitive aerospace alloys. Because particles bond in the solid state via supersonic kinetic impact, coatings are near-100% dense and carry compressive residual stresses.' }
+    ];
+
+    /* ========================================================================
+       STATE & NAVIGATION
+       ======================================================================== */
+    let activePowderProc = 'All';
+    let activeWireCat = 'All';
+    let activeHubCat = 'Coating Materials';
+
+    function navigate(pageId, scrollTargetId = null) {
+      triggerHaptic(HAPTICS.detent);
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const targetPage = document.getElementById(`page-${pageId}`);
+      if (targetPage) targetPage.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+
+      document.getElementById('navMenu').classList.remove('open');
+
+      if (scrollTargetId) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      triggerHaptic(HAPTICS.detent);
+      document.getElementById('navMenu').classList.toggle('open');
+    }
+
+    function openMaterialsTab(tab) {
+      navigate('materials');
+      switchMaterialsTab(tab);
+    }
+
+    function switchMaterialsTab(tab) {
+      triggerHaptic(HAPTICS.select);
+      ['powder', 'wire', 'cored'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+        document.getElementById(`panel-${t}`).classList.toggle('active', t === tab);
+      });
+    }
+
+    function filterAndGo(category) {
+      activeHubCat = category;
+      navigate('knowledge-hub');
+      renderHubFilters();
+      renderKnowledgeHub();
+    }
+
+    /* ========================================================================
+       RENDER: TECHNOLOGIES & DETAIL VIEW
+       ======================================================================== */
+    function renderTechnologies() {
+      const dropdown = document.getElementById('techDropdown');
+      const grid = document.getElementById('allTechGrid');
+
+      dropdown.innerHTML = TECHNOLOGIES.map(t =>
+        `<a href="#tech-${t.id}" onclick="openTechDetail('${t.id}')">${t.name}</a>`
+      ).join('');
+
+      grid.innerHTML = TECHNOLOGIES.map(t => `
+        <article class="card haptic-surface tactile" style="cursor:pointer;" onclick="openTechDetail('${t.id}')">
+          <div class="card-img">
+            <img src="${t.img}" alt="${t.name}" loading="lazy" />
+            <span class="card-badge">${t.id.toUpperCase()}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${t.name}</h3>
+            <p class="card-text">${t.short}</p>
+            <span class="card-link">Read Technical Reference →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openTechDetail(id) {
+      const tech = TECHNOLOGIES.find(t => t.id === id);
+      if (!tech) return;
+
+      document.getElementById('tdBreadcrumb').textContent = tech.name;
+      document.getElementById('tdTitle').textContent = tech.name;
+      document.getElementById('tdSubtitle').textContent = tech.short;
+
+      const specsHtml = Object.entries(tech.specs).map(([k, v]) => `
+        <div class="spec-card haptic-surface">
+          <div class="spec-label">${k}</div>
+          <div class="spec-val">${v}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('tdContent').innerHTML = `
+        <div class="spec-grid">${specsHtml}</div>
+        <div class="tech-section-block" id="td-1"><h2><span class="tech-num">01</span> Introduction & History</h2><p>${tech.intro}</p></div>
+        <div class="tech-section-block" id="td-2"><h2><span class="tech-num">02</span> Working Principle</h2><p>${tech.principle}</p></div>
+        <div class="tech-section-block" id="td-3"><h2><span class="tech-num">03</span> Feedstock & Special Coatings</h2><p>${tech.feedstock}</p></div>
+        <div class="tech-section-block" id="td-4"><h2><span class="tech-num">04</span> Equipment & Components</h2><p>${tech.equipment}</p></div>
+        <div class="tech-section-block" id="td-5"><h2><span class="tech-num">05</span> Process Parameters</h2><p>${tech.parameters}</p></div>
+        <div class="tech-section-block" id="td-6"><h2><span class="tech-num">06</span> Coating Characteristics</h2><p>${tech.characteristics}</p></div>
+        <div class="tech-section-block" id="td-7"><h2><span class="tech-num">07</span> Advantages & Limitations</h2><p>${tech.advantages}</p></div>
+        <div class="tech-section-block" id="td-8"><h2><span class="tech-num">08</span> Industrial Applications</h2><p>${tech.applications}</p></div>
+        <div class="tech-section-block" id="td-9" style="border-bottom:none;">
+          <h2><span class="tech-num">09</span> References</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Compiled from ASM International, <em>Handbook of Thermal Spray Technology</em> (J.R. Davis, Ed.), AWS C2.16/C2.16M, and TSA Technical Reference Archives.</p>
+        </div>
+      `;
+
+      navigate('tech-detail');
+    }
+
+    /* ========================================================================
+       RENDER: POWDERS & WIRES + MODALS
+       ======================================================================== */
+    function getProcClass(p) {
+      const low = p.toLowerCase();
+      if (low.includes('hvolf')) return 'hvolf';
+      if (low.includes('hvof')) return 'hvof';
+      if (low.includes('plasma')) return 'plasma';
+      if (low.includes('flame')) return 'flame';
+      if (low.includes('arc')) return 'arc';
+      return '';
+    }
+
+    function renderPowderFilters() {
+      const procs = ['All', 'HVOF', 'HVOLF', 'Plasma', 'Flame', 'Cold Spray'];
+      document.getElementById('materialFilters').innerHTML = procs.map(p => `
+        <button class="pill tactile ${activePowderProc === p ? 'active' : ''}" onclick="setPowderFilter('${p}')">${p}</button>
+      `).join('');
+    }
+
+    function setPowderFilter(proc) {
+      triggerHaptic(HAPTICS.detent);
+      activePowderProc = proc;
+      renderPowderFilters();
+      renderMaterials();
+    }
+
+    function renderMaterials() {
+      const q = (document.getElementById('materialSearch').value || '').toLowerCase().trim();
+      const filtered = POWDERS.filter(m => {
+        const matchProc = activePowderProc === 'All' || m.procs.includes(activePowderProc);
+        const matchQuery = !q || m.name.toLowerCase().includes(q) || m.comp.toLowerCase().includes(q) || m.procs.some(p => p.toLowerCase().includes(q));
+        return matchProc && matchQuery;
+      });
+
+      document.getElementById('matShownCount').textContent = filtered.length;
+      document.getElementById('materialsGrid').innerHTML = filtered.length ? filtered.map(m => `
+        <div class="material-card clickable haptic-surface tactile" onclick="openMaterialModal(${m.no})">
+          <div class="material-card-top">
+            <span class="material-index">Powder #${String(m.no).padStart(2, '0')}</span>
+          </div>
+          <h3>${m.name}</h3>
+          <p class="material-comp">${m.comp}</p>
+          <div class="process-tags">
+            ${m.procs.map(p => `<span class="process-tag ${getProcClass(p)}">${p}</span>`).join('')}
+          </div>
+        </div>
+      `).join('') : `<p style="color:var(--text-muted); grid-column:1/-1;">No powders match your current search or filter.</p>`;
+    }
+
+    function openMaterialModal(no) {
+      const m = POWDERS.find(x => x.no === no);
+      if (!m) return;
+      triggerHaptic(HAPTICS.select);
+      document.getElementById('modalMatNo').textContent = `Powder #${String(m.no).padStart(2, '0')}`;
+      document.getElementById('modalMatName').textContent = m.name;
+      document.getElementById('modalMatComp').textContent = m.comp;
+      document.getElementById('modalMatProcs').innerHTML = m.procs.map(p => `<span class="process-tag ${getProcClass(p)}">${p}</span>`).join('');
+      document.getElementById('materialModal').classList.add('open');
+    }
+
+    function closeMaterialModal(e) {
+      if (!e || e.target.id === 'materialModal') {
+        document.getElementById('materialModal').classList.remove('open');
+      }
+    }
+
+    function renderWireFilters() {
+      const cats = ['All', 'Zinc & Aluminum', 'Carbon & Alloy Steels', 'Stainless Steels', 'Nickel & Superalloys', 'Copper & Bronzes', 'Refractory & Special'];
+      document.getElementById('wireFilters').innerHTML = cats.map(c => `
+        <button class="pill tactile ${activeWireCat === c ? 'active' : ''}" onclick="setWireFilter('${c}')">${c}</button>
+      `).join('');
+    }
+
+    function setWireFilter(cat) {
+      triggerHaptic(HAPTICS.detent);
+      activeWireCat = cat;
+      renderWireFilters();
+      renderWires();
+    }
+
+    function renderWires() {
+      const q = (document.getElementById('wireSearch').value || '').toLowerCase().trim();
+      const filtered = WIRES.filter(w => {
+        const matchCat = activeWireCat === 'All' || w.cat === activeWireCat;
+        const matchQuery = !q || w.name.toLowerCase().includes(q) || w.comp.toLowerCase().includes(q) || w.metco.toLowerCase().includes(q) || w.cat.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('wireShownCount').textContent = filtered.length;
+      document.getElementById('wiresGrid').innerHTML = filtered.length ? filtered.map(w => `
+        <div class="material-card wire-card clickable haptic-surface tactile" onclick="openWireModal(${w.no})">
+          <div class="material-card-top">
+            <span class="material-index wire">Wire #${String(w.no).padStart(2, '0')}</span>
+            <span class="process-tag hardness">${w.hard}</span>
+          </div>
+          <h3>${w.name}</h3>
+          <p class="material-comp">${w.comp}</p>
+          <div class="process-tags">
+            <span class="process-tag arc">${w.cat}</span>
+            <span class="process-tag">${w.metco}</span>
+          </div>
+        </div>
+      `).join('') : `<p style="color:var(--text-muted); grid-column:1/-1;">No wires match your current search or filter.</p>`;
+    }
+
+    function openWireModal(no) {
+      const w = WIRES.find(x => x.no === no);
+      if (!w) return;
+      triggerHaptic(HAPTICS.select);
+      document.getElementById('modalWireNo').textContent = `Wire #${String(w.no).padStart(2, '0')}`;
+      document.getElementById('modalWireName').textContent = w.name;
+      document.getElementById('modalWireCat').textContent = w.cat;
+      document.getElementById('modalWireComp').textContent = w.comp;
+      document.getElementById('modalWireMetco').textContent = w.metco;
+      document.getElementById('modalWireHard').textContent = w.hard;
+      document.getElementById('wireModal').classList.add('open');
+    }
+
+    function closeWireModal(e) {
+      if (!e || e.target.id === 'wireModal') {
+        document.getElementById('wireModal').classList.remove('open');
+      }
+    }
+
+    /* ========================================================================
+       RENDER: APPLICATIONS & FAQS
+       ======================================================================== */
+    function renderApplications() {
+      document.getElementById('appDropdown').innerHTML = APPLICATIONS.map(a =>
+        `<a href="#app-${a.id}" onclick="goToApplication('${a.id}')">${a.title}</a>`
+      ).join('');
+
+      document.getElementById('applicationsGrid').innerHTML = APPLICATIONS.map(a => `
+        <div class="app-card" id="app-card-${a.id}">
+          <img src="${a.img}" alt="${a.title}" loading="lazy" />
+          <div class="app-card-content">
+            <h3>${a.title}</h3>
+            <p>${a.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function goToApplication(id) {
+      navigate('applications');
+      setTimeout(() => {
+        document.querySelectorAll('.app-card').forEach(c => c.classList.remove('highlighted'));
+        const card = document.getElementById(`app-card-${id}`);
+        if (card) {
+          card.classList.add('highlighted');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 120);
+    }
+
+    function renderFaqs() {
+      document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="faq-item" id="faq-${i}">
+          <button class="faq-question tactile" onclick="toggleFaq(${i})" aria-expanded="false">
+            <span>${f.q}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">${f.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(index) {
+      triggerHaptic(HAPTICS.detent);
+      const item = document.getElementById(`faq-${index}`);
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        item.querySelector('.faq-question').setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    /* ========================================================================
+       RENDER: KNOWLEDGE HUB (TECHNICAL GUIDES ONLY)
+       ======================================================================== */
+    const HUB_CATEGORIES = [
+      'Coating Materials',
+      'Surface Preparation',
+      'Thermal Spray Fundamentals',
+      'Process Technologies',
+      'Process Parameters',
+      'Coating Characterization',
+      'Testing Standards',
+      'Failure Analysis'
+    ];
+
+    function renderHubFilters() {
+      document.getElementById('hubFilters').innerHTML = HUB_CATEGORIES.map((cat, idx) => `
+        <button class="pill tactile ${idx < 2 ? 'featured-pill' : ''} ${activeHubCat === cat ? 'active' : ''}" onclick="setHubCategory('${cat}')">${cat}</button>
+      `).join('');
+    }
+
+    function setHubCategory(cat) {
+      triggerHaptic(HAPTICS.select);
+      activeHubCat = cat;
+      document.getElementById('hubSearch').value = '';
+      renderHubFilters();
+      renderKnowledgeHub();
+    }
+
+    function renderKnowledgeHub() {
+      const panel = document.getElementById('hubSpecialPanel');
+      const q = (document.getElementById('hubSearch').value || '').toLowerCase().trim();
+
+      if (activeHubCat === 'Coating Materials') {
+        const items = COATING_MATERIAL_CLASSES.filter(c =>
+          !q || c.name.toLowerCase().includes(q) || c.summary.toLowerCase().includes(q) || c.examples.toLowerCase().includes(q) || c.processes.toLowerCase().includes(q)
+        );
+        panel.innerHTML = `
+          <div class="kb-reference-panel">
+            <div class="kb-ref-header">
+              <div>
+                <span class="eyebrow">Feedstock Classification · 8 Core Families</span>
+                <h2>Thermal Spray Coating Materials</h2>
+                <p>Comprehensive taxonomy covering carbides, oxides, ceramics, cermets, complex alloys, self-fluxing alloys, metal powders, and polymer powders.</p>
+              </div>
+              <button class="btn btn-outline-dark btn-sm tactile" onclick="openMaterialsTab('powder')">Open Full Powders Library →</button>
+            </div>
+            <div class="grid-2">
+              ${items.length ? items.map(c => `
+                <div class="kb-class-card haptic-surface">
+                  <div class="kb-class-meta"><span>${c.code}</span><span>${c.processes}</span></div>
+                  <h3>${c.name}</h3>
+                  <p>${c.summary}</p>
+                  <div class="kb-spec-row">
+                    <div><strong>Key Systems:</strong> ${c.examples}</div>
+                    <div><strong>Service Envelope:</strong> ${c.tempLimit}</div>
+                  </div>
+                </div>
+              `).join('') : `<p style="color:var(--text-muted);">No coating material classes match "${q}".</p>`}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (activeHubCat === 'Surface Preparation') {
+        const advs = SURFACE_PREP_ADVANTAGES.filter(a => !q || a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
+        const types = GRIT_BLASTING_TYPES.filter(t => !q || t.type.toLowerCase().includes(q) || t.mechanism.toLowerCase().includes(q) || t.applications.toLowerCase().includes(q));
+        panel.innerHTML = `
+          <div class="kb-reference-panel">
+            <div class="kb-ref-header">
+              <div>
+                <span class="eyebrow">ASM Handbook Reference · Grit Blasting</span>
+                <h2>Surface Preparation for Thermal Spraying</h2>
+                <p>Abrasive grit blasting is the most critical step prior to thermal spraying—removing contaminants and generating the angular anchor-tooth profile required for mechanical interlocking.</p>
+              </div>
+            </div>
+
+            <div class="kb-list-box">
+              <h3>Key Advantages of Grit Blasting</h3>
+              <div class="kb-bullet-list">
+                ${advs.map(a => `<div class="kb-bullet-item"><strong>${a.title}</strong>${a.desc}</div>`).join('')}
+              </div>
+            </div>
+
+            <h3 style="font-size:1.15rem; margin-bottom:0.5rem;">Types of Grit Blasting Systems</h3>
+            <div class="kb-table-wrap">
+              <table class="kb-table">
+                <thead>
+                  <tr><th>Blasting Type</th><th>Operating Mechanism</th><th>Key Characteristics</th><th>Typical Applications</th></tr>
+                </thead>
+                <tbody>
+                  ${types.map(t => `
+                    <tr>
+                      <td><strong>${t.type}</strong></td>
+                      <td>${t.mechanism}</td>
+                      <td>${t.characteristics}</td>
+                      <td>${t.applications}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const guide = KB_TECHNICAL_GUIDES[activeHubCat];
+      if (!guide) return;
+      const items = guide.items.filter(i => !q || i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+      panel.innerHTML = `
+        <div class="kb-reference-panel">
+          <div class="kb-ref-header">
+            <div>
+              <span class="eyebrow">${guide.eyebrow}</span>
+              <h2>${guide.title}</h2>
+              <p>${guide.subtitle}</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            ${items.length ? items.map(i => `
+              <div class="kb-class-card haptic-surface">
+                <div class="kb-class-meta"><span>${i.code}</span><span>Technical Reference</span></div>
+                <h3>${i.title}</h3>
+                <p>${i.desc}</p>
+              </div>
+            `).join('') : `<p style="color:var(--text-muted);">No items match "${q}".</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       FORMS, TOAST & CLIPBOARD
+       ======================================================================== */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function copyEmail() {
+      triggerHaptic(HAPTICS.confirm);
+      navigator.clipboard.writeText('thermalsprayassociation@gmail.com')
+        .then(() => showToast('Email copied: thermalsprayassociation@gmail.com'))
+        .catch(() => showToast('Email: thermalsprayassociation@gmail.com'));
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      triggerHaptic(HAPTICS.confirm);
+      const input = document.getElementById('newsletterEmail');
+      showToast(`Subscribed ${input.value} to TSA Technical Bulletins.`);
+      input.value = '';
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      triggerHaptic(HAPTICS.confirm);
+      const name = document.getElementById('cName').value;
+      showToast(`Thank you, ${name}. Your inquiry has been recorded.`);
+      e.target.reset();
+    }
+
+    /* ========================================================================
+       INITIALIZE
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeroSpraySchematic();
+      populateNightSky('researchStars');
+      populateNightSky('profileStars');
+      renderTechnologies();
+      renderPowderFilters();
+      renderMaterials();
+      renderWireFilters();
+      renderWires();
+      renderApplications();
+      renderFaqs();
+      renderHubFilters();
+      renderKnowledgeHub();
+    });
+  </script>
+</body>
+</html>
