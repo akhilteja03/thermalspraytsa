@@ -182,6 +182,7 @@
 
     .nav-menu { display: flex; align-items: center; gap: 0.12rem; flex-wrap: nowrap; }
     .nav-item { position: relative; }
+    .mobile-only-nav { display: none; }
     .nav-link {
       display: flex; align-items: center; gap: 0.25rem; color: #CBD5E1;
       font-size: 0.82rem; font-weight: 500; padding: 0.48rem 0.56rem;
@@ -272,7 +273,6 @@
     .hero-desc { font-size: 1.02rem; color: #94A3B8; max-width: 610px; margin-bottom: 2rem; line-height: 1.72; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.1rem; }
 
-    /* Workshops & Events Highlight Banner directly below Hero CTAs */
     .hero-workshop-card {
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       max-width: 520px; padding: 0.9rem 1.2rem; margin-bottom: 2.25rem;
@@ -289,11 +289,7 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(7, 13, 23, 0.4);
     }
-    .hero-workshop-label {
-      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase; color: #FDBA74;
-      display: block; margin-bottom: 0.18rem;
-    }
+    .hero-workshop-label { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FDBA74; display: block; margin-bottom: 0.18rem; }
     .hero-workshop-title { font-size: 0.95rem; font-weight: 600; color: #FFFFFF; display: block; }
     .hero-workshop-sub { font-size: 0.8rem; color: #CBD5E1; }
     .hero-workshop-arrow { font-family: var(--font-mono); font-size: 1rem; color: #FDBA74; flex-shrink: 0; transition: transform 0.22s var(--ease-spring); }
@@ -331,6 +327,7 @@
       letter-spacing: 0.1em; text-transform: uppercase; color: #FDBA74;
       background: rgba(11, 18, 32, 0.78); padding: 0.26rem 0.65rem;
       border-radius: 4px; border: 1px solid rgba(184, 82, 32, 0.45);
+      max-width: calc(100% - 2rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     /* ==========================================================================
@@ -449,7 +446,7 @@
 
     .kb-class-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; gap: 0.65rem; border-top: 2.5px solid var(--steel-blue); transition: var(--transition); }
     .kb-class-card:hover { border-color: var(--border-strong); border-top-color: var(--copper); box-shadow: var(--shadow-md); transform: translateY(-3px); }
-    .kb-class-meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--copper); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .kb-class-meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--copper); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; gap: 0.5rem; flex-wrap: wrap; }
     .kb-class-card h3 { font-size: 1.08rem; color: var(--text-primary); }
     .kb-class-card p { font-size: 0.88rem; color: var(--text-body); line-height: 1.62; }
     .kb-spec-row { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--slate-100); font-size: 0.8rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.3rem; }
@@ -457,13 +454,13 @@
 
     .kb-list-box { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; }
     .kb-list-box h3 { font-size: 1.12rem; margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
-    .kb-bullet-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; }
+    .kb-bullet-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; }
     .kb-bullet-item { background: var(--bg-canvas); border: 1px solid var(--border); border-left: 2.5px solid var(--copper); border-radius: var(--radius-sm); padding: 0.9rem 1rem; font-size: 0.88rem; color: var(--text-body); transition: var(--transition); }
     .kb-bullet-item:hover { background: #FFFFFF; box-shadow: var(--shadow-sm); transform: translateY(-2px); }
     .kb-bullet-item strong { display: block; color: var(--text-primary); margin-bottom: 0.2rem; font-size: 0.9rem; }
 
-    .kb-table-wrap { overflow-x: auto; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 1.5rem; }
-    .kb-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+    .kb-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 1.5rem; }
+    .kb-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; min-width: 620px; }
     .kb-table th { background: var(--slate-100); color: var(--text-primary); font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); }
     .kb-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--slate-100); color: var(--text-body); vertical-align: top; transition: background-color 0.16s ease; }
     .kb-table tbody tr:hover td { background-color: var(--slate-50); }
@@ -564,7 +561,7 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     /* ==========================================================================
-       8. RESPONSIVE DESIGN
+       8. RESPONSIVE DESIGN — ENHANCED MOBILE EXPERIENCE
        ========================================================================== */
     @media (max-width: 1240px) {
       .nav-menu {
@@ -577,7 +574,7 @@
       .nav-menu.open { display: flex; }
       .dropdown { position: static; opacity: 1; visibility: visible; transform: none; background: rgba(255, 255, 255, 0.04); border: none; box-shadow: none; margin: 0.2rem 0 0.5rem 1rem; }
       .dropdown::before { display: none; }
-      .dropdown a { color: #CBD5E1; }
+      .dropdown a { color: #CBD5E1; padding: 0.55rem 0.75rem; }
       .dropdown a:hover { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
       .mobile-toggle { display: block; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
@@ -591,18 +588,59 @@
     }
 
     @media (max-width: 580px) {
-      .hero { padding-bottom: 15.5rem; }
-      .container { padding: 0 1.2rem; }
-      .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      .section { padding: 3.5rem 0; }
+      .container { padding: 0 1.05rem; }
+      .section { padding: 2.85rem 0; }
+      .page-banner { padding: 2.5rem 0 2.15rem; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 1.1rem; }
+
+      /* Mobile Header */
+      .site-header { min-height: 64px; padding: 0.5rem 0; }
+      .brand { gap: 0.55rem; min-width: 0; }
+      .brand-mark { width: 36px; height: 34px; font-size: 0.72rem; }
+      .brand-name { font-size: 0.8rem; white-space: normal; line-height: 1.15; }
+      .brand-tag { font-size: 0.54rem; }
       .nav-actions .btn { display: none; }
-      .brand-name { font-size: 0.85rem; }
-      .brand-tag { font-size: 0.56rem; }
+      .mobile-only-nav { display: block; margin-top: 0.5rem; }
+
+      /* Mobile Hero & Non-Overlapping Schematic */
+      .hero { min-height: auto; padding: 2.75rem 0 14.5rem; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero-tagline { font-size: 1.02rem; }
+      .hero-desc { font-size: 0.93rem; margin-bottom: 1.5rem; }
+      .hero-cta { flex-direction: column; gap: 0.65rem; }
+      .hero-cta .btn { width: 100%; }
+      .hero-workshop-card { padding: 0.85rem 1rem; margin-bottom: 1.5rem; }
+      .hero-pillars { gap: 0.65rem 0.9rem; font-size: 0.68rem; padding-top: 1.15rem; }
+
+      /* Compact Mobile Grids & Cards */
+      .materials-stats { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+      .stat-tile { padding: 0.75rem 0.65rem; text-align: center; }
+      .stat-tile .stat-num { font-size: 1.25rem; }
+      .stat-tile .stat-label { font-size: 0.58rem; letter-spacing: 0.04em; }
+
+      .spec-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+      .spec-card { padding: 0.7rem 0.75rem; }
+      .spec-val { font-size: 0.8rem; }
+
       .mat-tabs { width: 100%; }
-      .mat-tab { flex: 1; justify-content: center; padding: 0.55rem 0.5rem; font-size: 0.8rem; }
-      .kb-reference-panel { padding: 1.35rem; }
-      .coming-soon-card { padding: 2.25rem 1.4rem; }
-      .tech-schematic-box { height: 245px; }
+      .mat-tab { flex: 1; justify-content: center; padding: 0.55rem 0.4rem; font-size: 0.78rem; gap: 0.3rem; }
+      .filter-pills { gap: 0.38rem; }
+      .pill { padding: 0.42rem 0.75rem; font-size: 0.76rem; }
+
+      .kb-reference-panel { padding: 1.15rem; }
+      .kb-list-box { padding: 1.1rem; }
+      .info-callout { padding: 1.2rem 1.15rem; }
+      .contact-form { padding: 1.35rem; }
+      .faq-question { padding: 1rem 1.1rem; font-size: 0.92rem; }
+      .faq-item.open .faq-answer { padding: 0 1.1rem 1.1rem; }
+
+      .tech-schematic-box { height: 220px; margin-bottom: 1.5rem; }
+      .tech-schematic-caption { font-size: 0.6rem; top: 0.6rem; left: 0.65rem; padding: 0.2rem 0.5rem; }
+
+      .coming-soon-card { padding: 2.25rem 1.25rem; }
+      .modal-overlay { padding: 0.85rem; }
+      .modal-card { padding: 1.35rem; }
+      .toast { left: 1rem; right: 1rem; bottom: 1rem; text-align: center; }
     }
   </style>
 </head>
@@ -663,6 +701,7 @@
         <div class="nav-item"><a href="#workshops" class="nav-link tactile" data-page="workshops" onclick="navigate('workshops')">Workshops & Events</a></div>
         <div class="nav-item"><a href="#about" class="nav-link tactile" data-page="about" onclick="navigate('about')">About</a></div>
         <div class="nav-item"><a href="#profile" class="nav-link tactile" data-page="profile" onclick="navigate('profile')">My Profile</a></div>
+        <div class="nav-item mobile-only-nav"><a href="#contact" class="btn btn-copper btn-sm tactile" style="width:100%;" onclick="navigate('contact')">Contact Us</a></div>
       </nav>
 
       <div class="nav-actions">
@@ -692,7 +731,6 @@
               <a href="#knowledge-hub" class="btn btn-outline tactile" onclick="navigate('knowledge-hub')">Open Knowledge Hub</a>
             </div>
 
-            <!-- Workshops & Events Highlight Section directly below Hero CTAs -->
             <a href="#workshops" class="hero-workshop-card tactile" onclick="navigate('workshops')">
               <div>
                 <span class="hero-workshop-label">Biannual Online Series · Every 6 Months</span>
@@ -1273,7 +1311,7 @@
     });
 
     /* ========================================================================
-       REUSABLE LIVE THERMAL SPRAY SCHEMATIC ENGINE
+       REUSABLE LIVE THERMAL SPRAY SCHEMATIC ENGINE (MOBILE-SCALED)
        Modes: 'flame', 'hvof', 'hvolf', 'arc', 'aps', 'cold-spray'
        ======================================================================== */
     function createSpraySchematic(canvasId, containerEl, initialMode = 'flame', alignRight = false) {
@@ -1308,27 +1346,35 @@
         const isCompact = width < 760;
         if (alignRight) {
           if (isCompact) {
-            const gunX = Math.max(68, width * 0.16);
-            const gunY = height - 115;
-            const nozzleTipX = gunX + 105;
-            const substrateX = Math.min(width - 24, nozzleTipX + 145);
-            return { gunX, gunY, nozzleTipX, substrateX, isCompact };
+            const scale = Math.min(1, width / 460);
+            const vW = width / scale;
+            const vH = height / scale;
+            const gunX = Math.max(76, vW * 0.16);
+            const gunY = vH - (105 / scale);
+            const nozzleTipX = gunX + 125;
+            const substrateX = Math.min(vW - 30, nozzleTipX + 195);
+            return { gunX, gunY, nozzleTipX, substrateX, scale, vW, vH };
           }
           const gunX = width * 0.50;
           const gunY = height * 0.52;
           const nozzleTipX = gunX + 152;
           const substrateX = Math.min(width - 56, nozzleTipX + 390);
-          return { gunX, gunY, nozzleTipX, substrateX, isCompact };
+          return { gunX, gunY, nozzleTipX, substrateX, scale: 1, vW: width, vH: height };
         }
-        const gunX = Math.max(85, width * 0.16);
-        const gunY = height * 0.54;
-        const nozzleTipX = gunX + (isCompact ? 115 : 170);
-        const substrateX = Math.min(width - 42, Math.max(nozzleTipX + 140, width * 0.85));
-        return { gunX, gunY, nozzleTipX, substrateX, isCompact };
+        // Tech overview & detail schematics: scale cleanly on mobile so nothing clips
+        const scale = width < 600 ? Math.max(0.56, width / 600) : 1;
+        const vW = width / scale;
+        const vH = height / scale;
+        const gunX = Math.max(92, vW * 0.17);
+        const gunY = vH * 0.55;
+        const nozzleTipX = gunX + 165;
+        const substrateX = Math.min(vW - 40, Math.max(nozzleTipX + 160, vW * 0.85));
+        return { gunX, gunY, nozzleTipX, substrateX, scale, vW, vH };
       }
 
       function spawnParticle(nozzleTipX, gunY, gunX) {
-        const isHvof = mode === 'hvof' || mode === 'hvolf';
+        const isHvof = mode === 'hvof';
+        const isHvolf = mode === 'hvolf';
         const isArc = mode === 'arc';
         const isCold = mode === 'cold-spray';
         const isAps = mode === 'aps';
@@ -1347,14 +1393,16 @@
           return;
         }
 
-        const spread = isHvof ? (Math.random() - 0.5) * 0.10 : isArc ? (Math.random() - 0.5) * 0.34 : (Math.random() - 0.5) * 0.22;
-        const speed = isHvof ? (6.8 + Math.random() * 6.5) : (4.2 + Math.random() * 5.2);
+        // HVOF has no long barrel, so particles exit earlier at gunX + 92
+        const exitX = isHvof ? (gunX + 92) : isAps ? (nozzleTipX + 10) : nozzleTipX;
+        const spread = (isHvof || isHvolf) ? (Math.random() - 0.5) * 0.10 : isArc ? (Math.random() - 0.5) * 0.34 : (Math.random() - 0.5) * 0.22;
+        const speed = (isHvof || isHvolf) ? (6.8 + Math.random() * 6.5) : (4.2 + Math.random() * 5.2);
         const isHotCore = Math.random() < (isArc ? 0.45 : 0.34);
         const isSteel = Math.random() < (isAps ? 0.48 : 0.16);
 
         particles.push({
-          x: (isAps ? nozzleTipX + 10 : nozzleTipX) + Math.random() * 6,
-          y: (isAps ? gunY - 4 : gunY) + (Math.random() - 0.5) * (isHvof ? 6 : 9),
+          x: exitX + Math.random() * 6,
+          y: (isAps ? gunY - 4 : gunY) + (Math.random() - 0.5) * ((isHvof || isHvolf) ? 6 : 9),
           vx: Math.cos(spread) * speed,
           vy: Math.sin(spread) * speed + (isAps ? 0.35 : 0),
           r: isHotCore ? (1.2 + Math.random() * 1.9) : (0.9 + Math.random() * 2.1),
@@ -1363,8 +1411,8 @@
         });
       }
 
-      function drawSubstrate(substrateX, gunY) {
-        const subH = Math.min(180, height * 0.68);
+      function drawSubstrate(substrateX, gunY, vH) {
+        const subH = Math.min(180, vH * 0.66);
         const subTop = gunY - subH / 2;
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.38)';
         ctx.fillStyle = 'rgba(15, 23, 42, 0.50)';
@@ -1455,52 +1503,86 @@
         ctx.fillText('ELECTRIC ARC', arcX - 28, gunY - 26);
       }
 
-      /* 2. HVOF / HVOLF */
+      /* 2. HVOF (No Barrel) vs HVOLF (With Barrel) — No "CONFINING PIPE" text */
       function drawHvofSchematic(gunX, gunY, nozzleTipX, substrateX) {
+        const isHvolf = mode === 'hvolf';
+        const exitX = isHvolf ? nozzleTipX : (gunX + 92);
+
+        // Fuel & O2 inlet lines
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.38)'; ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(gunX - 52, gunY - 12); ctx.lineTo(gunX - 10, gunY - 12);
         ctx.moveTo(gunX - 52, gunY + 12); ctx.lineTo(gunX - 10, gunY + 12);
         ctx.stroke();
 
-        const injX = mode === 'hvolf' ? gunX + 74 : gunX + 18;
-        ctx.beginPath(); ctx.moveTo(injX, gunY - 56); ctx.lineTo(injX, gunY - 16); ctx.stroke();
+        // Powder injection port
+        const injX = isHvolf ? (gunX + 74) : (gunX + 24);
+        ctx.beginPath(); ctx.moveTo(injX, gunY - 56); ctx.lineTo(injX, gunY - (isHvolf ? 12 : 24)); ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(injX - 10, gunY - 70); ctx.lineTo(injX + 10, gunY - 70);
         ctx.lineTo(injX + 4, gunY - 56); ctx.lineTo(injX - 4, gunY - 56); ctx.closePath(); ctx.stroke();
 
+        // Combustion chamber
         ctx.fillStyle = 'rgba(15, 23, 42, 0.65)'; ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.roundRect(gunX - 10, gunY - 24, 62, 48, 5); ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.65)'; ctx.strokeStyle = 'rgba(203, 213, 225, 0.62)'; ctx.lineWidth = 1.8;
-        ctx.beginPath(); ctx.rect(gunX + 52, gunY - 12, nozzleTipX - (gunX + 52), 24); ctx.fill(); ctx.stroke();
+        if (isHvolf) {
+          // HVOLF: Long barrel
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.65)'; ctx.strokeStyle = 'rgba(203, 213, 225, 0.62)'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.rect(gunX + 52, gunY - 12, exitX - (gunX + 52), 24); ctx.fill(); ctx.stroke();
 
-        const pipeFlame = ctx.createLinearGradient(gunX + 6, gunY, nozzleTipX, gunY);
-        pipeFlame.addColorStop(0, 'rgba(251, 146, 60, 0.52)');
-        pipeFlame.addColorStop(0.5, 'rgba(253, 186, 116, 0.45)');
-        pipeFlame.addColorStop(1, 'rgba(254, 240, 215, 0.72)');
-        ctx.fillStyle = pipeFlame;
-        ctx.fillRect(gunX + 6, gunY - 7, nozzleTipX - (gunX + 6), 14);
+          // Internal flame inside barrel
+          const pipeFlame = ctx.createLinearGradient(gunX + 6, gunY, exitX, gunY);
+          pipeFlame.addColorStop(0, 'rgba(251, 146, 60, 0.52)');
+          pipeFlame.addColorStop(0.5, 'rgba(253, 186, 116, 0.45)');
+          pipeFlame.addColorStop(1, 'rgba(254, 240, 215, 0.72)');
+          ctx.fillStyle = pipeFlame;
+          ctx.fillRect(gunX + 6, gunY - 7, exitX - (gunX + 6), 14);
+        } else {
+          // HVOF: Short converging exit nozzle (no long barrel)
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.65)'; ctx.strokeStyle = 'rgba(203, 213, 225, 0.62)'; ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(gunX + 52, gunY - 20);
+          ctx.lineTo(exitX, gunY - 11);
+          ctx.lineTo(exitX, gunY + 11);
+          ctx.lineTo(gunX + 52, gunY + 20);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
 
-        const plumeLen = Math.max(120, (substrateX - nozzleTipX) * 0.72);
-        const plumeGrad = ctx.createLinearGradient(nozzleTipX, gunY, nozzleTipX + plumeLen, gunY);
+          const chamberFlame = ctx.createLinearGradient(gunX + 4, gunY, exitX, gunY);
+          chamberFlame.addColorStop(0, 'rgba(251, 146, 60, 0.52)');
+          chamberFlame.addColorStop(1, 'rgba(254, 240, 215, 0.72)');
+          ctx.fillStyle = chamberFlame;
+          ctx.beginPath();
+          ctx.moveTo(gunX + 6, gunY - 11);
+          ctx.lineTo(exitX, gunY - 7);
+          ctx.lineTo(exitX, gunY + 7);
+          ctx.lineTo(gunX + 6, gunY + 11);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Parallel supersonic jet lines exiting nozzle
+        const plumeLen = Math.max(130, (substrateX - exitX) * 0.78);
+        const plumeGrad = ctx.createLinearGradient(exitX, gunY, exitX + plumeLen, gunY);
         plumeGrad.addColorStop(0, 'rgba(254, 240, 215, 0.52)');
         plumeGrad.addColorStop(0.35, 'rgba(234, 118, 56, 0.28)');
         plumeGrad.addColorStop(0.75, 'rgba(56, 189, 248, 0.12)');
         plumeGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
         ctx.fillStyle = plumeGrad;
         ctx.beginPath();
-        ctx.moveTo(nozzleTipX, gunY - 10); ctx.lineTo(nozzleTipX + plumeLen, gunY - 18);
-        ctx.lineTo(nozzleTipX + plumeLen, gunY + 18); ctx.lineTo(nozzleTipX, gunY + 10); ctx.closePath(); ctx.fill();
+        ctx.moveTo(exitX, gunY - 10); ctx.lineTo(exitX + plumeLen, gunY - 18);
+        ctx.lineTo(exitX + plumeLen, gunY + 18); ctx.lineTo(exitX, gunY + 10); ctx.closePath(); ctx.fill();
 
         ctx.strokeStyle = 'rgba(253, 186, 116, 0.32)'; ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(nozzleTipX, gunY - 10); ctx.lineTo(nozzleTipX + plumeLen * 0.75, gunY - 15);
-        ctx.moveTo(nozzleTipX, gunY + 10); ctx.lineTo(nozzleTipX + plumeLen * 0.75, gunY + 15);
+        ctx.moveTo(exitX, gunY - 10); ctx.lineTo(exitX + plumeLen * 0.75, gunY - 15);
+        ctx.moveTo(exitX, gunY + 10); ctx.lineTo(exitX + plumeLen * 0.75, gunY + 15);
         ctx.stroke();
 
+        // Supersonic shock diamonds at nozzle exit & beginning of flame
         for (let i = 0; i < 6; i++) {
-          const dx = nozzleTipX + 14 + i * 22;
+          const dx = exitX + 14 + i * 22;
           const pulse = 1 + Math.sin(tick * 0.10 - i * 0.9) * 0.12;
           const w = (11 - i * 1.1) * pulse, h = (7.5 - i * 0.75) * pulse;
           ctx.fillStyle = `rgba(255, 247, 237, ${(0.55 - i * 0.075).toFixed(3)})`;
@@ -1512,8 +1594,7 @@
         ctx.font = '500 10px "IBM Plex Mono", monospace';
         ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
         ctx.fillText('POWDER', injX - 20, gunY - 76);
-        ctx.fillText('CONFINING PIPE', gunX + 58, gunY + 26);
-        ctx.fillText('SHOCK DIAMONDS', nozzleTipX + 18, gunY - 24);
+        ctx.fillText('SHOCK DIAMONDS', exitX + 18, gunY - 24);
       }
 
       /* 3. ATMOSPHERIC PLASMA SPRAY (APS) */
@@ -1699,9 +1780,11 @@
         tick++;
         if (width > 0 && height > 0) {
           ctx.clearRect(0, 0, width, height);
-          const { gunX, gunY, nozzleTipX, substrateX } = getLayout();
+          const { gunX, gunY, nozzleTipX, substrateX, scale, vW, vH } = getLayout();
 
           ctx.save();
+          if (scale !== 1) ctx.scale(scale, scale);
+
           ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)'; ctx.lineWidth = 1; ctx.setLineDash([6, 6]);
           ctx.beginPath(); ctx.moveTo(gunX - 75, gunY); ctx.lineTo(substrateX + 18, gunY); ctx.stroke();
           ctx.setLineDash([]);
@@ -1717,10 +1800,12 @@
           } else {
             drawStandardGunSchematic(gunX, gunY, nozzleTipX, substrateX);
           }
-          drawSubstrate(substrateX, gunY);
-          ctx.restore();
+          drawSubstrate(substrateX, gunY, vH);
 
           for (let i = 0; i < 4; i++) { if (particles.length < 210) spawnParticle(nozzleTipX, gunY, gunX); }
+
+          const mX = mouse.x / scale;
+          const mY = mouse.y / scale;
 
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
@@ -1729,7 +1814,7 @@
             if (!p.isCold) p.vy += (Math.random() - 0.5) * 0.05;
 
             if (mouse.active) {
-              const dx = p.x - mouse.x, dy = p.y - mouse.y, distSq = dx * dx + dy * dy;
+              const dx = p.x - mX, dy = p.y - mY, distSq = dx * dx + dy * dy;
               if (distSq < 9000 && distSq > 4) {
                 const force = (1 - Math.sqrt(distSq) / 95) * 0.35;
                 p.vy += (dy / Math.sqrt(distSq)) * force;
@@ -1737,12 +1822,12 @@
             }
 
             if (p.x >= substrateX - 3) {
-              if (Math.abs(p.y - gunY) < Math.min(90, height * 0.34)) {
+              if (Math.abs(p.y - gunY) < Math.min(90, vH * 0.34)) {
                 splats.push({ x: substrateX - 2, y: p.y, r: p.r * 1.4, alpha: 0.85, hot: p.hot, cold: p.isCold });
               }
               particles.splice(i, 1); continue;
             }
-            if (p.x > width + 20 || p.y < -20 || p.y > height + 20) { particles.splice(i, 1); continue; }
+            if (p.x > vW + 20 || p.y < -20 || p.y > vH + 20) { particles.splice(i, 1); continue; }
 
             const color = p.hot
               ? `rgba(254, 215, 170, ${p.alpha.toFixed(2)})`
@@ -1772,6 +1857,8 @@
                 : `rgba(251, 146, 60, ${s.alpha.toFixed(2)})`;
             ctx.beginPath(); ctx.ellipse(s.x, s.y, 1.4, s.r * 1.7, 0, 0, Math.PI * 2); ctx.fill();
           }
+
+          ctx.restore();
         }
         requestAnimationFrame(animate);
       }
@@ -1914,24 +2001,24 @@
         short: 'The high-velocity form of flame spray, using internal supersonic combustion to produce dense, low-porosity carbide and metallic coatings.',
         img: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=75',
         specs: { 'Jet Temp': '2500–3100 °C (5500 K)', 'Jet Velocity': '500–1200 m/s', 'Particle Velocity': '200–1000 m/s', 'Density': '>95% (<1% porosity)', 'Bond Strength': '≥68 MPa (up to ~83 MPa)', 'Oxide Content': 'Moderate to dispersed' },
-        intro: 'HVOF (High-Velocity Oxy-Fuel) is the high-velocity form of flame spray. First invented in 1958 by Union Carbide (now Praxair Surface Technologies, Inc.), HVOF did not become commercially significant until the early 1980s when the JetKote system (Deloro Stellite) was introduced by James Browning. HVOF uses extended internal, confined combustion operating on a continuous, steady-state basis.',
-        principle: 'High-volume combustible gases (hydrogen, propylene, propane, acetylene, MAPP, or kerosene) are mixed with oxygen in a combustion chamber and accelerated through an 8–30 cm (3–12 in.) confining nozzle/barrel. Gas exit velocities reach 1525–1825 m/s (5000–6000 ft/s), producing visible supersonic shock diamonds.',
+        intro: 'HVOF (High-Velocity Oxy-Fuel) is the high-velocity form of flame spray. First invented in 1958 by Union Carbide (now Praxair Surface Technologies, Inc.), HVOF did not become commercially significant until the early 1980s when the JetKote system (Deloro Stellite) was introduced by James Browning. HVOF uses internal, confined combustion operating on a continuous, steady-state basis.',
+        principle: 'High-volume combustible gases (hydrogen, propylene, propane, acetylene, or MAPP) are mixed with oxygen in a combustion chamber and accelerated through a short converging exit nozzle. Gas exit velocities reach 1525–1825 m/s (5000–6000 ft/s), producing visible supersonic shock diamonds.',
         feedstock: 'Primarily powders (WC/Co, Cr3C2/NiCr, MCrAlY, Ni/Co superalloys, stainless steels); some systems can also spray wire feedstock at rates of 2.3–14 kg/h (5–30 lb/h). Volumetric powder feed rates are tightly controlled (~6–9 cm³/min in low-pressure designs).',
         equipment: 'High-flow oxygen/fuel/carrier gas circuits with flashback arrestors, HVOF spray gun (combustion chamber, powder injector, OFHC copper nozzle), active water- or air-cooling circuits, high-pressure powder feeder, safety interlocks, and console purging.',
-        parameters: 'Chamber pressures exceed 241 kPa (35 psi) for high-velocity gas systems (~527 MJ heat input) and reach 620–827 kPa (90–120 psi) for hypervelocity kerosene-fueled systems (~1 GJ input). Noise levels range from ~125+ dBA (low-pressure) to 133+ dBA (high-pressure kerosene).',
-        characteristics: 'Coating porosity is typically <1% with bond strengths often exceeding the ~83 MPa (12 ksi) limit of ASTM C 633 adhesives. Lower average particle temperatures than plasma spray minimize WC decomposition (to W2C) and preserve high hardness. High-pressure kerosene guns promote beneficial compressive residual stresses.',
-        advantages: 'Produces extremely dense, hard, wear-resistant coatings with lower oxide content and better carbide retention than plasma spray. Disadvantage: high noise levels require acoustic enclosures, and liquid-fuel DE (35–50%) is lower than gas-fuel HVOF DE (50–70%).',
+        parameters: 'Chamber pressures exceed 241 kPa (35 psi) for high-velocity gas systems (~527 MJ heat input). Noise levels range from ~125+ dBA.',
+        characteristics: 'Coating porosity is typically <1% with bond strengths often exceeding the ~83 MPa (12 ksi) limit of ASTM C 633 adhesives. Lower average particle temperatures than plasma spray minimize WC decomposition (to W2C) and preserve high hardness.',
+        advantages: 'Produces extremely dense, hard, wear-resistant coatings with lower oxide content and better carbide retention than plasma spray. Disadvantage: high noise levels require acoustic enclosures.',
         applications: 'Aerospace turbine components (MCrAlY, WC/Co), oil & gas valves and pump shafts, power generation, printing rolls, steel rolls, and hard-chrome replacement.'
       },
       {
         id: 'hvolf', name: 'High-Velocity Oxy-Liquid Fuel (HVOLF)',
-        short: 'Supersonic liquid-fuel combustion process (e.g., kerosene) delivering ultra-dense carbide and metallic coatings at high deposition rates.',
+        short: 'Supersonic liquid-fuel combustion process (e.g., kerosene) with a water-cooled barrel delivering ultra-dense carbide and metallic coatings.',
         img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=75',
         specs: { 'Fuel Type': 'Liquid (Kerosene)', 'Chamber Pressure': '620–827 kPa (90–120 psi)', 'Heat Input': '~1 GJ (~1M Btu)', 'Fuel Flow': '23–26 L/h (6–7 gal/h)', 'DE Range': '35–50%', 'Noise Level': '133+ dBA' },
-        intro: 'High-Velocity Oxy-Liquid Fuel (HVOLF) is the high-pressure, liquid-fueled class of HVOF combustion spraying, typically fueled with kerosene and pure oxygen (or air in HVAF variants) for hypervelocity particle acceleration.',
-        principle: 'Liquid fuel such as kerosene is atomized and combusted with oxygen in a water-cooled chamber at 620–827 kPa (90–120 psi). Powders are radially injected downstream of the combustor exit and accelerated to supersonic velocities.',
+        intro: 'High-Velocity Oxy-Liquid Fuel (HVOLF) is the high-pressure, liquid-fueled class of HVOF combustion spraying, typically fueled with kerosene and pure oxygen (or air in HVAF variants) for hypervelocity particle acceleration through an extended barrel.',
+        principle: 'Liquid fuel such as kerosene is atomized and combusted with oxygen in a water-cooled chamber at 620–827 kPa (90–120 psi). Powders are radially injected downstream of the combustor exit into the barrel and accelerated to supersonic velocities.',
         feedstock: 'Tungsten carbide cermets (WC-Co, WC-CoCr), chromium carbide (Cr3C2-NiCr), MCrAlY, Inconel 625/718, Stellite, and corrosion-resistant metallic powders.',
-        equipment: 'Liquid fuel pumps and metering controls, high-volume oxygen/air supply, water-cooled combustion chamber and barrel, radial powder injector, and acoustic enclosure.',
+        equipment: 'Liquid fuel pumps and metering controls, high-volume oxygen/air supply, water-cooled combustion chamber and extended barrel, radial powder injector, and acoustic enclosure.',
         parameters: 'Typical kerosene flow: 23–26 L/h (6–7 gal/h); oxygen flow: ~944 sLm (2000 scfh). High chamber pressure drives peening action by coarser particles in the feed distribution.',
         characteristics: 'Generates very dense (<1% porosity) coatings with low oxidation and beneficial compressive residual stress, making it suitable for thick, fatigue-sensitive wear and corrosion coatings.',
         advantages: 'Ultra-high particle kinetic energy, low thermal degradation of carbides, and strong compressive stress control. Trade-off: lower deposition efficiency (35–50%) compared to gas-fueled HVOF (50–70%) and loud operating noise (133+ dBA).',
