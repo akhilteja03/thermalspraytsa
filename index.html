@@ -534,18 +534,41 @@
     .about-hero h1 { color: #FFFFFF; font-size: clamp(2rem, 3.5vw, 3.1rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.025em; margin-bottom: 1.2rem; }
     .about-hero-sub { font-size: 1.08rem; color: #CBD5E1; line-height: 1.72; max-width: 580px; margin-bottom: 2rem; }
     .about-hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-    .about-globe-panel {
-      position: relative; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: var(--radius-lg); padding: 1.5rem; backdrop-filter: blur(8px); box-shadow: 0 24px 60px rgba(4, 9, 18, 0.5);
+   .about-globe-panel {
+      position: relative; background: radial-gradient(circle at 50% 44%, rgba(27, 75, 122, 0.24) 0%, rgba(11, 18, 32, 0.72) 72%);
+      border: 1px solid rgba(148, 163, 184, 0.22); border-radius: var(--radius-lg);
+      padding: 1.25rem 1.25rem 1.15rem; backdrop-filter: blur(10px); box-shadow: 0 24px 60px rgba(4, 9, 18, 0.55);
+      overflow: hidden;
     }
-    .about-globe-svg { width: 100%; height: auto; display: block; }
-    .net-pulse { transform-box: fill-box; transform-origin: center; animation: netPulse 3s ease-in-out infinite; }
-    .net-arc { stroke-dasharray: 5 5; animation: arcFlow 16s linear infinite; }
-    @keyframes netPulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.45); } }
-    @keyframes arcFlow { to { stroke-dashoffset: -100; } }
+    .about-globe-stage {
+      position: relative; width: 100%; height: 390px; display: flex; align-items: center; justify-content: center;
+    }
+    .about-globe-canvas {
+      width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y;
+    }
+    .about-globe-canvas.dragging { cursor: grabbing; }
+    .globe-tooltip {
+      position: absolute; pointer-events: none; z-index: 5;
+      background: rgba(11, 18, 32, 0.94); border: 1px solid rgba(253, 186, 116, 0.5);
+      border-left: 3px solid var(--copper); border-radius: 5px;
+      padding: 0.48rem 0.72rem; color: #FFFFFF; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0; transform: translate(-50%, -115%); transition: opacity 0.16s ease;
+      white-space: nowrap; backdrop-filter: blur(6px);
+    }
+    .globe-tooltip.visible { opacity: 1; }
+    .globe-tooltip strong { display: block; font-size: 0.76rem; color: #FDBA74; font-family: var(--font-mono); letter-spacing: 0.04em; }
+    .globe-tooltip span { display: block; font-size: 0.7rem; color: #CBD5E1; margin-top: 0.1rem; }
     .about-globe-legend {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; padding-top: 0.85rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.16); font-family: var(--font-mono); font-size: 0.68rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.06em;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.65rem;
+      margin-top: 0.75rem; padding-top: 0.85rem; border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono); font-size: 0.66rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .legend-dot-blue { color: #7DD3FC; margin-right: 0.3rem; }
+    .legend-dot-copper { color: #FDBA74; margin-right: 0.3rem; }
+    .legend-hint { color: #CBD5E1; opacity: 0.82; }
+    @media (max-width: 580px) {
+      .about-globe-stage { height: 300px; }
+      .about-globe-legend { justify-content: center; text-align: center; }
     }
 
     .about-who-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
@@ -1502,56 +1525,20 @@
             </div>
           </div>
 
-          <div class="about-globe-panel" aria-hidden="true">
-            <svg class="about-globe-svg" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#1B4B7A" stop-opacity="0.45"/>
-                  <stop offset="70%" stop-color="#0D1727" stop-opacity="0.25"/>
-                  <stop offset="100%" stop-color="#070D17" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.85"/>
-                  <stop offset="100%" stop-color="#FDBA74" stop-opacity="0.9"/>
-                </linearGradient>
-              </defs>
-              <circle cx="230" cy="158" r="128" fill="url(#globeGlow)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
-              <ellipse cx="230" cy="158" rx="128" ry="48" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
-              <ellipse cx="230" cy="158" rx="128" ry="92" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
-              <ellipse cx="230" cy="158" rx="52" ry="128" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
-              <ellipse cx="230" cy="158" rx="96" ry="128" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
-              <line x1="102" y1="158" x2="358" y2="158" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
-              <line x1="230" y1="30" x2="230" y2="286" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
-              <path d="M138 112 L166 96 L186 114 L178 138 L154 146 L142 130 Z" fill="rgba(125,211,252,0.14)" stroke="rgba(125,211,252,0.32)" stroke-width="0.9"/>
-              <path d="M168 168 L188 176 L194 214 L176 238 L162 212 Z" fill="rgba(125,211,252,0.12)" stroke="rgba(125,211,252,0.28)" stroke-width="0.9"/>
-              <path d="M214 96 L256 92 L274 114 L262 132 L222 128 Z" fill="rgba(125,211,252,0.15)" stroke="rgba(125,211,252,0.34)" stroke-width="0.9"/>
-              <path d="M222 142 L254 146 L264 186 L244 222 L226 196 Z" fill="rgba(125,211,252,0.12)" stroke="rgba(125,211,252,0.28)" stroke-width="0.9"/>
-              <path d="M272 110 L322 108 L336 138 L314 162 L278 154 Z" fill="rgba(253,186,116,0.16)" stroke="rgba(253,186,116,0.38)" stroke-width="0.9"/>
-              <path d="M308 192 L338 196 L342 220 L314 224 Z" fill="rgba(125,211,252,0.14)" stroke="rgba(125,211,252,0.32)" stroke-width="0.9"/>
-              <path class="net-arc" d="M158 118 Q200 72 240 108" stroke="url(#arcGrad)" stroke-width="1.5" fill="none"/>
-              <path class="net-arc" d="M240 108 Q272 90 294 144" stroke="url(#arcGrad)" stroke-width="1.5" fill="none"/>
-              <path class="net-arc" d="M294 144 Q322 126 326 132" stroke="url(#arcGrad)" stroke-width="1.4" fill="none"/>
-              <path class="net-arc" d="M294 144 Q316 176 324 208" stroke="url(#arcGrad)" stroke-width="1.4" fill="none"/>
-              <path class="net-arc" d="M158 118 Q226 174 294 144" stroke="rgba(125,211,252,0.55)" stroke-width="1.2" fill="none"/>
-              <path class="net-arc" d="M180 198 Q236 174 294 144" stroke="rgba(125,211,252,0.45)" stroke-width="1.1" fill="none"/>
-              <g><circle class="net-pulse" cx="158" cy="118" r="8" fill="rgba(125,211,252,0.28)"/><circle cx="158" cy="118" r="3.8" fill="#7DD3FC"/></g>
-              <g><circle class="net-pulse" cx="240" cy="108" r="8" fill="rgba(125,211,252,0.28)"/><circle cx="240" cy="108" r="3.8" fill="#7DD3FC"/></g>
-              <g><circle class="net-pulse" cx="294" cy="144" r="10" fill="rgba(251,146,60,0.34)"/><circle cx="294" cy="144" r="4.5" fill="#FDBA74"/></g>
-              <g><circle class="net-pulse" cx="326" cy="132" r="7.5" fill="rgba(125,211,252,0.28)"/><circle cx="326" cy="132" r="3.5" fill="#7DD3FC"/></g>
-              <g><circle class="net-pulse" cx="324" cy="208" r="7.5" fill="rgba(251,146,60,0.28)"/><circle cx="324" cy="208" r="3.5" fill="#FDBA74"/></g>
-              <g><circle class="net-pulse" cx="180" cy="198" r="7" fill="rgba(125,211,252,0.25)"/><circle cx="180" cy="198" r="3.2" fill="#7DD3FC"/></g>
-              <text x="116" y="108" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="8.5">NORTH AMERICA</text>
-              <text x="224" y="88" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="8.5">EUROPE</text>
-              <text x="276" y="164" fill="#FDBA74" font-family="IBM Plex Mono, monospace" font-size="8.5">INDIA / ASIA</text>
-              <text x="304" y="238" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="8.5">OCEANIA</text>
-            </svg>
+          <div class="about-globe-panel">
+            <div class="about-globe-stage">
+              <canvas class="about-globe-canvas" id="aboutGlobeCanvas" aria-label="Interactive 3D global thermal spray network globe"></canvas>
+              <div class="globe-tooltip" id="globeTooltip" role="tooltip">
+                <strong id="globeTooltipTitle"></strong>
+                <span id="globeTooltipSub"></span>
+              </div>
+            </div>
             <div class="about-globe-legend">
-              <span>● Universities & Labs</span>
-              <span>● Industrial OEMs</span>
-              <span>● Global Collaboration</span>
+              <span><span class="legend-dot-blue">●</span>Research & Universities</span>
+              <span><span class="legend-dot-copper">●</span>Key TSGA Hubs</span>
+              <span class="legend-hint">Move cursor or drag to rotate</span>
             </div>
           </div>
-        </div>
       </section>
 
       <!-- SECTION 2 – WHO WE ARE -->
@@ -2220,7 +2207,7 @@
       return { setMode(newMode) { mode = newMode; particles = []; splats = []; resize(); }, resize };
     }
 
-    let heroSchematic, techOverviewSchematic, techDetailSchematic;
+    let heroSchematic, techOverviewSchematic, techDetailSchematic, aboutGlobe;
 
     function populateNightSky(containerId) {
       const container = document.getElementById(containerId);
@@ -2605,6 +2592,7 @@ researchers: {
         if (pageId === 'home' && heroSchematic) heroSchematic.resize();
         if (pageId === 'technologies' && techOverviewSchematic) techOverviewSchematic.resize();
         if (pageId === 'tech-detail' && techDetailSchematic) techDetailSchematic.resize();
+        if (pageId === 'about' && aboutGlobe) aboutGlobe.resize();
       });
 
       if (scrollTargetId) {
@@ -2917,6 +2905,493 @@ researchers: {
         if (nameInput) nameInput.focus({ preventScroll: true });
       }, 300);
     }
+    /* ========================================================================
+       INTERACTIVE 3D ORTHOGRAPHIC GLOBE (ABOUT US HERO)
+       Self-contained lat/lon coastlines + spherical dot matrix + 3D geodesic arcs
+       ======================================================================== */
+    function createInteractiveGlobe(canvasId, tooltipId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      const ctx = canvas.getContext('2d');
+      const tooltip = document.getElementById(tooltipId);
+      const ttTitle = document.getElementById('globeTooltipTitle');
+      const ttSub = document.getElementById('globeTooltipSub');
+      const RAD = Math.PI / 180;
+
+      // Detailed [lat, lon] landmass outlines
+      const LAND_POLYS = [
+        // North & Central America
+        [[66,-168],[70,-162],[71,-156],[70,-141],[69,-128],[68,-115],[67,-96],[63,-92],[59,-94],[56,-88],[52,-80],[55,-77],[60,-77],[62,-74],[59,-69],[56,-61],[52,-56],[47,-53],[45,-60],[44,-66],[42,-70],[40.7,-74],[39,-74.5],[37,-76],[35,-75.5],[32,-81],[28,-80.5],[25,-80.2],[25,-81.8],[29,-83],[30,-88],[29.2,-90],[29.5,-94.8],[26,-97.2],[22,-97.7],[19,-96],[18.5,-93],[21.2,-90.3],[21.5,-87],[18.5,-88.2],[15.8,-86],[15,-83.5],[11,-83.8],[9.2,-82],[8.5,-78],[7.2,-78.2],[8.5,-83.2],[10,-85.5],[14,-91],[16,-94],[17.5,-101.5],[20,-105.5],[23,-106.5],[26,-109.5],[31,-113],[32,-114.5],[24,-110],[23,-110],[28,-114.5],[32.5,-117],[34,-119],[37.8,-122.5],[42,-124.5],[46,-124],[48.5,-124.7],[51,-128],[55,-131],[58,-136],[60.5,-145],[59.5,-151],[55,-162],[57,-160],[60,-166],[63,-165],[66,-168]],
+        // Greenland
+        [[60,-44],[65,-40],[70,-22],[77,-18],[82,-22],[83,-35],[81,-56],[78,-70],[73,-56],[66,-53],[61,-49],[60,-44]],
+        // Cuba
+        [[22,-84.5],[23.1,-81.5],[21.5,-77],[20,-74.5],[19.9,-77.5],[21.5,-80],[22.2,-83],[22,-84.5]],
+        // South America
+        [[9.5,-78],[11,-74],[12.2,-71.5],[10.5,-66],[10,-62],[7,-58],[4,-51.5],[0,-50],[-2,-44],[-5.5,-35.2],[-9,-34.8],[-13,-38.8],[-18,-39.5],[-23,-43],[-26,-48.5],[-32,-52],[-35,-56],[-38,-57.5],[-41,-64],[-46,-67.5],[-51,-69],[-55,-67],[-54.5,-72],[-50,-75],[-42,-74],[-36,-73],[-30,-71.5],[-22,-70.3],[-18,-70.5],[-12,-77],[-5,-81],[0,-80.2],[4,-77.5],[8,-77.5],[9.5,-78]],
+        // Great Britain
+        [[50,-5.5],[51.5,-3.2],[52.5,-4.5],[54.5,-3.6],[56.5,-5.5],[58.5,-5],[58.6,-3.2],[57.5,-2],[55.8,-2],[53.5,0],[52.5,1.7],[51.3,1.4],[50.8,-1.5],[50,-5.5]],
+        // Ireland
+        [[51.8,-9.8],[53.2,-9.5],[55.2,-7.5],[54.3,-5.7],[52.2,-6.4],[51.8,-9.8]],
+        // Iceland
+        [[64,-22],[66,-23],[66.4,-16],[65,-13.5],[63.5,-18],[64,-22]],
+        // Sicily
+        [[37.8,12.5],[38.2,15.5],[36.7,15.1],[37.1,13.5],[37.8,12.5]],
+        // Eurasia (Europe, Scandinavia, Middle East, India, Russia, China, SE Asia)
+        [[36,-5.5],[37,-8.9],[42.5,-9.3],[43.5,-2],[46,-1.5],[48.5,-4.5],[49.5,-1.5],[51,1.8],[52.5,4.6],[53.8,8.5],[55.5,8.2],[57.7,10.5],[54.5,10.5],[54.5,14],[55,19],[57,21],[59.5,24.5],[60,29],[60.5,22],[63,21.5],[65.8,24.5],[63,18],[60,18],[56,16],[55.5,13],[57.5,12],[59,10.5],[58.5,5.8],[61.5,5],[65,11],[69,17],[71.2,26],[70,30],[69,37],[66,40],[68.5,44],[68,54],[70,60],[73,70],[72,82],[76,100],[74,114],[73,130],[71,148],[69,165],[66,178],[62,175],[60,165],[52,157],[59,150],[59,140],[54,138],[46,138],[42.5,131],[39,129],[35.2,129.2],[34.5,126.5],[37.5,126.2],[39.5,125],[40,122],[39,117.8],[37,122],[34,120.5],[31,122],[28,121],[24.5,118.5],[22.3,114],[20.5,109.5],[21,106],[18,106],[13,109.3],[9,105],[12.5,100.8],[13.5,100.2],[8,101],[1.4,103.8],[7,99],[13,98],[16.5,97.5],[16.5,94.5],[21,92.2],[22.5,90.5],[21.5,87.5],[19.8,85.8],[17.7,83.3],[15.8,80.9],[13.1,80.3],[10.3,79.9],[8.1,77.5],[9.9,76.2],[12.9,74.8],[15.4,73.8],[19.1,72.8],[21.2,72.6],[21.0,70.2],[22.4,69.0],[23.3,68.7],[24.5,67.0],[25.5,62],[26,56.5],[29.5,50],[30,48.5],[29,48],[26,50.5],[24,54],[26,56.2],[22.5,59.8],[16.5,53],[12.6,45],[12.6,43.5],[17,42.5],[21.5,39.2],[27.5,35.5],[29.5,34.9],[28,33.5],[31.3,32.5],[33,35.1],[36.5,36],[36.3,30],[37.5,27],[40.2,26.2],[41.5,28],[40.5,23.5],[38,23.8],[37,22],[40,20],[43.5,16],[45.5,13.5],[43.5,13.8],[40.5,18.2],[38.2,16],[40.8,14],[42.2,11.5],[44.4,9],[43.5,6],[43,3],[41.4,2.2],[38.5,0],[36.7,-3],[36,-5.5]],
+        // Sri Lanka
+        [[9.8,80.1],[8.2,81.7],[6.1,81.2],[6.0,80.2],[7.5,79.8],[9.8,80.1]],
+        // Japan (Honshu & Hokkaido)
+        [[33.5,130.8],[35,133],[37.5,137],[41,140.5],[40,141.9],[36,140.8],[35,139.5],[34,136],[33.5,130.8]],
+        [[42,140],[45.2,142],[44,145],[42.5,143],[42,140]],
+        // Taiwan, Sumatra, Java, Borneo, Philippines, New Guinea
+        [[22,120.8],[25.2,121.6],[24.5,121.8],[22,120.8]],
+        [[5.5,95.3],[1,102.5],[-5.8,105.8],[-5.5,104.2],[-0.5,99.5],[5.5,95.3]],
+        [[-6,106],[-7,114.5],[-8.4,114.2],[-7.2,106],[-6,106]],
+        [[6.8,116.8],[4.5,118.5],[1,118.8],[-3.5,116],[-3,111],[1.5,109],[5,115],[6.8,116.8]],
+        [[18.5,121],[16,122.3],[12.5,124],[8,126.3],[6,125.5],[7.5,122.5],[12,122],[15,120],[18.5,121]],
+        [[-1.5,131],[-4.5,145],[-10,150.5],[-9.5,147],[-8,139],[-4,133],[-1.5,131]],
+        // Africa & Madagascar
+        [[35.8,-5.5],[36.8,3],[37.2,10],[33.5,11],[31.5,15],[32.5,20],[31.8,25],[31.5,32],[27,34],[22,36.8],[15,40],[11.8,43.5],[11.5,51],[2,45.5],[-5,39.5],[-11,40.5],[-16,40],[-20,35],[-26,33],[-31,30],[-34.2,25],[-34.8,20],[-34,18.4],[-28,15.8],[-22,14],[-17,11.8],[-12,13.5],[-6,12.2],[0,9.5],[4,9.2],[4.5,6],[5.5,-4],[4.5,-8],[9,-13.5],[14.7,-17.4],[21,-17],[27,-13.5],[31,-9.8],[35.8,-5.5]],
+        [[-12.2,49.3],[-16,50],[-25,47],[-25.5,45],[-20,44],[-15,46.5],[-12.2,49.3]],
+        // Australia, Tasmania & New Zealand
+        [[-12,131],[-12.5,136.5],[-15,136],[-17.5,141],[-11,142.5],[-15,145.5],[-20,148.5],[-25,153],[-28,153.5],[-33.8,151.3],[-37.8,149],[-38.5,144.5],[-35,138],[-32,133],[-34,122],[-34.5,115.2],[-28,114],[-21.5,115],[-17,122],[-14,127],[-12,131]],
+        [[-40.8,145],[-41,148.2],[-43.4,147],[-42.8,145.5],[-40.8,145]],
+        [[-35,173],[-37.5,178.3],[-41.4,175.2],[-39,174],[-35,173]],
+        [[-41,173],[-44,171.5],[-46.6,168.5],[-45,167],[-42,171],[-41,173]],
+        // Antarctica
+        [[-68,-179],[-70,-120],[-72,-65],[-65,-58],[-71,-20],[-70,15],[-68,55],[-69,95],[-67,135],[-72,170],[-68,179],[-88,179],[-88,-179],[-68,-179]]
+      ];
+
+      // Inland sea cutouts for Eurasia accuracy
+      const WATER_CUTOUTS = [
+        [[41.2,28],[43.5,28],[46.2,30.8],[46.5,38],[44,39.5],[41.5,41.2],[41.2,35.5],[41.2,28]], // Black Sea
+        [[36.8,49.5],[40,49],[44.5,47],[46.8,48],[46.5,52.5],[42,53.5],[37.2,53.8],[36.8,49.5]]  // Caspian Sea
+      ];
+
+      // Global TSGA hubs (aligned with DIRECTORY_DATA)
+      const HUBS = [
+        { id: 'india',   name: 'INDIA HUB',     sub: 'IIT Ropar · ARCI · MECPL · ATS India', lat: 22.8,  lon: 78.9,   primary: true,  label: 'INDIA / ASIA', priority: 1 },
+        { id: 'usa',     name: 'USA',           sub: 'Stony Brook · Linde AMT · Chromalloy', lat: 40.8,  lon: -74.0,  primary: true,  label: 'NORTH AMERICA', priority: 2 },
+        { id: 'germany', name: 'GERMANY',       sub: 'FZ Jülich · TU Dortmund · GTV',        lat: 51.0,  lon: 7.2,    primary: true,  label: 'EUROPE', priority: 2 },
+        { id: 'aus',     name: 'AUSTRALIA',     sub: 'Swinburne University of Technology',   lat: -37.8, lon: 145.0,  primary: true,  label: 'OCEANIA', priority: 2 },
+        { id: 'japan',   name: 'JAPAN',         sub: 'AIST · Tocalo · Plasma Giken · Fujimi',lat: 35.7,  lon: 139.7,  primary: false, label: 'JAPAN', priority: 3 },
+        { id: 'china',   name: 'CHINA',         sub: 'Xi’an Jiaotong University',            lat: 34.3,  lon: 108.9,  primary: false, label: 'CHINA', priority: 4 },
+        { id: 'sweden',  name: 'SWEDEN',        sub: 'University West · Chalmers · Höganäs', lat: 58.3,  lon: 12.3,   primary: false, label: '', priority: 5 },
+        { id: 'canada',  name: 'CANADA',        sub: 'Concordia University · VAC AERO',      lat: 45.5,  lon: -73.6,  primary: false, label: '', priority: 5 },
+        { id: 'uk',      name: 'UNITED KINGDOM',sub: 'Univ. of Nottingham · Bodycote',       lat: 52.9,  lon: -1.2,   primary: false, label: '', priority: 5 },
+        { id: 'swiss',   name: 'SWITZERLAND',   sub: 'Oerlikon Metco · Sulzer Ltd.',         lat: 47.3,  lon: 8.3,    primary: false, label: '', priority: 5 },
+        { id: 'france',  name: 'FRANCE',        sub: 'Univ. of Limoges · Saint-Gobain',      lat: 45.8,  lon: 1.3,    primary: false, label: '', priority: 5 },
+        { id: 'finland', name: 'FINLAND',       sub: 'Univ. of Turku · Tampere Univ.',       lat: 60.5,  lon: 22.3,   primary: false, label: '', priority: 5 },
+        { id: 'italy',   name: 'ITALY',         sub: 'Univ. of Modena · Lincotek',           lat: 44.6,  lon: 10.9,   primary: false, label: '', priority: 5 },
+        { id: 'spain',   name: 'SPAIN',         sub: 'University of Barcelona (CPT)',        lat: 41.4,  lon: 2.2,    primary: false, label: '', priority: 5 },
+        { id: 'sa',      name: 'SOUTH AMERICA', sub: 'Global Surface Engineering Network',   lat: -23.5, lon: -46.6,  primary: false, label: 'S. AMERICA', priority: 4 }
+      ];
+
+      const ARC_PAIRS = [
+        ['india', 'germany', true],  ['india', 'usa', true],     ['india', 'aus', true],
+        ['india', 'japan', false],   ['india', 'china', false],  ['india', 'sweden', false],
+        ['india', 'finland', false], ['india', 'sa', false],     ['usa', 'germany', true],
+        ['usa', 'uk', false],        ['usa', 'sa', false],       ['germany', 'japan', false],
+        ['germany', 'aus', false],   ['canada', 'sweden', false],['japan', 'aus', false]
+      ];
+
+      function toVec3(lat, lon) {
+        const p = lat * RAD, l = lon * RAD, cp = Math.cos(p);
+        return [cp * Math.sin(l), Math.sin(p), cp * Math.cos(l)];
+      }
+
+      function pointInPoly(lat, lon, poly) {
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][1], yi = poly[i][0], xj = poly[j][1], yj = poly[j][0];
+          const hit = ((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+          if (hit) inside = !inside;
+        }
+        return inside;
+      }
+
+      function isLand(lat, lon) {
+        for (let i = 0; i < WATER_CUTOUTS.length; i++) {
+          if (pointInPoly(lat, lon, WATER_CUTOUTS[i])) return false;
+        }
+        for (let i = 0; i < LAND_POLYS.length; i++) {
+          if (pointInPoly(lat, lon, LAND_POLYS[i])) return true;
+        }
+        return false;
+      }
+
+      // Precompute isotropic spherical land dots
+      const LAND_DOTS = [];
+      for (let lat = -78; lat <= 82; lat += 2.6) {
+        const stepLon = 2.6 / Math.max(0.22, Math.cos(lat * RAD));
+        for (let lon = -179; lon < 179; lon += stepLon) {
+          if (isLand(lat, lon)) {
+            const v = toVec3(lat, lon);
+            // Warm copper accent subtly near India region
+            const nearIndia = (lat > 7 && lat < 34 && lon > 68 && lon < 92);
+            LAND_DOTS.push({ v, nearIndia });
+          }
+        }
+      }
+
+      // Precompute subdivided coastline 3D vectors (prevents flat chords across sphere)
+      function buildLines(polys) {
+        return polys.map(poly => {
+          const pts = [];
+          for (let i = 0; i < poly.length - 1; i++) {
+            const a = poly[i], b = poly[i + 1];
+            const dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            const steps = Math.max(1, Math.ceil(dist / 3));
+            for (let s = 0; s < steps; s++) {
+              const t = s / steps;
+              pts.push(toVec3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t));
+            }
+          }
+          const last = poly[poly.length - 1];
+          pts.push(toVec3(last[0], last[1]));
+          return pts;
+        });
+      }
+      const COAST_LINES = buildLines(LAND_POLYS);
+      const CUTOUT_LINES = buildLines(WATER_CUTOUTS);
+
+      // Precompute graticule meridians and parallels
+      const GRATICULE = [];
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const line = [];
+        for (let lon = -180; lon <= 180; lon += 5) line.push(toVec3(lat, lon));
+        GRATICULE.push(line);
+      }
+      for (let lon = -180; lon < 180; lon += 30) {
+        const line = [];
+        for (let lat = -85; lat <= 85; lat += 5) line.push(toVec3(lat, lon));
+        GRATICULE.push(line);
+      }
+
+      // Precompute hubs & great-circle SLERP arcs
+      const HUB_MAP = {};
+      HUBS.forEach(h => { h.v = toVec3(h.lat, h.lon); HUB_MAP[h.id] = h; });
+
+      const ARCS = ARC_PAIRS.map(([fromId, toId, accent], idx) => {
+        const A = HUB_MAP[fromId].v, B = HUB_MAP[toId].v;
+        const dot = Math.max(-1, Math.min(1, A[0]*B[0] + A[1]*B[1] + A[2]*B[2]));
+        const omega = Math.acos(dot);
+        const sinO = Math.sin(omega);
+        const lift = 0.08 + 0.24 * (omega / Math.PI);
+        const pts = [];
+        const steps = 42;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          let px, py, pz;
+          if (sinO < 1e-4) {
+            px = A[0]; py = A[1]; pz = A[2];
+          } else {
+            const wA = Math.sin((1 - t) * omega) / sinO;
+            const wB = Math.sin(t * omega) / sinO;
+            px = A[0]*wA + B[0]*wB;
+            py = A[1]*wA + B[1]*wB;
+            pz = A[2]*wA + B[2]*wB;
+          }
+          const h = 1 + lift * Math.sin(t * Math.PI);
+          pts.push([px * h, py * h, pz * h]);
+        }
+        return { pts, accent, speed: 0.0042 + (idx % 3) * 0.0014, phase: (idx * 0.23) % 1 };
+      });
+
+      // Camera / Rotation state
+      let curLon = 46, curLat = 22;
+      let baseLon = 46, baseLat = 22;
+      let targetLon = 46, targetLat = 22;
+      let velLon = 0, velLat = 0;
+      let isDragging = false, isHovering = false, lastX = 0, lastY = 0;
+      let lastDragEnd = 0, hoverCanvasX = -999, hoverCanvasY = -999, hoveredHub = null;
+      let width = 0, height = 0, dpr = 1, tick = 0;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Pointer interactions: hover rotates smoothly + drag spins 360° with momentum
+      canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        canvas.classList.add('dragging');
+        lastX = e.clientX;
+        lastY = e.clientY;
+        velLon = 0;
+        velLat = 0;
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        hoverCanvasX = e.clientX - rect.left;
+        hoverCanvasY = e.clientY - rect.top;
+
+        if (isDragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          baseLon -= dx * 0.48;
+          baseLat = Math.max(-45, Math.min(65, baseLat + dy * 0.34));
+          targetLon = baseLon;
+          targetLat = baseLat;
+          velLon = -dx * 0.48;
+          velLat = dy * 0.34;
+        } else if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+          isHovering = true;
+          const nx = (hoverCanvasX / rect.width) * 2 - 1;
+          const ny = (hoverCanvasY / rect.height) * 2 - 1;
+          // Maps left-to-right cursor across North America → Europe → India → Japan/Australia
+          targetLon = 28 + nx * 122;
+          targetLat = Math.max(-35, Math.min(62, 22 - ny * 34));
+        }
+      }, { passive: true });
+
+      function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        lastDragEnd = performance.now();
+        canvas.classList.remove('dragging');
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      }
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('pointerleave', () => {
+        isHovering = false;
+        hoveredHub = null;
+        if (tooltip) tooltip.classList.remove('visible');
+      });
+
+      function project(v, cosLat, sinLat, cosLon, sinLon, cx, cy, R) {
+        const x1 = v[0] * cosLon - v[2] * sinLon;
+        const z1 = v[0] * sinLon + v[2] * cosLon;
+        const y2 = v[1] * cosLat - z1 * sinLat;
+        const z2 = v[1] * sinLat + z1 * cosLat;
+        return { x: cx + x1 * R, y: cy - y2 * R, z: z2, rx: x1, ry: y2 };
+      }
+
+      function drawPolyline(pts, cosLat, sinLat, cosLon, sinLon, cx, cy, R, liftAllow) {
+        ctx.beginPath();
+        let penDown = false;
+        for (let i = 0; i < pts.length; i++) {
+          const p = project(pts[i], cosLat, sinLat, cosLon, sinLon, cx, cy, R);
+          const vis = liftAllow ? (p.z >= 0 || (p.rx * p.rx + p.ry * p.ry) >= 0.995) : (p.z >= -0.02);
+          if (vis) {
+            if (!penDown) { ctx.moveTo(p.x, p.y); penDown = true; }
+            else { ctx.lineTo(p.x, p.y); }
+          } else {
+            penDown = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      function frame() {
+        if (canvas.offsetParent === null) {
+          requestAnimationFrame(frame);
+          return;
+        }
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (Math.abs(rect.width - width) > 2 || Math.abs(rect.height - height) > 2) resize();
+
+        tick++;
+        const now = performance.now();
+
+        if (!isDragging) {
+          if (Math.abs(velLon) > 0.015 || Math.abs(velLat) > 0.015) {
+            baseLon += velLon;
+            baseLat = Math.max(-45, Math.min(65, baseLat + velLat));
+            velLon *= 0.93;
+            velLat *= 0.93;
+            targetLon = baseLon;
+            targetLat = baseLat;
+          } else if (isHovering && now - lastDragEnd > 1400) {
+            curLon += (targetLon - curLon) * 0.065;
+            curLat += (targetLat - curLat) * 0.065;
+            baseLon = curLon;
+            baseLat = curLat;
+          } else {
+            baseLon -= 0.085; // gentle calm idle drift
+            targetLon = baseLon;
+            targetLat = baseLat;
+          }
+        }
+        if (isDragging || !(isHovering && now - lastDragEnd > 1400)) {
+          curLon += (targetLon - curLon) * (isDragging ? 0.32 : 0.08);
+          curLat += (targetLat - curLat) * (isDragging ? 0.32 : 0.08);
+        }
+
+        if (width > 0 && height > 0) {
+          ctx.clearRect(0, 0, width, height);
+          const cx = width * 0.5, cy = height * 0.51;
+          const R = Math.min(width, height) * 0.425;
+          const latRad = curLat * RAD, lonRad = curLon * RAD;
+          const cosLat = Math.cos(latRad), sinLat = Math.sin(latRad);
+          const cosLon = Math.cos(lonRad), sinLon = Math.sin(lonRad);
+
+          // 1. Outer atmospheric halo
+          const halo = ctx.createRadialGradient(cx, cy, R * 0.88, cx, cy, R * 1.18);
+          halo.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+          halo.addColorStop(0.55, 'rgba(27, 75, 122, 0.09)');
+          halo.addColorStop(1, 'rgba(7, 13, 23, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2); ctx.fill();
+
+          // 2. Sphere ocean body with directional rim lighting
+          const bodyGrad = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.32, R * 0.06, cx, cy, R);
+          bodyGrad.addColorStop(0, '#162D4D');
+          bodyGrad.addColorStop(0.55, '#0D1B30');
+          bodyGrad.addColorStop(1, '#060D18');
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+
+          // 3. Spherical graticule lines
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
+          ctx.lineWidth = 0.85;
+          for (let i = 0; i < GRATICULE.length; i++) {
+            drawPolyline(GRATICULE[i], cosLat, sinLat, cosLon, sinLon, cx, cy, R, false);
+          }
+
+          // 4. Back-side faint land dots (3D translucency)
+          ctx.fillStyle = 'rgba(125, 211, 252, 0.06)';
+          for (let i = 0; i < LAND_DOTS.length; i++) {
+            const d = LAND_DOTS[i];
+            const p = project(d.v, cosLat, sinLat, cosLon, sinLon, cx, cy, R);
+            if (p.z < 0) {
+              ctx.fillRect(p.x - 0.7, p.y - 0.7, 1.4, 1.4);
+            }
+          }
+
+          // 5. Front-side lit land dot matrix
+          for (let i = 0; i < LAND_DOTS.length; i++) {
+            const d = LAND_DOTS[i];
+            const p = project(d.v, cosLat, sinLat, cosLon, sinLon, cx, cy, R);
+            if (p.z >= 0) {
+              const alpha = 0.28 + p.z * 0.62;
+              const size = 1.05 + p.z * 0.75;
+              ctx.fillStyle = d.nearIndia
+                ? `rgba(253, 186, 116, ${(alpha * 0.92).toFixed(2)})`
+                : `rgba(125, 211, 252, ${alpha.toFixed(2)})`;
+              ctx.beginPath(); ctx.arc(p.x, p.y, size, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+
+          // 6. Crisp coastline contours
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.34)';
+          ctx.lineWidth = 0.95;
+          for (let i = 0; i < COAST_LINES.length; i++) {
+            drawPolyline(COAST_LINES[i], cosLat, sinLat, cosLon, sinLon, cx, cy, R, false);
+          }
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.22)';
+          ctx.lineWidth = 0.8;
+          for (let i = 0; i < CUTOUT_LINES.length; i++) {
+            drawPolyline(CUTOUT_LINES[i], cosLat, sinLat, cosLon, sinLon, cx, cy, R, false);
+          }
+
+          // 7. Outer Fresnel rim stroke
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.34)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+          // 8. Great-circle elevated geodesic arcs & animated pulses
+          for (let i = 0; i < ARCS.length; i++) {
+            const arc = ARCS[i];
+            ctx.strokeStyle = arc.accent ? 'rgba(253, 186, 116, 0.42)' : 'rgba(125, 211, 252, 0.28)';
+            ctx.lineWidth = arc.accent ? 1.45 : 1.05;
+            drawPolyline(arc.pts, cosLat, sinLat, cosLon, sinLon, cx, cy, R, true);
+
+            // Moving signal packet
+            const tPos = (arc.phase + tick * arc.speed) % 1;
+            const idx = Math.floor(tPos * (arc.pts.length - 1));
+            const head = project(arc.pts[idx], cosLat, sinLat, cosLon, sinLon, cx, cy, R);
+            if (head.z >= 0 || (head.rx * head.rx + head.ry * head.ry) >= 1) {
+              ctx.fillStyle = arc.accent ? '#FDBA74' : '#BAE6FD';
+              ctx.beginPath(); ctx.arc(head.x, head.y, arc.accent ? 2.6 : 1.9, 0, Math.PI * 2); ctx.fill();
+            }
+          }
+
+          // 9. Hubs, hit-testing & collision-free labels
+          const projHubs = [];
+          hoveredHub = null;
+          let minDist = 18;
+          for (let i = 0; i < HUBS.length; i++) {
+            const h = HUBS[i];
+            const p = project(h.v, cosLat, sinLat, cosLon, sinLon, cx, cy, R);
+            if (p.z > 0.04) {
+              projHubs.push({ h, p });
+              if (isHovering && !isDragging) {
+                const dist = Math.hypot(p.x - hoverCanvasX, p.y - hoverCanvasY);
+                if (dist < minDist) { minDist = dist; hoveredHub = { h, p }; }
+              }
+            }
+          }
+
+          projHubs.forEach(({ h, p }) => {
+            const isActive = hoveredHub && hoveredHub.h.id === h.id;
+            const pulse = 1 + Math.sin(tick * 0.065 + h.lon) * 0.28;
+            const ringR = (h.primary ? 10 : 6.5) * pulse + (isActive ? 4 : 0);
+            ctx.fillStyle = h.primary
+              ? `rgba(251, 146, 60, ${(0.28 * p.z + 0.08).toFixed(2)})`
+              : `rgba(125, 211, 252, ${(0.24 * p.z + 0.06).toFixed(2)})`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, ringR, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = h.primary ? '#FDBA74' : '#7DD3FC';
+            ctx.beginPath(); ctx.arc(p.x, p.y, (h.primary ? 4.2 : 2.8) + (isActive ? 1.2 : 0), 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(p.x, p.y, h.primary ? 1.6 : 1.0, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // Draw non-overlapping labels sorted by priority
+          const placed = [];
+          ctx.font = '600 9px "IBM Plex Mono", monospace';
+          projHubs
+            .filter(x => x.h.label && x.p.z > 0.25)
+            .sort((a, b) => a.h.priority - b.h.priority)
+            .forEach(({ h, p }) => {
+              const tw = ctx.measureText(h.label).width + 8;
+              const lx = p.x, ly = p.y - 12;
+              const box = { l: lx - tw / 2, r: lx + tw / 2, t: ly - 10, b: ly + 3 };
+              const overlaps = placed.some(b => !(box.r < b.l || box.l > b.r || box.b < b.t || box.t > b.b));
+              if (!overlaps) {
+                placed.push(box);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'rgba(7, 13, 23, 0.72)';
+                ctx.fillRect(box.l, box.t, tw, 12.5);
+                ctx.fillStyle = h.primary ? '#FDBA74' : '#CBD5E1';
+                ctx.fillText(h.label, lx, ly - 0.5);
+              }
+            });
+
+          // Update hover tooltip
+          if (tooltip && hoveredHub && isHovering && !isDragging) {
+            ttTitle.textContent = hoveredHub.h.name;
+            ttSub.textContent = hoveredHub.h.sub;
+            tooltip.style.left = `${hoveredHub.p.x}px`;
+            tooltip.style.top = `${hoveredHub.p.y}px`;
+            tooltip.classList.add('visible');
+            canvas.style.cursor = 'pointer';
+          } else if (tooltip) {
+            tooltip.classList.remove('visible');
+            canvas.style.cursor = isDragging ? 'grabbing' : 'grab';
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+      return { resize };
+    }
     /* WEB3FORMS, TOAST & CLIPBOARD */
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
     function copyEmail() { triggerHaptic(HAPTICS.confirm); navigator.clipboard.writeText('thermalsprayassociation@gmail.com').then(() => showToast('Email copied: thermalsprayassociation@gmail.com')).catch(() => showToast('Email: thermalsprayassociation@gmail.com')); }
@@ -2953,6 +3428,7 @@ researchers: {
       renderWireFilters(); renderWires(); renderApplications();
       renderHomeFaqs(); renderFullFaqs(); renderHubFilters(); renderKnowledgeHub(); renderDirectory();
       renderProcessGuns(); renderProcessFeedstocks();
+      aboutGlobe = createInteractiveGlobe('aboutGlobeCanvas', 'globeTooltip');
     });
   </script>
 </body>
