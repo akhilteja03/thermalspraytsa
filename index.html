@@ -902,6 +902,159 @@
       .sponsor-cta-actions { width: 100%; flex-direction: column; }
       .sponsor-cta-actions .btn { width: 100%; }
     }
+    /* ========================================================================
+       WORKSHOPS & EVENTS PAGE (7-SECTION INTERNATIONAL ASSOCIATION PLATFORM)
+       ======================================================================== */
+    .ev-hero {
+      position: relative; overflow: hidden; color: #FFFFFF;
+      background: radial-gradient(ellipse at 78% 45%, rgba(27, 75, 122, 0.34) 0%, transparent 56%),
+                  radial-gradient(ellipse at 20% 80%, rgba(184, 82, 32, 0.16) 0%, transparent 45%),
+                  linear-gradient(112deg, #070D17 0%, #0D1727 52%, #13253E 100%);
+      padding: 5rem 0 4.5rem; border-bottom: 3px solid var(--copper);
+    }
+    .ev-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .ev-hero .container { position: relative; z-index: 2; max-width: 960px; }
+    .ev-hero h1 { color: #FFFFFF; font-size: clamp(2.1rem, 4vw, 3.25rem); font-weight: 700; margin-bottom: 0.75rem; }
+    .ev-hero-sub { font-size: clamp(1.08rem, 1.9vw, 1.32rem); color: #FDBA74; font-weight: 500; margin-bottom: 1rem; }
+    .ev-hero-desc { font-size: 1.02rem; color: #CBD5E1; line-height: 1.72; max-width: 740px; margin-bottom: 2rem; }
+    .ev-hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    /* Section 2: Featured International Event (ITSS 2027) */
+    .itss-banner {
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 85% 20%, rgba(184, 82, 32, 0.22) 0%, transparent 48%),
+                  linear-gradient(125deg, #070D17 0%, #0E1D34 55%, #163357 100%);
+      border-radius: var(--radius-lg); padding: 3.25rem 2.75rem;
+      color: #FFFFFF; border: 1px solid rgba(148, 163, 184, 0.26);
+      border-left: 5px solid var(--copper); box-shadow: var(--shadow-lg);
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 2.5rem; align-items: center;
+    }
+    .itss-banner::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .itss-banner > * { position: relative; z-index: 2; }
+    .itss-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.34rem 0.9rem; border-radius: 999px;
+      background: rgba(184, 82, 32, 0.22); border: 1px solid rgba(253, 186, 116, 0.55);
+      color: #FDBA74; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .itss-presents { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; color: #7DD3FC; display: block; margin-bottom: 0.3rem; }
+    .itss-title { color: #FFFFFF; font-size: clamp(1.75rem, 3.1vw, 2.55rem); font-weight: 700; line-height: 1.18; margin-bottom: 0.4rem; }
+    .itss-tagline { font-size: 1.08rem; color: #FDBA74; font-weight: 500; margin-bottom: 1rem; }
+    .itss-desc { color: #CBD5E1; font-size: 0.96rem; line-height: 1.72; margin-bottom: 1.75rem; max-width: 680px; }
+    .itss-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    .itss-meta-panel {
+      background: rgba(7, 13, 23, 0.62); border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius); padding: 1.5rem 1.6rem; backdrop-filter: blur(8px);
+    }
+    .itss-identity {
+      font-family: var(--font-mono); font-size: 1.55rem; font-weight: 700; color: #FFFFFF;
+      letter-spacing: 0.08em; padding-bottom: 0.85rem; margin-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .itss-meta-row {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.52rem 0; border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 0.84rem;
+    }
+    .itss-meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .itss-meta-label { color: #94A3B8; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .itss-meta-val { color: #FFFFFF; font-weight: 600; text-align: right; }
+
+    /* Section 3: Technical Workshops (8 Cards) */
+    .ev-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-top: 3px solid var(--steel-blue);
+      border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.65rem;
+      cursor: pointer; transition: var(--transition);
+    }
+    .ev-card:hover { border-color: var(--border-strong); border-top-color: var(--copper); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .ev-card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .ev-status-pill {
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.55rem;
+      border-radius: 3px; background: var(--copper-soft); color: var(--copper);
+      border: 1px solid rgba(184, 82, 32, 0.28);
+    }
+    .ev-status-pill.open { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .ev-status-pill.past { background: var(--slate-100); color: var(--slate-600); border-color: var(--border); }
+    .ev-format-tag { font-family: var(--font-mono); font-size: 0.68rem; color: var(--steel-blue); font-weight: 600; }
+    .ev-card h3 { font-size: 1.05rem; color: var(--text-primary); line-height: 1.32; }
+    .ev-card p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.6; flex: 1; margin: 0; }
+    .ev-card-footer {
+      margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--slate-100);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;
+    }
+
+    /* Section 4: Global Expert Lecture Series */
+    .lecture-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-left: 3.5px solid var(--steel-blue);
+      border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;
+      cursor: pointer; transition: var(--transition);
+    }
+    .lecture-card:hover { border-left-color: var(--copper); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .lecture-speaker-slot {
+      display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem;
+      border-radius: var(--radius-sm); background: var(--bg-canvas); border: 1px dashed var(--border-strong);
+      margin-top: auto;
+    }
+    .lecture-avatar {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--slate-900), var(--steel-blue));
+      color: #FDBA74; display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+    }
+    .lecture-speaker-meta strong { display: block; font-size: 0.82rem; color: var(--text-primary); }
+    .lecture-speaker-meta span { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* Section 5: Past Events Archive */
+    .ev-archive-empty {
+      background: var(--bg-canvas); border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg); padding: 2.5rem 2rem; text-align: center;
+    }
+    .ev-archive-empty h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+    .ev-archive-empty p { color: var(--text-muted); max-width: 600px; margin: 0 auto 1.25rem; font-size: 0.92rem; }
+
+    /* Section 6: Full-Width Participate CTA */
+    .ev-cta-band {
+      position: relative; overflow: hidden; text-align: center; color: #FFFFFF; padding: 4.75rem 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(27, 75, 122, 0.35) 0%, transparent 62%),
+                  linear-gradient(180deg, #070D17 0%, #0E1B2F 100%);
+      border-top: 2px solid var(--copper); border-bottom: 2px solid var(--copper);
+    }
+    .ev-cta-band h2 { color: #FFFFFF; font-size: clamp(1.7rem, 3vw, 2.35rem); margin-bottom: 0.85rem; }
+    .ev-cta-band p { color: #CBD5E1; max-width: 700px; margin: 0 auto 2rem; font-size: 1rem; line-height: 1.72; }
+    .ev-cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
+
+    /* Section 7: Event Proposal Box */
+    .ev-proposal-box {
+      background: var(--bg-canvas); border: 1px solid var(--border); border-left: 4px solid var(--steel-blue);
+      border-radius: var(--radius-lg); padding: 2.25rem 2.5rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+    }
+    .ev-proposal-box h2 { font-size: 1.45rem; margin-bottom: 0.35rem; }
+    .ev-proposal-box p { color: var(--text-muted); max-width: 720px; font-size: 0.94rem; margin: 0; }
+
+    @media (max-width: 1024px) {
+      .itss-banner { grid-template-columns: 1fr; padding: 2.25rem 1.75rem; }
+    }
+    @media (max-width: 580px) {
+      .ev-hero { padding: 3.25rem 0 3rem; }
+      .ev-hero-actions .btn, .itss-actions .btn, .ev-cta-buttons .btn { width: 100%; }
+      .itss-banner { padding: 1.65rem 1.25rem; }
+      .ev-proposal-box { padding: 1.5rem 1.25rem; }
+    }
   </style>
 </head>
 <body>
@@ -989,9 +1142,9 @@
 
             <a href="#workshops" class="hero-workshop-card tactile" onclick="navigate('workshops')">
               <div>
-                <span class="hero-workshop-label">Biannual Online Series · Every 6 Months</span>
-                <span class="hero-workshop-title">Workshops & Events</span>
-                <span class="hero-workshop-sub">Connecting thermal spray researchers & industry through interactive online workshops.</span>
+                <span class="hero-workshop-label">Flagship Symposium · Details To Be Announced Soon</span>
+                <span class="hero-workshop-title">ITSS 2027 — International Thermal Spray Symposium</span>
+                <span class="hero-workshop-sub">Dates, mode, and venue to be announced soon.</span>
               </div>
               <span class="hero-workshop-arrow">→</span>
             </a>
@@ -1476,32 +1629,157 @@
       </section>
     </div>
 
-    <!-- PAGE 10: WORKSHOPS & EVENTS -->
+    <!-- PAGE 10: WORKSHOPS & EVENTS (COMPLETE 7-SECTION PLATFORM) -->
     <div id="page-workshops" class="page-view">
-      <section class="page-banner">
+
+      <!-- SECTION 1: HERO BANNER -->
+      <section class="ev-hero" aria-label="Workshops and Events Hero">
         <div class="container">
           <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / Workshops & Events</div>
+          <span class="eyebrow" style="color:#7DD3FC;">TSGA International Events Platform</span>
           <h1>Workshops & Events</h1>
-          <p>Biannual Online Thermal Spray Workshops (held once every six months) and global technical events.</p>
+          <p class="ev-hero-sub">Connecting Global Minds. Sharing Technical Knowledge. Advancing Thermal Spray Technology.</p>
+          <p class="ev-hero-desc">
+            Explore international symposiums, technical workshops, expert lectures, and webinars that bring researchers, academicians, engineers, and industry professionals together to exchange knowledge and advance surface engineering.
+          </p>
+          <div class="ev-hero-actions">
+            <a href="#ev-workshops" class="btn btn-copper tactile" onclick="event.preventDefault(); document.getElementById('ev-workshops').scrollIntoView({behavior:'smooth'});">Explore Upcoming Events</a>
+            <a href="#ev-past" class="btn btn-outline tactile" onclick="event.preventDefault(); document.getElementById('ev-past').scrollIntoView({behavior:'smooth'});">View Past Events</a>
+          </div>
         </div>
       </section>
-      <section class="section">
+
+      <!-- SECTION 2: FEATURED INTERNATIONAL EVENT (ITSS 2027) -->
+      <section class="section" id="ev-featured" aria-labelledby="itss-heading">
         <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Module Architecture</span>
-            <h2 class="section-title">Planned Event & Training Capabilities</h2>
-            <p class="section-subtitle">TSGA is structured to host interactive online thermal spray workshops every six months, bringing academic researchers and industrial practitioners together.</p>
-          </div>
-          <div class="grid-3">
-            <div class="material-card haptic-surface"><div class="material-index">01</div><h3>Biannual Online Workshops</h3><p class="card-text" style="margin:0;">Structured online workshops, webinars, and expert lectures scheduled once every six months with global accessibility.</p></div>
-            <div class="material-card haptic-surface"><div class="material-index">02</div><h3>Speaker Profiles</h3><p class="card-text" style="margin:0;">Dedicated speaker bios, institutional affiliations, and session topics for academic and industry leaders.</p></div>
-            <div class="material-card haptic-surface"><div class="material-index">03</div><h3>Registration & Updates</h3><p class="card-text" style="margin:0;">Seamless registration workflows and automated schedule announcements for participants worldwide.</p></div>
-            <div class="material-card haptic-surface"><div class="material-index">04</div><h3>Digital Certificates</h3><p class="card-text" style="margin:0;">Verification-ready participation and completion certificates for workshop attendees.</p></div>
-            <div class="material-card haptic-surface"><div class="material-index">05</div><h3>Technical Q&A Forums</h3><p class="card-text" style="margin:0;">Direct interaction between researchers, coating service providers, and equipment/powder specialists.</p></div>
-            <div class="material-card haptic-surface"><div class="material-index">06</div><h3>Recorded Sessions</h3><p class="card-text" style="margin:0;">On-demand video archive allowing members to revisit lectures and technical discussions.</p></div>
+          <div class="itss-banner">
+            <div>
+              <span class="itss-badge">● COMING IN 2027</span>
+              <span class="itss-presents">TSGA PRESENTS</span>
+              <h2 class="itss-title" id="itss-heading">INTERNATIONAL THERMAL SPRAY SYMPOSIUM 2027</h2>
+              <p class="itss-tagline">Connecting Research, Industry & Innovation</p>
+              <p class="itss-desc">
+                An international platform bringing together researchers, academicians, scientists, manufacturers, coating professionals, and industry leaders to exchange knowledge, explore emerging technologies, and strengthen global collaboration in thermal spray and surface engineering.
+              </p>
+              <div class="itss-actions">
+                <button type="button" class="btn btn-copper tactile" onclick="openEventModal('itss-2027')">Explore Symposium →</button>
+                <button type="button" class="btn btn-outline tactile" onclick="openEventInquiry('ITSS 2027 — Register Interest')">Register Interest</button>
+              </div>
+            </div>
+
+            <aside class="itss-meta-panel" aria-label="ITSS 2027 Event Details">
+              <div class="itss-identity">
+                <span>ITSS 2027</span>
+                <span style="font-size:0.68rem; color:#FDBA74; letter-spacing:0.08em;">FLAGSHIP</span>
+              </div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Event Format</span><span class="itss-meta-val">International Symposium</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Year</span><span class="itss-meta-val">2027</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Organiser</span><span class="itss-meta-val">TSGA</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Mode</span><span class="itss-meta-val">To be announced</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Dates</span><span class="itss-meta-val">To be announced</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Venue</span><span class="itss-meta-val">To be announced</span></div>
+            </aside>
           </div>
         </div>
       </section>
+
+      <!-- SECTION 3: UPCOMING TECHNICAL WORKSHOPS (8 TOPICS) -->
+      <section class="section section-light" id="ev-workshops" aria-labelledby="ev-workshops-heading">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">01 · Proposed Workshop Series</span>
+            <h2 class="section-title" id="ev-workshops-heading">Technical Workshops</h2>
+            <p class="section-subtitle">
+              Learn from experts and explore the science, technology, and industrial applications of thermal spray through focused technical workshops. Topics below are proposed and will be published individually once finalized.
+            </p>
+          </div>
+          <div class="grid-4" id="tsgaWorkshopsGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: EXPERT TALKS & WEBINARS -->
+      <section class="section" id="ev-lectures" aria-labelledby="ev-lectures-heading">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">02 · Expert Talks & Webinars</span>
+            <h2 class="section-title" id="ev-lectures-heading">Global Expert Lecture Series</h2>
+            <p class="section-subtitle">
+              Learn directly from experienced researchers, industry professionals, and technology specialists from across the world.
+            </p>
+          </div>
+          <div class="grid-4" id="tsgaLecturesGrid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: PAST EVENTS ARCHIVE -->
+      <section class="section section-light" id="ev-past" aria-labelledby="ev-past-heading">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">03 · Event Archive</span>
+            <h2 class="section-title" id="ev-past-heading">Past Events & Highlights</h2>
+            <p class="section-subtitle">
+              Completed workshops, webinars, and symposiums—complete with speaker details, presentation materials, photographs, and session recordings when available.
+            </p>
+          </div>
+          <div id="tsgaPastEventsContainer"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: PARTICIPATE IN OUR EVENTS (FULL-WIDTH CTA) -->
+      <section class="ev-cta-band" aria-labelledby="ev-participate-heading">
+        <div class="container">
+          <span class="eyebrow" style="color:#FDBA74;">04 · Participate</span>
+          <h2 id="ev-participate-heading">Be Part of the Global Thermal Spray Community.</h2>
+          <p>
+            Whether you are a researcher, student, academician, engineer, or industry professional, TSGA provides opportunities to learn, share knowledge, and connect with the global thermal spray community.
+          </p>
+          <div class="ev-cta-buttons">
+            <button type="button" class="btn btn-copper tactile" onclick="openEventInquiry('Register Event Interest')">Register Your Interest</button>
+            <button type="button" class="btn btn-outline tactile" onclick="openEventInquiry('Speaker Application')">Become a Speaker</button>
+            <button type="button" class="btn btn-outline tactile" onclick="openEventInquiry('Event Collaboration')">Collaborate With TSGA</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: EVENT PROPOSALS -->
+      <section class="section" id="ev-proposals" aria-labelledby="ev-proposal-heading">
+        <div class="container">
+          <div class="ev-proposal-box">
+            <div>
+              <span class="eyebrow">05 · Call for Proposals</span>
+              <h2 id="ev-proposal-heading">Have an Idea for a Technical Workshop?</h2>
+              <p>
+                We welcome proposals from researchers, academicians, industry experts, and technology developers interested in sharing their knowledge with the global thermal spray community.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary tactile" onclick="openEventInquiry('Technical Workshop Proposal')">Propose an Event →</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- EVENT DETAIL MODAL (DYNAMICALLY POPULATED FROM TSGA_EVENTS_DATA) -->
+    <div class="modal-overlay" id="eventDetailModal" onclick="closeEventModal(event)">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evModalTitle" style="max-width:620px;">
+        <button class="modal-close tactile" aria-label="Close" onclick="closeEventModal()">×</button>
+        <div class="ev-card-top" style="margin-bottom:0.65rem;">
+          <span class="ev-status-pill" id="evModalStatus">Coming Soon</span>
+          <span class="ev-format-tag" id="evModalFormat">Technical Workshop</span>
+        </div>
+        <h2 id="evModalTitle" style="font-size:1.38rem; margin-bottom:0.45rem;">Event Title</h2>
+        <p id="evModalDesc" style="font-size:0.92rem; color:var(--text-body); line-height:1.68; margin-bottom:1rem;"></p>
+        <div class="modal-grid-2" style="margin-bottom:0.85rem;">
+          <div class="modal-detail-box" style="margin:0;"><div class="modal-detail-label">Date / Status</div><div id="evModalDate" style="font-family:var(--font-mono); font-size:0.84rem; font-weight:600; color:var(--text-primary);">To be announced</div></div>
+          <div class="modal-detail-box" style="margin:0;"><div class="modal-detail-label">Mode / Venue</div><div id="evModalVenue" style="font-family:var(--font-mono); font-size:0.84rem; font-weight:600; color:var(--text-primary);">To be announced</div></div>
+        </div>
+        <div class="modal-detail-box"><div class="modal-detail-label">Speaker / Organiser</div><div id="evModalSpeaker" style="font-size:0.86rem; color:var(--text-primary);">To be announced</div></div>
+        <div class="modal-detail-box" id="evModalRecordingBox" style="display:none;"><div class="modal-detail-label">Recording & Materials</div><div id="evModalRecording" style="font-size:0.86rem;"></div></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.25rem;">
+          <button type="button" class="btn btn-copper btn-sm tactile" id="evModalRegisterBtn">Register Interest →</button>
+          <button type="button" class="btn btn-outline-dark btn-sm tactile" onclick="closeEventModal()">Close</button>
+        </div>
+      </div>
     </div>
 
   <!-- PAGE 11: ABOUT TSGA (8-SECTION INTERNATIONAL ASSOCIATION DESIGN) -->
@@ -3392,6 +3670,165 @@ researchers: {
       frame();
       return { resize };
     }
+    /* ========================================================================
+       WORKSHOPS & EVENTS — EDITABLE DATA STORE
+       Update dates, speakers, registrationUrl, or add pastEvents here anytime.
+       ======================================================================== */
+    const TSGA_EVENTS_DATA = {
+      featured: {
+        id: 'itss-2027',
+        title: 'International Thermal Spray Symposium 2027 (ITSS 2027)',
+        format: 'International Symposium',
+        status: 'Coming in 2027',
+        date: 'To be announced (2027)',
+        venue: 'Mode & Venue: To be announced',
+        speaker: 'Organiser: Thermal Spray Global Association (TSGA) · Speakers to be announced',
+        description: 'An international platform bringing together researchers, academicians, scientists, manufacturers, coating professionals, and industry leaders to exchange knowledge, explore emerging technologies, and strengthen global collaboration in thermal spray and surface engineering.',
+        registrationUrl: ''
+      },
+      workshops: [
+        { id: 'ws-hvof', title: 'HVOF Technology & Advanced Coatings', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Process fundamentals, supersonic combustion control, carbide retention (WC-CoCr, Cr₃C₂-NiCr), and industrial wear/corrosion applications.' },
+        { id: 'ws-plasma', title: 'Plasma Spray Technology', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Atmospheric plasma spray (APS), ceramic oxide deposition (Al₂O₃, Cr₂O₃, YSZ), radial powder injection, and parameter optimization.' },
+        { id: 'ws-cold', title: 'Cold Spray Technology', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Solid-state supersonic deposition physics, de Laval nozzle dynamics, oxide-free coatings, structural repair, and additive manufacturing.' },
+        { id: 'ws-flame-arc', title: 'Flame and Arc Spray Technologies', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Low-velocity oxy-fuel (LVOF) powders, wires, and rods alongside twin-wire electric arc spray, cored wires, and corrosion protection.' },
+        { id: 'ws-char', title: 'Advanced Coating Characterization', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Metallographic preparation (ASTM E1920), optical/SEM/EDS microscopy, XRD phase analysis, and microhardness evaluation.' },
+        { id: 'ws-tbc', title: 'Thermal Barrier Coatings', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Multi-layer MCrAlY bond coats, YSZ top coats, TGO growth mechanics, thermal cycling life, and gas turbine applications.' },
+        { id: 'ws-apps', title: 'Surface Engineering & Industrial Applications', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Case studies across aerospace, power generation, oil & gas, printing/steel rolls, biomedical implants, and marine infrastructure.' },
+        { id: 'ws-testing', title: 'Coating Testing and Quality Evaluation', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Bond strength testing (ASTM C633), abrasion/erosion wear tests (ASTM G65/G76), porosity quantification, and failure analysis.' }
+      ],
+      lectures: [
+        { id: 'lec-invited', title: 'Invited Expert Lectures', format: 'Webinar Series', status: 'Coming Soon', date: 'To be announced', venue: 'Online', speaker: 'Speaker Name & Affiliation', sub: 'Profile & topic slot ready', description: 'In-depth keynote talks from internationally recognized professors, scientists, and thermal spray pioneers.' },
+        { id: 'lec-research', title: 'Research Presentations', format: 'Academic Session', status: 'Coming Soon', date: 'To be announced', venue: 'Online', speaker: 'Researcher / Scholar', sub: 'Paper & recording slot ready', description: 'Focused technical presentations highlighting peer-reviewed findings, novel feedstocks, and characterization studies.' },
+        { id: 'lec-industry', title: 'Industry Experience Sessions', format: 'Practitioner Talk', status: 'Coming Soon', date: 'To be announced', venue: 'Online', speaker: 'Industry Specialist', sub: 'Company & case-study slot ready', description: 'Real-world shop-floor lessons on equipment operation, troubleshooting, automation, and hard-chrome replacement.' },
+        { id: 'lec-emerging', title: 'Emerging Technology Discussions', format: 'Panel / Forum', status: 'Coming Soon', date: 'To be announced', venue: 'Online', speaker: 'Invited Panelists', sub: 'Interactive Q&A & recording slot', description: 'Roundtable dialogues on HVAF, suspension/solution precursor plasma spray, sustainability, and next-gen coatings.' }
+      ],
+      // Add completed events here as objects: { id, title, date, speaker, description, recordingUrl, materialsUrl }
+      pastEvents: []
+    };
+
+    function renderWorkshopsPage() {
+      const wsGrid = document.getElementById('tsgaWorkshopsGrid');
+      if (wsGrid) {
+        wsGrid.innerHTML = TSGA_EVENTS_DATA.workshops.map(w => `
+          <article class="ev-card haptic-surface tactile" onclick="openEventModal('${w.id}')">
+            <div class="ev-card-top">
+              <span class="ev-status-pill">${w.status}</span>
+              <span class="ev-format-tag">${w.format}</span>
+            </div>
+            <h3>${w.title}</h3>
+            <p>${w.description}</p>
+            <div class="ev-card-footer">
+              <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">${w.date}</span>
+              <span class="card-link" style="margin:0;">Learn More →</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const lecGrid = document.getElementById('tsgaLecturesGrid');
+      if (lecGrid) {
+        lecGrid.innerHTML = TSGA_EVENTS_DATA.lectures.map(l => `
+          <article class="lecture-card haptic-surface tactile" onclick="openEventModal('${l.id}')">
+            <div class="ev-card-top">
+              <span class="ev-status-pill">${l.status}</span>
+              <span class="ev-format-tag">${l.format}</span>
+            </div>
+            <h3 style="font-size:1.05rem;">${l.title}</h3>
+            <p style="font-size:0.87rem; color:var(--text-muted); line-height:1.6; margin:0;">${l.description}</p>
+            <div class="lecture-speaker-slot">
+              <div class="lecture-avatar">TBD</div>
+              <div class="lecture-speaker-meta">
+                <strong>${l.speaker}</strong>
+                <span>${l.sub}</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      const pastWrap = document.getElementById('tsgaPastEventsContainer');
+      if (pastWrap) {
+        if (!TSGA_EVENTS_DATA.pastEvents.length) {
+          pastWrap.innerHTML = `
+            <div class="ev-archive-empty">
+              <span class="eyebrow" style="margin-bottom:0.35rem;">Archive Ready</span>
+              <h3>No Completed Events Archived Yet</h3>
+              <p>As TSGA hosts workshops, expert lectures, and symposiums, completed events—along with speaker profiles, presentation slides, photographs, and session recordings—will appear here.</p>
+              <button type="button" class="btn btn-outline-dark btn-sm tactile" onclick="openEventInquiry('Notify Me About Upcoming Events')">Get Notified of First Event →</button>
+            </div>
+          `;
+        } else {
+          pastWrap.innerHTML = `<div class="grid-3">${TSGA_EVENTS_DATA.pastEvents.map(ev => `
+            <article class="ev-card haptic-surface tactile" onclick="openEventModal('${ev.id}')">
+              <div class="ev-card-top"><span class="ev-status-pill past">Completed</span><span class="ev-format-tag">${ev.date}</span></div>
+              <h3>${ev.title}</h3>
+              <p>${ev.description}</p>
+              <div class="ev-card-footer">
+                <span style="font-size:0.76rem; color:var(--text-muted);">${ev.speaker}</span>
+                <span class="card-link" style="margin:0;">View Highlights →</span>
+              </div>
+            </article>
+          `).join('')}</div>`;
+        }
+      }
+    }
+
+    function openEventModal(id) {
+      triggerHaptic(HAPTICS.select);
+      const all = [TSGA_EVENTS_DATA.featured, ...TSGA_EVENTS_DATA.workshops, ...TSGA_EVENTS_DATA.lectures, ...TSGA_EVENTS_DATA.pastEvents];
+      const ev = all.find(x => x.id === id);
+      if (!ev) return;
+
+      document.getElementById('evModalStatus').textContent = ev.status || 'Coming Soon';
+      document.getElementById('evModalFormat').textContent = ev.format || 'Event';
+      document.getElementById('evModalTitle').textContent = ev.title;
+      document.getElementById('evModalDesc').textContent = ev.description;
+      document.getElementById('evModalDate').textContent = ev.date || 'To be announced';
+      document.getElementById('evModalVenue').textContent = ev.venue || 'To be announced';
+      document.getElementById('evModalSpeaker').textContent = ev.speaker || 'To be announced';
+
+      const recBox = document.getElementById('evModalRecordingBox');
+      const recDiv = document.getElementById('evModalRecording');
+      if (ev.recordingUrl || ev.materialsUrl) {
+        recBox.style.display = 'block';
+        recDiv.innerHTML = [
+          ev.recordingUrl ? `<a href="${ev.recordingUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--steel-blue); font-weight:600; margin-right:1rem;">Watch Recording ↗</a>` : '',
+          ev.materialsUrl ? `<a href="${ev.materialsUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--copper); font-weight:600;">Download Slides ↗</a>` : ''
+        ].join('');
+      } else {
+        recBox.style.display = 'none';
+      }
+
+      const regBtn = document.getElementById('evModalRegisterBtn');
+      regBtn.textContent = ev.registrationUrl ? 'Open Registration ↗' : 'Register Interest →';
+      regBtn.onclick = () => {
+        closeEventModal();
+        if (ev.registrationUrl) window.open(ev.registrationUrl, '_blank', 'noopener');
+        else openEventInquiry(`Event Interest: ${ev.title}`);
+      };
+
+      document.getElementById('eventDetailModal').classList.add('open');
+    }
+
+    function closeEventModal(e) {
+      if (!e || e.target.id === 'eventDetailModal') {
+        document.getElementById('eventDetailModal').classList.remove('open');
+      }
+    }
+
+    function openEventInquiry(subjectLabel = 'Event Inquiry') {
+      navigate('contact');
+      const topic = document.getElementById('cTopic');
+      const msg = document.getElementById('cMsg');
+      if (topic) topic.value = 'Biannual Online Workshops';
+      if (msg && !msg.value.trim()) {
+        msg.value = `Inquiry regarding: ${subjectLabel}.\n\nPlease share updates and details when available.`;
+      }
+      setTimeout(() => {
+        const nameInput = document.getElementById('cName');
+        if (nameInput) nameInput.focus({ preventScroll: true });
+      }, 300);
+    }
     /* WEB3FORMS, TOAST & CLIPBOARD */
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
     function copyEmail() { triggerHaptic(HAPTICS.confirm); navigator.clipboard.writeText('thermalsprayassociation@gmail.com').then(() => showToast('Email copied: thermalsprayassociation@gmail.com')).catch(() => showToast('Email: thermalsprayassociation@gmail.com')); }
@@ -3429,6 +3866,7 @@ researchers: {
       renderHomeFaqs(); renderFullFaqs(); renderHubFilters(); renderKnowledgeHub(); renderDirectory();
       renderProcessGuns(); renderProcessFeedstocks();
       aboutGlobe = createInteractiveGlobe('aboutGlobeCanvas', 'globeTooltip');
+      renderWorkshopsPage();
     });
   </script>
 </body>
