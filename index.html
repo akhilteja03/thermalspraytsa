@@ -1102,6 +1102,45 @@
     .pp-proc-btn:hover { border-color: var(--steel-blue); color: var(--steel-blue); }
     .pp-proc-btn.active { background: var(--steel-blue); color: #FFFFFF; border-color: var(--steel-blue); }
     .pp-sheet-note { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-bottom: 1rem; }
+      /* SprayGPT Widget */
+    .spraygpt-fab {
+      position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 3500;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.8rem 1.15rem; border-radius: 999px;
+      background: linear-gradient(135deg, var(--slate-950), var(--steel-blue));
+      color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 3px solid var(--copper); box-shadow: var(--shadow-lg);
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+    }
+    .spraygpt-panel {
+      position: fixed; right: 1.5rem; bottom: 5.25rem; z-index: 3500;
+      width: min(390px, calc(100vw - 2rem)); max-height: 72vh;
+      display: none; flex-direction: column; overflow: hidden;
+      background: #FFFFFF; border: 1px solid var(--border-strong);
+      border-top: 3.5px solid var(--steel-blue); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .spraygpt-panel.open { display: flex; }
+    .spraygpt-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 1.1rem; background: var(--slate-950); color: #FFFFFF;
+    }
+    .spraygpt-head small { display: block; font-family: var(--font-mono); color: #FDBA74; font-size: 0.68rem; }
+    .spraygpt-messages {
+      padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem;
+      background: var(--bg-canvas); flex: 1;
+    }
+    .spraygpt-msg {
+      padding: 0.72rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.86rem; line-height: 1.55;
+      max-width: 90%;
+    }
+    .spraygpt-msg.bot { background: #FFFFFF; border: 1px solid var(--border); color: var(--text-primary); align-self: flex-start; }
+    .spraygpt-msg.user { background: var(--steel-blue); color: #FFFFFF; align-self: flex-end; }
+    .spraygpt-form { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--border); background: #FFFFFF; }
+    .spraygpt-form input {
+      flex: 1; padding: 0.62rem 0.78rem; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); font-size: 0.86rem;
+    }
   </style>
 </head>
 <body>
@@ -2243,6 +2282,26 @@
   </footer>
 
   <div class="toast" id="toast"></div>
+    <button type="button" class="spraygpt-fab tactile" onclick="toggleSprayGPT()" aria-expanded="false" aria-controls="spraygptPanel">
+    <span>SprayGPT</span>
+  </button>
+
+  <aside class="spraygpt-panel" id="spraygptPanel" aria-label="SprayGPT Website Assistant">
+    <div class="spraygpt-head">
+      <div>
+        <strong>SprayGPT</strong>
+        <small>TSGA Site &amp; Technical Assistant</small>
+      </div>
+      <button type="button" style="color:#CBD5E1; font-size:1.2rem;" onclick="toggleSprayGPT()" aria-label="Close SprayGPT">×</button>
+    </div>
+    <div class="spraygpt-messages" id="spraygptMessages">
+      <div class="spraygpt-msg bot">Ask me about TSGA processes (HVOF, HVOLF, APS, Cold Spray), powders/wires, Flame Spray parameters, or ITSS 2027.</div>
+    </div>
+    <form class="spraygpt-form" onsubmit="sendSprayGPT(event)">
+      <input type="text" id="spraygptInput" placeholder="Ask about this website..." required />
+      <button type="submit" class="btn btn-copper btn-sm tactile">Send</button>
+    </form>
+  </aside>
 
   <script>
     /* WEB3FORMS ACCESS KEY */
@@ -4069,6 +4128,72 @@ researchers: {
       aboutGlobe = createInteractiveGlobe('aboutGlobeCanvas', 'globeTooltip');
       renderWorkshopsPage();
     });
+    /*SprayGPT*/
+       const SPRAYGPT_ENDPOINT = '/api/spraygpt'; // Replace with your Worker/server proxy URL
+    const spraygptHistory = [];
+
+    function toggleSprayGPT() {
+      const panel = document.getElementById('spraygptPanel');
+      const btn = document.querySelector('.spraygpt-fab');
+      const isOpen = panel.classList.toggle('open');
+      if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) document.getElementById('spraygptInput')?.focus();
+    }
+
+    function buildSprayGPTContext(query) {
+      const q = query.toLowerCase();
+      const matchedFaqs = (typeof FAQS !== 'undefined' ? FAQS : [])
+        .filter(f => f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q))
+        .slice(0, 3);
+      const matchedTech = (typeof TECHNOLOGIES !== 'undefined' ? TECHNOLOGIES : [])
+        .filter(t => t.name.toLowerCase().includes(q) || t.short.toLowerCase().includes(q))
+        .map(t => ({ id: t.id, name: t.name, short: t.short }));
+      return {
+        site: 'Thermal Spray Global Association (thermalsprayglobal.com)',
+        featuredEvent: typeof TSGA_EVENTS_DATA !== 'undefined' ? TSGA_EVENTS_DATA.featured : null,
+        flameSprayParams: typeof PROCESS_PARAMETER_SHEETS !== 'undefined' ? PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'] : null,
+        matchedTech,
+        matchedFaqs
+      };
+    }
+
+    function appendSprayGPTMsg(role, text) {
+      const box = document.getElementById('spraygptMessages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = `spraygpt-msg ${role}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendSprayGPT(e) {
+      e.preventDefault();
+      const input = document.getElementById('spraygptInput');
+      const prompt = (input?.value || '').trim();
+      if (!prompt) return;
+      input.value = '';
+      appendSprayGPTMsg('user', prompt);
+      spraygptHistory.push({ role: 'user', content: prompt });
+
+      const context = buildSprayGPTContext(prompt);
+      try {
+        const res = await fetch(SPRAYGPT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: spraygptHistory.slice(-8), context })
+        });
+        if (!res.ok) throw new Error('Endpoint unavailable');
+        const data = await res.json();
+        const reply = data.reply || 'No response returned.';
+        spraygptHistory.push({ role: 'assistant', content: reply });
+        appendSprayGPTMsg('bot', reply);
+      } catch (_) {
+        const fallback = context.matchedFaqs[0]?.a
+          || 'Connect SPRAYGPT_ENDPOINT to your server proxy for full AI answers. Meanwhile, browse Technologies, Knowledge Hub, or Workshops & Events from the top menu.';
+        appendSprayGPTMsg('bot', fallback);
+      }
+    } 
   </script>
 </body>
 </html>
