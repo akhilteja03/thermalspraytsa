@@ -1055,6 +1055,53 @@
       .itss-banner { padding: 1.65rem 1.25rem; }
       .ev-proposal-box { padding: 1.5rem 1.25rem; }
     }
+    .cs-lit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0 1.25rem; }
+    .cs-lit-card { background: var(--bg-canvas); border: 1px solid var(--border); border-left: 3px solid var(--steel-blue); border-radius: var(--radius-sm); padding: 1rem 1.15rem; }
+    .cs-lit-card h4 { font-size: 0.96rem; margin-bottom: 0.35rem; color: var(--text-primary); }
+    .cs-lit-card p { font-size: 0.85rem; color: var(--text-body); margin: 0; line-height: 1.58; }
+    .cs-cite { font-family: var(--font-mono); font-size: 0.72rem; color: var(--copper); font-weight: 600; }
+    .cs-ref-list { padding-left: 1.1rem; font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+    .cs-ref-list li { margin-bottom: 0.45rem; list-style: decimal; }
+    .page-view p,
+    .page-banner p,
+    .section p,
+    .info-callout p,
+    .kb-class-card p,
+    .kb-bullet-item,
+    .material-comp,
+    .card-text,
+    .ev-card p,
+    .lecture-card p,
+    .cs-lit-card p,
+    .faq-answer,
+    .about-who-lead,
+    .philosophy-body {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+
+    /* Keep short headings, badges, buttons, footers, and centered intros clean */
+    .section-header.center p,
+    .hero-tagline,
+    .hero-desc,
+    .ev-hero-sub,
+    .ev-hero-desc,
+    .coming-soon-card .cs-sub,
+    .about-hero-sub,
+    .about-cta-box p,
+    .ev-cta-band p,
+    .ev-archive-empty p,
+    .site-footer p,
+    .modal-card p {
+      text-align: left;
+      hyphens: none;
+    }
+    .pp-proc-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.35rem; }
+    .pp-proc-btn { padding: 0.48rem 0.95rem; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--text-primary); transition: var(--transition); }
+    .pp-proc-btn:hover { border-color: var(--steel-blue); color: var(--steel-blue); }
+    .pp-proc-btn.active { background: var(--steel-blue); color: #FFFFFF; border-color: var(--steel-blue); }
+    .pp-sheet-note { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-bottom: 1rem; }
   </style>
 </head>
 <body>
@@ -1140,14 +1187,14 @@
               <a href="#knowledge-hub" class="btn btn-outline tactile" onclick="navigate('knowledge-hub')">Open Knowledge Hub</a>
             </div>
 
-            <a href="#workshops" class="hero-workshop-card tactile" onclick="navigate('workshops')">
-              <div>
-                <span class="hero-workshop-label">Flagship Symposium · Details To Be Announced Soon</span>
+            <div class="hero-workshop-card tactile" style="cursor:default;">
+              <div style="flex:1; cursor:pointer;" onclick="navigate('workshops')">
+                <span class="hero-workshop-label">Flagship Symposium · Online Mode</span>
                 <span class="hero-workshop-title">ITSS 2027 — International Thermal Spray Symposium</span>
-                <span class="hero-workshop-sub">Dates, mode, and venue to be announced soon.</span>
+                <span class="hero-workshop-sub">From May 13th onwards · Detailed schedule to be announced soon.</span>
               </div>
-              <span class="hero-workshop-arrow">→</span>
-            </a>
+              <a href="https://forms.gle/3kn8AbSSpZLP5utDA" target="_blank" rel="noopener noreferrer" class="btn btn-copper btn-sm tactile" onclick="event.stopPropagation();">Register for Free →</a>
+            </div>
 
             <div class="hero-pillars">
               <span>Scientific Knowledge</span><span>/</span><span>Industrial Innovation</span><span>/</span><span>Global Collaboration</span>
@@ -1662,8 +1709,8 @@
                 An international platform bringing together researchers, academicians, scientists, manufacturers, coating professionals, and industry leaders to exchange knowledge, explore emerging technologies, and strengthen global collaboration in thermal spray and surface engineering.
               </p>
               <div class="itss-actions">
-                <button type="button" class="btn btn-copper tactile" onclick="openEventModal('itss-2027')">Explore Symposium →</button>
-                <button type="button" class="btn btn-outline tactile" onclick="openEventInquiry('ITSS 2027 — Register Interest')">Register Interest</button>
+                <button type="button" class="btn btn-outline tactile" onclick="openEventModal('itss-2027')">Explore Symposium →</button>
+                <a href="https://forms.gle/3kn8AbSSpZLP5utDA" target="_blank" rel="noopener noreferrer" class="btn btn-copper tactile">Register for Free</a>
               </div>
             </div>
 
@@ -1675,9 +1722,9 @@
               <div class="itss-meta-row"><span class="itss-meta-label">Event Format</span><span class="itss-meta-val">International Symposium</span></div>
               <div class="itss-meta-row"><span class="itss-meta-label">Year</span><span class="itss-meta-val">2027</span></div>
               <div class="itss-meta-row"><span class="itss-meta-label">Organiser</span><span class="itss-meta-val">TSGA</span></div>
-              <div class="itss-meta-row"><span class="itss-meta-label">Mode</span><span class="itss-meta-val">To be announced</span></div>
-              <div class="itss-meta-row"><span class="itss-meta-label">Dates</span><span class="itss-meta-val">To be announced</span></div>
-              <div class="itss-meta-row"><span class="itss-meta-label">Venue</span><span class="itss-meta-val">To be announced</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Mode</span><span class="itss-meta-val">Online Mode</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Dates</span><span class="itss-meta-val">From May 13th onwards</span></div>
+              <div class="itss-meta-row"><span class="itss-meta-label">Schedule</span><span class="itss-meta-val">Detailed schedule to be announced soon</span></div>
             </aside>
           </div>
         </div>
@@ -1734,7 +1781,7 @@
             Whether you are a researcher, student, academician, engineer, or industry professional, TSGA provides opportunities to learn, share knowledge, and connect with the global thermal spray community.
           </p>
           <div class="ev-cta-buttons">
-            <button type="button" class="btn btn-copper tactile" onclick="openEventInquiry('Register Event Interest')">Register Your Interest</button>
+           <a href="https://forms.gle/3kn8AbSSpZLP5utDA" target="_blank" rel="noopener noreferrer" class="btn btn-copper tactile">Register for Free</a>
             <button type="button" class="btn btn-outline tactile" onclick="openEventInquiry('Speaker Application')">Become a Speaker</button>
             <button type="button" class="btn btn-outline tactile" onclick="openEventInquiry('Event Collaboration')">Collaborate With TSGA</button>
           </div>
@@ -2747,9 +2794,30 @@ researchers: {
       { id: 'aps', name: 'Atmospheric Plasma Spray (APS)', short: 'High-temperature plasma jet with radial powder injection ideal for melting high-melting-point ceramic oxides and thermal barrier coatings.', img: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=75', specs: { 'Jet Temp': '6000–15,000 °C (Core >20,000 °C)', 'Jet Velocity': '300–1000 m/s', 'Particle Velocity': '200–800 m/s', 'Power Input': '40–200 kW', 'Feed Rate': '50–150 g/min', 'Bond Strength': '<68 MPa (<10 ksi)' }, intro: 'Atmospheric Plasma Spray (APS) is the most flexible thermal spray process with respect to sprayable materials because its plasma temperatures exceed the melting point of any known substance.', principle: 'A dc electric arc struck between a thoriated tungsten cathode and a water-cooled copper anode ionizes plasma-forming gases (Ar, Ar/He, Ar/H2, N2). Powder is injected radially into the plasma plume near the nozzle exit.', feedstock: 'Powder feedstock (10–100 µm; preferred 10–45 µm), including oxide ceramics (Al2O3, Cr2O3, TiO2, YSZ), carbides, pure metals, superalloys, and MCrAlY bond coats.', equipment: 'Constant-current dc power supply, high-frequency RF arc starter, plasma torch with radial powder injector, mass flow controllers, high-pressure water-cooling circuit, and powder feeder.', parameters: 'Commercial guns operate at 20–200 kW with gas flows of 100–200 sLm. Radial powder carrier-gas flow is tuned so particles penetrate the hot plasma core.', characteristics: 'Coating density typically ranges from 90–95% with porosity adjustable from <1% up to 40% (for medical implants or TBCs).', advantages: 'Unmatched material flexibility and high deposition rates for high-melting-point ceramics. Limitation: higher thermal load than arc spray and line-of-sight access.', applications: 'Thermal barrier coatings (YSZ), electrical insulation (Al2O3), wear-resistant ceramics (Cr2O3), biomedical implants (HAP, porous Ti), and abradable turbine seals.' },
       { id: 'flame', name: 'Flame Spray (LVOF)', short: 'Versatile low-velocity oxy-fuel (LVOF) combustion process capable of both powder and wire (as well as rod) feedstocks.', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=75', specs: { 'Jet Temp': '2600–3500 K (>2600 °C)', 'Jet Velocity': '50–100 m/s', 'Particle Velocity': '50–100 m/s', 'Feedstock': 'Powder, Wire & Rod', 'Density Range': '85–98%', 'Bond Strength': '7–18 MPa (1–3 ksi)' }, intro: 'Conventional Flame Spray (LVOF — Low-Velocity Oxy-Fuel) was the first thermal spray process developed (~1910). It uses external, open-flame combustion and sprays both powder and wire (as well as ceramic rod) feedstocks.', principle: 'A fuel gas (typically acetylene) mixed with oxygen combusts externally at the front of the nozzle. Powder is fed axially into the flame, while wires/rods are driven through the nozzle center and atomized by an air cap jet.', feedstock: 'Capable of both powder and wire feedstock (plus ceramic rods). Includes self-fluxing alloys (NiCrBSi), metals, ceramics, and polymers.', equipment: 'Gas supply, air supply, regulators, flashback arrestors, flame spray gun, powder feeder or air-turbine wire/rod drive rolls.', parameters: 'Power equivalent ~20 kW; gas flow 100–200 sLm; typical feed rates of 30–50 g/min for powders and 2–9 kg/h for wires.', characteristics: 'Porosity typically ranges from 2–15% (<0.5% for fused self-fluxing alloys). Bond strength is lower than HVOF/APS unless fused metallurgically.', advantages: 'Low capital cost, field portability, and versatility across powders, wires, rods, and polymers. Limitation: higher porosity in as-sprayed metallic coatings.', applications: 'Corrosion protection (Zn, Al), shaft reclamation, self-fluxing wear coatings (NiCrBSi), polymer barrier coatings, and ceramic rod spraying.' },
       { id: 'arc', name: 'Twin-Wire Electric Arc Spray', short: 'High-deposition, strictly wire-fed process using a DC electric arc between two consumable wires; supports cored wires and pseudo-alloys.', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=75', specs: { 'Arc Temp': '4000–6000 °C', 'Particle Velocity': '100–300 m/s', 'Feedstock': 'Wire Only (Solid & Cored)', 'Deposition Rate': '5–30 kg/h', 'Bond Strength': '25–50 MPa', 'Thermal Efficiency': 'Very High' }, intro: 'Twin-Wire Electric Arc Spray is a strictly wire-fed thermal spray process in which a DC electric arc is struck between two continuously fed, electrically conductive wires.', principle: 'Two consumable wires (+ and -) are driven by feed rollers to converge and touch at an arc point. The DC arc melts the wire tips, and a high-velocity air or nitrogen jet atomizes and propels droplets onto the substrate.', feedstock: 'Strictly wire feedstock only—solid metal/alloy wires and tubular cored wires containing carbides or amorphous alloys. Dissimilar wire pairing creates pseudo-alloy coatings.', equipment: 'Constant-voltage DC power supply (20–40 V, 100–600 A), twin-wire push/pull roller feeder, arc spray gun, and compressed air or nitrogen supply.', parameters: 'Arc voltage (24–36 V) controls droplet size; amperage controls spray rate; atomizing air pressure (0.4–0.7 MPa) governs particle velocity and density.', characteristics: 'High bond strength, low substrate heat input, and moderate porosity (3–10%). Nitrogen atomization reduces oxide content.', advantages: 'Highest thermal efficiency and deposition rate, low operating cost, minimal substrate heating, and pseudo-alloy/cored-wire capability. Limitation: conductive wires only.', applications: 'Infrastructure corrosion protection (bridges, wind towers, marine structures with Zn/Al), boiler tube shields, roll resurfacing, and cylinder bores.' },
-      { id: 'cold-spray', name: 'Cold Spray (CGDS)', short: 'Solid-state supersonic deposition process accelerating unmelted metal powders through a converging–diverging nozzle to form oxide-free, dense coatings.', img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75', specs: { 'Gas Temp': '200–1000 °C (Below Melting)', 'Particle Velocity': '500–1200 m/s', 'State': 'Solid-State', 'Porosity': '<0.5%', 'Oxide Content': 'Virtually Zero', 'Residual Stress': 'Compressive' }, intro: 'Cold Spray (CGDS — Cold Gas Dynamic Spray) is a solid-state deposition technology developed in the mid-1980s. Because particles remain below their melting point, oxidation and thermal shrinkage stresses are virtually eliminated.', principle: 'High-pressure propellant gas (N₂, He, or air at 1–5 MPa) passes through an upstream gas heater into a pre-chamber where powder is injected before the converging section, accelerating through a converging–diverging de Laval nozzle above critical velocity.', feedstock: 'Ductile metallic powders (5–45 µm) such as Cu, Al, Ti, Ni, Ta, stainless steels, Inconel, and metal-matrix composites (Cu-graphene, Al-Al₂O₃).', equipment: 'High-pressure gas heater, pre-chamber powder injector, converging–diverging de Laval nozzle, high-pressure powder feeder, and optional helium recovery system.', parameters: 'Gas stagnation pressure (up to 5 MPa), gas preheat temperature (up to 1000 °C), nozzle expansion ratio, stand-off distance (15–40 mm), and powder size distribution.', characteristics: 'Near-wrought density (>99.5%), virtually zero oxide content, retention of original feedstock phases, high conductivity, and beneficial compressive residual stresses.', advantages: 'Eliminates melting-induced defects, supports additive manufacturing and dimensional repair of heat-sensitive alloys (Al, Mg, Ti). Limitation: helium cost and limited to ductile feedstocks.', applications: 'Aerospace structural repair (Mg/Al gearboxes), copper heat spreaders and cold-spray additive manufacturing, sputtering targets, and biomedical Ti coatings.' }
+      {
+        id: 'cold-spray',
+        name: 'Cold Spray (CGDS)',
+        short: 'Solid-state supersonic deposition process accelerating unmelted metal powders through a converging-diverging nozzle to form dense, low-oxide coatings.',
+        img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=75',
+        specs: {
+          'Gas Temp': '100-1100 °C (below melting)',
+          'Particle Velocity': '300-1400 m/s',
+          'Bonding': 'Adiabatic shear / interlocking',
+          'Porosity': '<0.5% to ~1.5% (metals)',
+          'Thickness': '100-1500 µm (up to >16 mm)',
+          'Helium Cost': '>40x N2 (recovery needed)'
+        },
+        intro: 'Cold gas dynamic spray (CGDS), commonly called cold spray, is a solid-state surface coating and repair process that relies on kinetic energy rather than thermal energy to deposit solid powders at temperatures below their melting point. Because the feedstock never melts, it avoids heat-affected zone (HAZ) formation, severe oxidation, phase transformations, and thermal shrinkage cracking that limit flame spray, plasma spray, arc spray, and HVOF. The technique grew out of two-phase wind-tunnel research by Anatolii Papyrin and his team in the mid-1980s and was proposed as a coating process in 1990. Over more than three decades, and especially after 2010 research across North America, Europe, Asia, and Australia has shifted from fundamental impact physics toward industrialized repair, functional coatings, and solid-state additive manufacturing.',
+        principle: 'Solid feedstock particles are introduced into a pressurised carrier gas and accelerated to supersonic velocities through a converging–diverging De Laval nozzle before impacting a prepared substrate. Successful deposition occurs when the particle impact velocity exceeds a material-dependent critical velocity while remaining below the erosion velocity, beyond which particle rebound and substrate erosion become dominant. Once the critical velocity is reached, intense interfacial contact pressures and shear stresses induce localized adiabatic shear instability. This phenomenon occurs when thermal softening resulting from intense plastic deformation exceeds the material\'s strain-hardening response. Consequently, localized metal jetting, mechanical interlocking, and disruption of surface oxide layers promote intimate metallic contact and metallurgical bonding at the particle–substrate interface. The deposition window is strongly influenced by particle characteristics, including diameter, density, melting point, yield strength, and specific heat capacity. Furthermore, the presence of surface oxides on feedstock particles can increase the critical deposition velocity by restricting direct metallic contact and hindering interfacial bonding.',
+        feedstock: '<div class="cs-lit-grid"><div class="cs-lit-card"><h4>Pure Metals & Superalloys</h4><p>Low-strength, ductile metals such as Zn, Cu, Ag, Ta, and Al are easiest to deform, though Al can suffer bow-shock deflection and nozzle clogging. Optimized pure Al achieves under 0.5% porosity (~70 MPa as-sprayed tensile; 100 MPa after 200 °C heat treatment, over 20% elongation at 600 °C). Pure Cu reaches near-bulk electrical conductivity (~100% IACS) and bonding above 200 MPa on AA5052, AA6063, and 316L. High-strength Ti6Al4V and Inconel 718 require higher gas pressures and temperatures; optimized Inconel 718 drops below 0.3% porosity and reaches ~1200 MPa tensile strength and up to 900 MPa adhesion after heat treatment.</p></div><div class="cs-lit-card"><h4>MMCs & Nanocrystalline Powders</h4><p>Blending brittle reinforcements into ductile matrices enables wear and thermal shielding while hard particles hammer and activate underlying layers. Investigated systems include Al-Al2O3, Al-SiC, Cu-Al2O3, SS316-Al2O3, WC-Co, WC-10Co-4Cr, Cr3C2-NiCr, B4C/Ni, W/Cu, Nd2Fe14B-Al, and MWCNT-Cu. Cryomilling and mechanical alloying retain ultrafine grains, such as Al 5083 rising from 104 to 261 HV, while mixing atomized and cryomilled powders helps balance density and strength.</p></div><div class="cs-lit-card"><h4>Ceramics, Polymers, HEAs & Substrates</h4><p>Ceramics (TiO2, WO3, SiC, Al2O3, TiN, HA, Ti2AlC MAX phases) generally embed or fragment rather than build thick standalone films, and polymers (PEEK, UHMWPE, HDPE, polyamides, polyurethane) require lower velocities or diffusers to avoid erosion. Emerging feedstocks include FeCoNiCrMn high-entropy alloys (HEAs), Invar 36, core-shell diamond composites, and Cu anti-fouling embedment on polymers, alongside deposition onto glass and PZT substrates.</p></div></div>',
+        equipment: 'Commercial cold spray systems are broadly classified into two categories: low-pressure cold spray (LPCS) and high-pressure cold spray (HPCS). LPCS systems typically operate at gas pressures of approximately 5–15 bar and gas temperatures below 500 °C, with powder injected downstream of the nozzle throat through a siphon-type feeding mechanism. These systems are generally compact and portable, producing particle velocities in the range of 300–600 m/s. In contrast, HPCS systems operate at higher gas pressures, typically ranging from 7 to 55 bar or above, with gas preheating temperatures reaching 1000–1100 °C. They generally employ upstream powder injection, requiring the powder feeder pressure to exceed the gas-line pressure. Water-cooled components are commonly incorporated to manage thermal loads, while particle velocities typically range from 800 to 1400 m/s. Depending on the application, cold spray systems can be operated manually using handheld spray guns for confined spaces and field repairs or integrated with robotic systems to achieve precise control over spray angle, standoff distance, and deposition toolpaths. Commercially available platforms include VRC Gen III, Impact Innovations EvoCSII (5/8 and 6/11), Plasma Giken PCS series, OCPS DYMET 423, and CenterLine SST. In addition to conventional LPCS and HPCS technologies, several specialized variants have been developed, including kinetic metallization (KM), pulsed gas dynamic spraying (PGDS), vacuum cold spray (VCS), and aerosol deposition. Furthermore, nozzle material selection, including ceramics, stainless steel, copper, and polymers, plays an important role in determining nozzle wear resistance, contamination potential, and susceptibility to clogging.',
+        parameters: 'Successful deposition depends on balancing gas pressure and preheat temperature, carrier gas choice (air, nitrogen, or helium), nozzle geometry (circular, elliptical, or rectangular exits), and powder feed rate. Spraying standoff distance is typically kept at or below 50 mm in cold spray (compared with 120-300 mm in conventional thermal spray), and lower traverse speeds raise deposition efficiency. Spray angle strongly governs build-up, with maximum deposition near 90°, strong efficiency across transient angles from 40° to 90°, and negligible deposition below 40°. Excessive substrate heating can cause thermal softening that lowers impact velocity. Surface preparation typically pairs SiC abrasion with alumina grit blasting to remove oxides and create anchor roughness. As a rule of thumb, metals below 300 HV spray readily, 300-400 HV may need heat treatment or HIP, and above 400 HV tend to yield porous structures.',
+        characteristics: 'Cold spray deposits combine low oxide levels, retention of feedstock phases and nanostructures, and a shift from tensile stresses toward compressive residual stress near the coating-substrate interface (driven by peening and thermal mismatch). Typical coating thicknesses span 100-1500 µm for general protective layers, with thick freestanding or machined deposits exceeding 16 mm in specialized applications. As-sprayed metallic deposits often show higher strength and lower ductility than bulk material due to severe plastic deformation and work hardening, so post-spray annealing or heat treatment is commonly used to promote diffusion, restore elongation, or form intermetallic layers.',
+        advantages: 'Key strengths include on-site repairability, minimal thermal distortion on thin or heat-sensitive parts, high deposition efficiency and throughput (up to 40 kg/h reported for silver electrode coatings), preservation of powder purity and crystallinity, and lower environmental emissions than electroplating. Main limitations are nozzle clogging and throat erosion, acoustic levels above 100 dBA requiring soundproof enclosures, difficult internal-bore spraying, limited standardized structural-repair qualification data, and helium costing more than 40 times as much as nitrogen without gas recovery.',
+        applications: 'Industrial and defense uses span non-structural aerospace and naval repairs—such as Seahawk gearboxes, F/A-18E/F A357 aluminum components, T700 front frames, and 6061 actuators (often cutting cost 35-50% versus new parts)—as well as marine pump housings and tin-bronze repairs. In biomedical engineering, porous Ti structures (over 30% porosity, ~51.7 GPa apparent modulus) and HA/Ti/PEEK coatings support osseointegration, while Cu and HA-Ag coatings offer antimicrobial activity. Electronics and energy applications include Ta/Ag sputtering targets, gravure printing rolls, CPU heat sinks, polysilicon furnace electrodes, Cr-coated Zr reactor cladding, copper nuclear-waste canisters, and NASA cold-spray additive manufacturing (CSAM) combustion chambers and rocket nozzles.',
+        referencesHtml: '<ol class="cs-ref-list"><li><strong>Srikanth, A., Basha, M. T., & Venkateshwarlu, B. (2020).</strong> A Brief Review on Cold Spray Coating Process. <em>Materials Today: Proceedings</em>, 22, 1390-1397.</li><li><strong>Sun, W., Chu, X., Lan, H., Huang, R., Huang, J., Xie, Y., Huang, J., & Huang, G. (2022).</strong> Current Implementation Status of Cold Spray Technology: A Short Review. <em>Journal of Thermal Spray Technology</em>, 31, 848-865.</li><li><strong>Moridi, A., Hassani-Gangaraj, S. M., Guagliano, M., & Dao, M. (2014).</strong> Cold spray coating: review of material systems and future perspectives. <em>Surface Engineering</em>, 30(6), 369-395.</li></ol>'
+      }
     ];
-
     const POWDERS = [
       { no: 1, name: 'WC-12Co', comp: '88% WC, 12% Co', procs: ['HVOF', 'HVOLF', 'Plasma'] },
       { no: 2, name: 'WC-17Co', comp: '83% WC, 17% Co', procs: ['HVOF', 'HVOLF', 'Plasma'] },
@@ -3069,7 +3137,7 @@ researchers: {
         <div class="tech-section-block" id="td-6"><h2><span class="tech-num">06</span> Coating Characteristics</h2><p>${tech.characteristics}</p></div>
         <div class="tech-section-block" id="td-7"><h2><span class="tech-num">07</span> Advantages & Limitations</h2><p>${tech.advantages}</p></div>
         <div class="tech-section-block" id="td-8"><h2><span class="tech-num">08</span> Industrial Applications</h2><p>${tech.applications}</p></div>
-        <div class="tech-section-block" id="td-9" style="border-bottom:none;"><h2><span class="tech-num">09</span> References</h2><p style="font-size:0.88rem; color:var(--text-muted);">Compiled from ASM International, <em>Handbook of Thermal Spray Technology</em> (J.R. Davis, Ed.), AWS C2.16/C2.16M, and TSGA Technical Reference Archives.</p></div>
+        <div class="tech-section-block" id="td-9" style="border-bottom:none;"><h2><span class="tech-num">09</span> References</h2>${tech.referencesHtml || '<p style="font-size:0.88rem; color:var(--text-muted);">Compiled from ASM International, <em>Handbook of Thermal Spray Technology</em> (J.R. Davis, Ed.), AWS C2.16/C2.16M, and TSGA Technical Reference Archives.</p>'}</div>
       `;
       navigate('tech-detail');
       requestAnimationFrame(() => { if (techDetailSchematic) techDetailSchematic.setMode(id); });
@@ -3152,6 +3220,93 @@ researchers: {
     const HUB_CATEGORIES = ['Coating Materials','Surface Preparation','Thermal Spray Fundamentals','Process Technologies','Process Parameters','Coating Characterization','Testing Standards','Failure Analysis'];
     function renderHubFilters() { document.getElementById('hubFilters').innerHTML = HUB_CATEGORIES.map((cat, idx) => `<button class="pill tactile ${idx<2?'featured-pill':''} ${activeHubCat===cat?'active':''}" onclick="setHubCategory('${cat}')">${cat}</button>`).join(''); }
     function setHubCategory(cat) { triggerHaptic(HAPTICS.select); activeHubCat = cat; document.getElementById('hubSearch').value = ''; renderHubFilters(); renderKnowledgeHub(); }
+   const PROCESS_PARAMETER_SHEETS = {
+      'Flame Spray (LVOF)': {
+        hasValues: true,
+        note: 'Reference sheet from TSGA Flame Spray (LVOF) parameter record (02. Spray Parameters).',
+        rows: [
+          { sno: '1.', group: 'Fuel', param: 'Flowmeter Type', standard: '3GF' },
+          { sno: '1.', group: 'Fuel', param: 'Type', standard: 'Acetylene' },
+          { sno: '1.', group: 'Fuel', param: 'Pressure', standard: '1.0–1.2 Kg/cm²' },
+          { sno: '1.', group: 'Fuel', param: 'Flow', standard: '20–25 NLPM' },
+          { sno: '2.', group: 'Oxygen', param: 'Flowmeter Type', standard: '3GF' },
+          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '2–3 Kg/cm²' },
+          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '40–50 NLPM' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flowmeter Type', standard: 'Rotameter' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type', standard: 'Nitrogen' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Pressure', standard: '4–6 bar' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flow', standard: '10–15 SCFH' },
+          { sno: '4.', group: 'Air', param: 'Flowmeter Type / Pressure / Flow', standard: 'NA' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Type', standard: 'Volumetric Feed' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Feed Rate', standard: '20–25 gm/min' }
+        ]
+      },
+      'HVOF': {
+        hasValues: false,
+        note: 'Format template only — standard values to be added.',
+        rows: [
+          { sno: '1.', group: 'Fuel', param: 'Flowmeter / Regulator Type', standard: '' },
+          { sno: '1.', group: 'Fuel', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Fuel', param: 'Pressure', standard: '' },
+          { sno: '1.', group: 'Fuel', param: 'Flow', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flowmeter / Regulator Type', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flowmeter Type', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Pressure', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flow', standard: '' },
+          { sno: '4.', group: 'Cooling / Air', param: 'Pressure / Flow', standard: '' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '6.', group: 'Spray Geometry', param: 'Barrel Length / Stand-Off Distance', standard: '' }
+        ]
+      },
+      'HVOLF': {
+        hasValues: false,
+        note: 'Format template only — standard values to be added.',
+        rows: [
+          { sno: '1.', group: 'Liquid Fuel', param: 'Pump / Metering Type', standard: '' },
+          { sno: '1.', group: 'Liquid Fuel', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Liquid Fuel', param: 'Pressure', standard: '' },
+          { sno: '1.', group: 'Liquid Fuel', param: 'Flow', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flowmeter Type', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
+          { sno: '4.', group: 'Chamber / Cooling', param: 'Chamber Pressure / Water Flow', standard: '' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '6.', group: 'Spray Geometry', param: 'Barrel Length / Stand-Off Distance', standard: '' }
+        ]
+      },
+      'Plasma Spray': {
+        hasValues: false,
+        note: 'Format template only — standard values to be added.',
+        rows: [
+          { sno: '1.', group: 'Primary Gas', param: 'Flowmeter / MFC Type', standard: '' },
+          { sno: '1.', group: 'Primary Gas', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Primary Gas', param: 'Pressure / Flow', standard: '' },
+          { sno: '2.', group: 'Secondary Gas', param: 'Type / Flow', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
+          { sno: '4.', group: 'Electrical', param: 'Current / Voltage / Power', standard: '' },
+          { sno: '5.', group: 'Cooling', param: 'Water Pressure / Flow', standard: '' },
+          { sno: '6.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '7.', group: 'Spray Geometry', param: 'Injector Type / Stand-Off Distance', standard: '' }
+        ]
+      },
+      'Cold Spray': {
+        hasValues: false,
+        note: 'Format template only — standard values to be added.',
+        rows: [
+          { sno: '1.', group: 'Propellant Gas', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Propellant Gas', param: 'Pressure', standard: '' },
+          { sno: '1.', group: 'Propellant Gas', param: 'Pre-Heat Temperature', standard: '' },
+          { sno: '2.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
+          { sno: '3.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '4.', group: 'Nozzle', param: 'Type / Material / Throat', standard: '' },
+          { sno: '5.', group: 'Spray Geometry', param: 'Stand-Off Distance / Angle / Traverse', standard: '' }
+        ]
+      }
+    };
     function renderKnowledgeHub() {
       const panel = document.getElementById('hubSpecialPanel'), q = (document.getElementById('hubSearch').value || '').toLowerCase().trim();
       if (activeHubCat === 'Coating Materials') {
@@ -3163,6 +3318,52 @@ researchers: {
         const advs = SURFACE_PREP_ADVANTAGES.filter(a => !q || a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q));
         const types = GRIT_BLASTING_TYPES.filter(t => !q || t.type.toLowerCase().includes(q) || t.mechanism.toLowerCase().includes(q));
         panel.innerHTML = `<div class="kb-reference-panel"><div class="kb-ref-header"><div><span class="eyebrow">ASM Handbook Reference · Grit Blasting</span><h2>Surface Preparation for Thermal Spraying</h2><p>Abrasive grit blasting removes contaminants and generates the angular anchor-tooth profile required for mechanical interlocking.</p></div></div><div class="kb-list-box"><h3>Key Advantages of Grit Blasting</h3><div class="kb-bullet-list">${advs.map(a=>`<div class="kb-bullet-item"><strong>${a.title}</strong>${a.desc}</div>`).join('')}</div></div><h3 style="font-size:1.15rem; margin-bottom:0.5rem;">Types of Grit Blasting Systems</h3><div class="kb-table-wrap"><table class="kb-table"><thead><tr><th>Blasting Type</th><th>Operating Mechanism</th><th>Key Characteristics</th><th>Typical Applications</th></tr></thead><tbody>${types.map(t=>`<tr><td><strong>${t.type}</strong></td><td>${t.mechanism}</td><td>${t.characteristics}</td><td>${t.applications}</td></tr>`).join('')}</tbody></table></div></div>`;
+        return;
+      }
+      if (activeHubCat === 'Process Parameters') {
+        const procNames = Object.keys(PROCESS_PARAMETER_SHEETS);
+        const sheet = PROCESS_PARAMETER_SHEETS[activeParamProcess] || PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'];
+        const rows = sheet.rows.filter(r =>
+          !q || r.group.toLowerCase().includes(q) || r.param.toLowerCase().includes(q) ||
+          r.standard.toLowerCase().includes(q)
+        );
+        panel.innerHTML = `
+          <div class="kb-reference-panel">
+            <div class="kb-ref-header">
+              <div>
+                <span class="eyebrow">Spray Parameters Log · Process Selector</span>
+                <h2>Process Parameters</h2>
+                <p>Select a thermal spray process below to view its standard parameter sheet. Values are currently populated for Flame Spray (LVOF); other processes show the blank format.</p>
+              </div>
+            </div>
+            <div class="pp-proc-bar" role="tablist">
+              ${procNames.map(p => `<button type="button" class="pp-proc-btn tactile ${activeParamProcess === p ? 'active' : ''}" onclick="setParamProcess('${p}')">${p}</button>`).join('')}
+            </div>
+            <div class="pp-sheet-note">${sheet.note}</div>
+            <div class="kb-table-wrap" style="margin-top:0;">
+              <table class="kb-table">
+                <thead>
+                  <tr>
+                    <th style="width:10%;">S.No.</th>
+                    <th style="width:22%;">Section</th>
+                    <th style="width:38%;">Parameters</th>
+                    <th style="width:30%;">Standard Values</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => `
+                    <tr>
+                      <td>${r.sno}</td>
+                      <td><strong>${r.group}</strong></td>
+                      <td>${r.param}</td>
+                      <td style="font-family:var(--font-mono); font-size:0.82rem;">${r.standard || '<span style="color:var(--text-muted);">—</span>'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
         return;
       }
       const guide = KB_TECHNICAL_GUIDES[activeHubCat]; if (!guide) return;
@@ -3680,11 +3881,11 @@ researchers: {
         title: 'International Thermal Spray Symposium 2027 (ITSS 2027)',
         format: 'International Symposium',
         status: 'Coming in 2027',
-        date: 'To be announced (2027)',
-        venue: 'Mode & Venue: To be announced',
+        date: 'From May 13th onwards (2027)',
+        venue: 'Online Mode · Detailed schedule of ITSS 2027 will be announced soon',
         speaker: 'Organiser: Thermal Spray Global Association (TSGA) · Speakers to be announced',
         description: 'An international platform bringing together researchers, academicians, scientists, manufacturers, coating professionals, and industry leaders to exchange knowledge, explore emerging technologies, and strengthen global collaboration in thermal spray and surface engineering.',
-        registrationUrl: ''
+        registrationUrl: 'https://forms.gle/3kn8AbSSpZLP5utDA'
       },
       workshops: [
         { id: 'ws-hvof', title: 'HVOF Technology & Advanced Coatings', format: 'Technical Workshop', status: 'Coming Soon', date: 'To be announced', venue: 'Online / To be announced', speaker: 'Speakers to be announced', description: 'Process fundamentals, supersonic combustion control, carbide retention (WC-CoCr, Cr₃C₂-NiCr), and industrial wear/corrosion applications.' },
