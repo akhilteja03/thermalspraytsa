@@ -1337,54 +1337,103 @@
        DATA: GLOBAL DIRECTORY (6 CATEGORIES)
        ======================================================================== */
     const DIRECTORY_DATA = {
-      researchers: {
+researchers: {
         title: 'Researchers & Academics',
         subtitle: 'Leading professors, principal investigators, and thermal spray scientists advancing coating science worldwide.',
         members: [
           { initials: 'SS', name: 'Prof. Sanjay Sampath', role: 'Distinguished Professor & Director, CTSR', org: 'Stony Brook University', country: 'USA' },
           { initials: 'CM', name: 'Prof. Christian Moreau', role: 'Professor & Tier-1 Canada Research Chair', org: 'Concordia University', country: 'Canada' },
-          { initials: 'RV', name: 'Prof. Robert Vaßen', role: 'Head of Thermal Spray & TBC Research', org: 'Forschungszentrum Jülich', country: 'Germany' },
-          { initials: 'CB', name: 'Prof. Christopher Berndt', role: 'Professor of Surface Science & Thermal Spray', org: 'Swinburne University of Technology', country: 'Australia' },
-          { initials: 'HS', name: 'Prof. Harpreet Singh', role: 'Professor, Mechanical Engineering', org: 'Indian Institute of Technology (IIT) Ropar', country: 'India' },
+          { initials: 'CB', name: 'Prof. Christopher Berndt', role: 'Distinguished Professor & Founding Editor, JTST', org: 'Swinburne University of Technology', country: 'Australia' },
           { initials: 'SJ', name: 'Prof. Shrikant Joshi', role: 'Professor of Thermal Spray Technology', org: 'University West', country: 'Sweden' },
-          { initials: 'CL', name: 'Prof. Chang-Jiu Li', role: 'Professor, State Key Lab for Mechanical Behavior', org: 'Xi’an Jiaotong University', country: 'China' },
-          { initials: 'LP', name: 'Prof. Lech Pawłowski', role: 'Professor Emeritus, Thermal Spraying', org: 'University of Limoges', country: 'France' }
+          { initials: 'RV', name: 'Prof. Robert Vaßen', role: 'Head of Thermal Spray & TBC Research', org: 'Forschungszentrum Jülich', country: 'Germany' },
+          { initials: 'HS', name: 'Prof. Harpreet Singh', role: 'Professor & President, iTSA', org: 'IIT Ropar', country: 'India' },
+          { initials: 'SB', name: 'Prof. Srinivasa Rao Bakshi', role: 'Professor & Vice President, iTSA', org: 'IIT Madras', country: 'India' },
+          { initials: 'MK', name: 'Prof. M. Kamaraj', role: 'Professor, Metallurgical & Materials Engg.', org: 'IIT Madras', country: 'India' },
+          { initials: 'JM', name: 'Prof. Jyotsna Dutta Majumdar', role: 'Professor, Metallurgical & Materials Engg.', org: 'IIT Kharagpur', country: 'India' },
+          { initials: 'PB', name: 'Prof. Partha Pratim Bandyopadhyay', role: 'Professor, Mechanical Engineering', org: 'IIT Kharagpur', country: 'India' },
+          { initials: 'AK', name: 'Prof. Anup Kumar Keshri', role: 'Associate Professor, Materials Science', org: 'IIT Patna', country: 'India' },
+          { initials: 'KB', name: 'Prof. Kantesh Balani', role: 'Professor, Materials Science & Engineering', org: 'IIT Kanpur', country: 'India' },
+          { initials: 'AG', name: 'Prof. Ashutosh Gandhi', role: 'Professor, Metallurgical Engg. & Materials Science', org: 'IIT Bombay', country: 'India' },
+          { initials: 'RK', name: 'Prof. Ravi Kant', role: 'Associate Professor, Mechanical Engineering', org: 'IIT Ropar', country: 'India' },
+          { initials: 'AB', name: 'Dr. Ayan Bhowmik', role: 'Faculty Member, Materials Science', org: 'IIT Delhi', country: 'India' },
+          { initials: 'KR', name: 'Dr. Kesavan Ravi', role: 'Faculty Member, Thermal Spray', org: 'IIT (ISM) Dhanbad', country: 'India' },
+          { initials: 'SA', name: 'Prof. Shashi Bhushan Arya', role: 'Professor, Metallurgical & Materials Engg.', org: 'NITK Surathkal', country: 'India' },
+          { initials: 'SM', name: 'Dr. Sisir Mantry', role: 'Senior Scientist, Thermal Spray', org: 'CSIR-IMMT Bhubaneswar', country: 'India' },
+          { initials: 'GS', name: 'Dr. G. Sivakumar', role: 'Senior Scientist, Centre for Engineered Coatings', org: 'ARCI Hyderabad', country: 'India' },
+          { initials: 'NC', name: 'Dr. N. M. Chavan', role: 'Scientist, Cold Spray & Thermal Spray', org: 'ARCI Hyderabad', country: 'India' },
+          { initials: 'PS', name: 'Dr. P. Suresh Babu', role: 'Scientist, Engineered Coatings', org: 'ARCI Hyderabad', country: 'India' },
+          { initials: 'AR', name: 'Dr. S. T. Aruna', role: 'Senior Scientist, Surface Engineering', org: 'CSIR-NAL Bengaluru', country: 'India' },
+          { initials: 'MS', name: 'Dr. Meenu Srivastava', role: 'Senior Scientist, Surface Engineering', org: 'CSIR-NAL Bengaluru', country: 'India' },
+          { initials: 'HG', name: 'Dr. Harpreet Singh Grewal', role: 'Faculty Member, Mechanical Engineering', org: 'Shiv Nadar Institute of Eminence', country: 'India' },
+          { initials: 'SP', name: 'Dr. Shailesh Mani Pandey', role: 'Assistant Professor, Mechanical Engineering', org: 'NIT Delhi', country: 'India' },
+          { initials: 'AN', name: 'Dr. Andrew S. M. Ang', role: 'Associate Professor, Thermal Spray', org: 'Swinburne University of Technology', country: 'Australia' },
+          { initials: 'AM', name: 'Dr. Ashok Meghwal', role: 'Research Fellow, Thermal Spray & HEAs', org: 'Swinburne University of Technology', country: 'Australia' },
+          { initials: 'AG', name: 'Dr. Ashish Ganvir', role: 'Researcher, Thermal & Suspension Plasma Spray', org: 'University of Turku', country: 'Finland' },
+          { initials: 'SB', name: 'Dr. Stefan Björklund', role: 'Researcher, HVAF & Plasma Spray', org: 'University West', country: 'Sweden' },
+          { initials: 'NM', name: 'Prof. Nicolaie Markocsan', role: 'Professor, Axial Suspension Plasma Spray', org: 'University West', country: 'Sweden' },
+          { initials: 'UK', name: 'Prof. Uta Klement', role: 'Professor, Microstructure & TBCs', org: 'Chalmers University of Technology', country: 'Sweden' },
+          { initials: 'TK', name: 'Prof. Thomas Klassen', role: 'University Professor & Director (Cold Spray)', org: 'Helmut Schmidt University', country: 'Germany' },
+          { initials: 'WT', name: 'Prof. Wolfgang Tillmann', role: 'Professor, Materials Engineering & Thermal Spray', org: 'TU Dortmund University', country: 'Germany' },
+          { initials: 'PF', name: 'Prof. Pierre Fauchais', role: 'Professor Emeritus, Thermal Plasma Spray', org: 'University of Limoges', country: 'France' },
+          { initials: 'LP', name: 'Prof. Lech Pawłowski', role: 'Professor Emeritus, Thermal Spraying', org: 'University of Limoges', country: 'France' },
+          { initials: 'GB', name: 'Prof. Giovanni Bolelli', role: 'Professor, Thermal Spray Coatings', org: 'University of Modena & Reggio Emilia', country: 'Italy' },
+          { initials: 'PV', name: 'Prof. Petri Vuoristo', role: 'Professor, Thermal Spray & Coatings', org: 'Tampere University', country: 'Finland' },
+          { initials: 'SD', name: 'Dr. Sergi Dosta', role: 'Researcher, Cold Spray & Thermal Spray', org: 'University of Barcelona (CPT)', country: 'Spain' },
+          { initials: 'AD', name: 'Prof. Ali Dolatabadi', role: 'Professor, Multiphase Flow & Thermal Spray', org: 'Concordia University', country: 'Canada' },
+          { initials: 'PS', name: 'Prof. Pantcho Stoyanov', role: 'Associate Professor & Co-Director, TSSERC', org: 'Concordia University', country: 'Canada' },
+          { initials: 'EJ', name: 'Prof. Eric Jordan', role: 'Professor, Solution Precursor Plasma Spray', org: 'University of Connecticut', country: 'USA' },
+          { initials: 'GW', name: 'Prof. Guo-Xiang Wang', role: 'Professor, Thermal Spray Process Modeling', org: 'University of Akron', country: 'USA' },
+          { initials: 'KS', name: 'Dr. Kentaro Shinoda', role: 'Senior Researcher, Thermal Spray', org: 'AIST', country: 'Japan' },
+          { initials: 'CL', name: 'Prof. Chang-Jiu Li', role: 'Professor, Thermal & Cold Spray', org: 'Xi’an Jiaotong University', country: 'China' }
         ]
       },
       industry: {
         title: 'Industrial Professionals',
-        subtitle: 'Chief engineers, coating specialists, and plant managers deploying thermal spray solutions across aerospace, power, and oil & gas.',
+        subtitle: 'Chief engineers, coating specialists, and plant leaders deploying thermal spray solutions across global industries.',
         members: [
-          { initials: 'MK', name: 'Dr. Martin Klein', role: 'Principal Thermal Spray Engineer', org: 'Aerospace Propulsion Coatings Division', country: 'Germany' },
-          { initials: 'AR', name: 'Ananya Rao', role: 'Lead HVOF & Carbide Coating Specialist', org: 'Turbomachinery & Energy Services', country: 'India' },
-          { initials: 'JT', name: 'James Thornton', role: 'Senior Materials & Coating Manager', org: 'Gas Turbine Repair & Overhaul', country: 'USA' },
-          { initials: 'HK', name: 'Hiroshi Kato', role: 'Chief Process Engineer (APS / TBC)', org: 'Heavy Industries Power Systems', country: 'Japan' },
-          { initials: 'SL', name: 'Sophie Laurent', role: 'Thermal Spray Quality & Metallurgy Lead', org: 'European Aviation Maintenance', country: 'France' },
-          { initials: 'DM', name: 'David Miller', role: 'Director of Coating Operations', org: 'Oilfield Valve & Pump Engineering', country: 'UK' }
+          { initials: 'ST', name: 'Dr. Satish Tailor', role: 'General Secretary, iTSA & Thermal Spray Specialist', org: 'MECPL, Jodhpur', country: 'India' },
+          { initials: 'AM', name: 'Mr. Ankur Modi', role: 'Executive Member, iTSA', org: 'MECPL, Jodhpur', country: 'India' },
+          { initials: 'DS', name: 'Dr. Dheepa Srinivasan', role: 'Special Nominee to EC, iTSA', org: 'Baker Hughes', country: 'India' },
+          { initials: 'EC', name: 'Eklavya Calla', role: 'Thermal Spray Professional', org: 'GE', country: 'India' },
+          { initials: 'AN', name: 'Anushri Nag', role: 'Thermal Spray / R&D Professional', org: 'Tata Steel, Jamshedpur', country: 'India' },
+          { initials: 'PB', name: 'Pavan Bijalwan', role: 'R&D Researcher', org: 'Tata Steel R&D', country: 'India' },
+          { initials: 'SI', name: 'Satish Indupuri', role: 'Assistant Manager', org: 'Tata Advanced Systems Limited', country: 'India' },
+          { initials: 'CR', name: 'Chiragkumar Raval', role: 'Coating Specialist', org: 'Hannecard Roller Coatings Inc.', country: 'USA' },
+          { initials: 'VN', name: 'Vivek Noronha', role: 'Industry Leader', org: 'Southern Metals & Alloys Pvt. Ltd.', country: 'India' },
+          { initials: 'DK', name: 'D. A. Karandikar', role: 'Industry Leader', org: 'Kinetic Surface Technologies, Pune', country: 'India' },
+          { initials: 'VT', name: 'Venugopal Thota', role: 'Industry Professional', org: 'Welding Alloys South Asia Pvt. Ltd.', country: 'India' },
+          { initials: 'VS', name: 'V. R. Sankar', role: 'Industry Professional', org: 'SMS India Pvt. Ltd.', country: 'India' }
         ]
       },
       students: {
-        title: 'Graduate & PhD Students',
-        subtitle: 'Emerging M.Tech, M.S., and PhD researchers investigating cold spray, HVOF, plasma diagnostics, and advanced feedstocks.',
+        title: 'Graduate, PhD & Postdoc Researchers',
+        subtitle: 'M.Tech, PhD, and Postdoctoral researchers advancing thermal spray, cold spray, HVOF, and plasma coatings worldwide.',
         members: [
-          { initials: 'AT', name: 'Akhil Teja', role: 'M.Tech Researcher (Cold Spray & Thermal Spray)', org: 'IIT Ropar', country: 'India' },
-          { initials: 'EL', name: 'Elena Lindqvist', role: 'PhD Candidate — Suspension & Plasma TBCs', org: 'University West', country: 'Sweden' },
-          { initials: 'MC', name: 'Marco Conti', role: 'PhD Researcher — HVOF Carbide Microstructures', org: 'University of Modena & Reggio Emilia', country: 'Italy' },
-          { initials: 'KW', name: 'Kevin Wang', role: 'PhD Candidate — Cold Spray Additive Mfg', org: 'Concordia University', country: 'Canada' },
-          { initials: 'NS', name: 'Neha Sharma', role: 'PhD Scholar — High-Temp Corrosion Coatings', org: 'IIT Madras', country: 'India' },
-          { initials: 'LB', name: 'Lukas Bauer', role: 'M.Sc. Researcher — In-Flight Particle Diagnostics', org: 'RWTH Aachen University', country: 'Germany' }
+          { initials: 'GV', name: 'Dr. Gidla Vinay', role: 'Postdoctoral Researcher (Cold & Thermal Spray)', org: 'University of Turku', country: 'Finland' },
+          { initials: 'AA', name: 'Dr. Ameey Anupam', role: 'Postdoctoral Researcher (HEAs & Thermal Spray)', org: 'University West', country: 'Sweden' },
+          { initials: 'AT', name: 'S. Akhil Teja', role: 'M.Tech Researcher (Cold Spray AM)', org: 'IIT Ropar', country: 'India' },
+          { initials: 'SK', name: 'Saiful Wali Khan', role: 'PhD Research Scholar (Cold & Plasma Spray)', org: 'IIT Ropar', country: 'India' },
+          { initials: 'PS', name: 'Dr. Pushpender Singh', role: 'Post-Doctoral Research Fellow', org: 'University of Nottingham', country: 'UK' },
+          { initials: 'RD', name: 'Dr. Rajib Das', role: 'Post-Doctoral Research Fellow', org: 'University of Nottingham', country: 'UK' },
+          { initials: 'VH', name: 'Dr. Vikram Hastak', role: 'Research Fellow', org: 'University of Nottingham', country: 'UK' },
+          { initials: 'KV', name: 'K.L.S.S Vasu', role: 'M.Tech Researcher (Cold Spray)', org: 'IIT Ropar', country: 'India' },
+          { initials: 'AT', name: 'Varun Kumar', role: 'PhD Researcher (Thermal Spray)', org: 'IIT Ropar', country: 'India' },
+          { initials: 'NP', name: 'Dr. Niranjan Pandit', role: 'Post-Doctoral Fellow', org: 'IIT Kharagpur', country: 'India' },
+          { initials: 'KP', name: 'Dr. Krishna Kant Pandey', role: 'Post-Doctoral Fellow', org: 'IIT Kharagpur', country: 'India' },
+          { initials: 'AS', name: 'Akanksha Sharma', role: 'PhD Research Scholar', org: 'IIT Bombay', country: 'India' },
+          { initials: 'WW', name: 'Winkleson Williamraj', role: 'PhD Research Scholar', org: 'Sathyabama Institute of Science & Tech', country: 'India' }
         ]
       },
-      equipment: {
+     equipment: {
         title: 'Equipment Manufacturers',
         subtitle: 'Global OEMs designing HVOF, HVOLF, plasma, twin-wire arc, flame, and cold spray systems.',
         members: [
+          { initials: 'MEC', name: 'Metallizing Equipment Company (MEC)', role: 'HVOF, HVOLF, Arc & Plasma Systems', org: 'Jodhpur, Rajasthan', country: 'India' },
           { initials: 'OM', name: 'Oerlikon Metco', role: 'Plasma, HVOF, Arc & Flame Spray Systems', org: 'Wohlen / Global HQ', country: 'Switzerland' },
           { initials: 'LP', name: 'Linde AMT (Praxair)', role: 'JP-5000 HVOLF & Plasma Spray Systems', org: 'Indianapolis, IN', country: 'USA' },
           { initials: 'GT', name: 'GTV Verschleißschutz', role: 'HVOF, Plasma & Laser Cladding Equipment', org: 'Luckenbach', country: 'Germany' },
           { initials: 'MT', name: 'Metallisation Ltd', role: 'Arc, Flame, HVOF & Plasma Equipment', org: 'Dudley, West Midlands', country: 'UK' },
-          { initials: 'FS', name: 'Flame Spray Technologies', role: 'Turnkey Thermal Spray Booths & Guns', org: 'Duiven', country: 'Netherlands' },
-          { initials: 'ME', name: 'Metallizing Equipment (MEC)', role: 'HVOF, HVOLF, Arc & Plasma Systems', org: 'Jodhpur, Rajasthan', country: 'India' }
+          { initials: 'FS', name: 'Flame Spray Technologies', role: 'Turnkey Thermal Spray Booths & Guns', org: 'Duiven', country: 'Netherlands' }
         ]
       },
       powder: {
@@ -1399,16 +1448,30 @@
           { initials: 'TW', name: 'Treibacher Industrie', role: 'WC-Co, WC-CoCr & Cr₃C₂ Feedstocks', org: 'Althofen', country: 'Austria' }
         ]
       },
-      providers: {
+     providers: {
         title: 'Coating Service Providers',
-        subtitle: 'Industrial thermal spray job shops and OEM coating facilities delivering certified coatings worldwide.',
+        subtitle: 'Industrial thermal spray job shops and global OEM coating facilities delivering certified coatings worldwide.',
         members: [
-          { initials: 'AS', name: 'A&A Coatings', role: 'HVOF, Plasma, Arc & Flame Job Shop', org: 'South Plainfield, NJ', country: 'USA' },
-          { initials: 'CT', name: 'Chromalloy', role: 'Turbine TBC & MCrAlY Coating Services', org: 'Palm Beach Gardens, FL', country: 'USA' },
-          { initials: 'MT', name: 'Metalizing & Thermal Spray India', role: 'Industrial Roll, Valve & Boiler Coatings', org: 'Pune / Mumbai', country: 'India' },
-          { initials: 'BT', name: 'Bodycote Thermal Spray', role: 'Aerospace & Power Gen Coating Centers', org: 'Macclesfield / Global', country: 'UK' },
-          { initials: 'FS', name: 'Flame Spray SpA', role: 'Gas Turbine & Industrial Coating Services', org: 'Roncadelle', country: 'Italy' },
-          { initials: 'ST', name: 'Surface Technology International', role: 'Wear, Corrosion & Hard-Chrome Replacement', org: 'Global Operations', country: 'International' }
+          { initials: 'OM', name: 'Oerlikon Metco', role: 'APS, HVOF, HVOLF, TBC & Abradable Coatings', org: 'Global Coating Centers', country: 'Switzerland' },
+          { initials: 'BT', name: 'Bodycote plc', role: 'HVOF, Plasma, Arc & Aerospace Coatings', org: 'Global Network', country: 'UK' },
+          { initials: 'LA', name: 'Linde AMT (Praxair)', role: 'HVOF, HVOLF, Plasma & Industrial Coatings', org: 'Global Operations', country: 'USA' },
+          { initials: 'CT', name: 'Chromalloy', role: 'Gas Turbine TBC & MCrAlY Coating Services', org: 'Palm Beach Gardens, FL', country: 'USA' },
+          { initials: 'CW', name: 'Curtiss-Wright (FW Gartner)', role: 'Aerospace, Defense & HVOF Coatings', org: 'Houston, TX / Global', country: 'USA' },
+          { initials: 'SL', name: 'Sulzer Ltd.', role: 'Turbomachinery Thermal Spray & Overhaul', org: 'Winterthur / Global', country: 'Switzerland' },
+          { initials: 'AP', name: 'APS Materials, Inc.', role: 'Plasma, HVOF & Biomedical/Industrial Coatings', org: 'Dayton, OH', country: 'USA' },
+          { initials: 'CS', name: 'Cincinnati Thermal Spray', role: 'Precision HVOF & Plasma Coatings', org: 'Cincinnati, OH', country: 'USA' },
+          { initials: 'HR', name: 'Hannecard (ASB Industries)', role: 'Industrial Roll HVOF, Plasma & Arc Coatings', org: 'Barberton, OH', country: 'USA' },
+          { initials: 'PP', name: 'Plasma Processes', role: 'AS9100D Aerospace & Extreme-Env Coatings', org: 'Huntsville, AL', country: 'USA' },
+          { initials: 'VA', name: 'VAC AERO International', role: 'Plasma Spray & Pack Coating Services', org: 'Oakville, ON', country: 'Canada' },
+          { initials: 'LR', name: 'Lincotek Rubbiano S.p.A.', role: 'Aerospace, Turbine & Medical Coatings', org: 'Rubbiano', country: 'Italy' },
+          { initials: 'GT', name: 'GTV Verschleißschutz', role: 'HVOF & Plasma Wear-Protection Services', org: 'Luckenbach', country: 'Germany' },
+          { initials: 'TC', name: 'Tocalo Co., Ltd.', role: 'Semiconductor, Steel & Industrial Coatings', org: 'Kobe', country: 'Japan' },
+          { initials: 'PG', name: 'Plasma Giken Co., Ltd.', role: 'Cold Spray & Plasma Coating Services', org: 'Saitama', country: 'Japan' },
+          { initials: 'ME', name: 'Metallizing Equipment (MECPL)', role: 'HVOF, HVOLF, Plasma & Arc Services', org: 'Jodhpur, Rajasthan', country: 'India' },
+          { initials: 'AT', name: 'ATS Techno Limited (ATS India)', role: 'HVOF, Wire Arc, Plasma, Flame & Spray-and-Fuse Coatings', org: 'Ahmedabad, Gujarat', country: 'India' },
+          { initials: 'EW', name: 'Endurance Wear Solutions', role: 'HVOF, HVAF & Hard-Chrome Replacement', org: 'India', country: 'India' },
+          { initials: 'MT', name: 'Metatech Thermal Spray', role: 'Wire Arc, Inconel & Boiler Tube Coatings', org: 'Ahmedabad, Gujarat', country: 'India' },
+          { initials: 'AP', name: 'Associated Plasmatron', role: 'Plasma & Industrial Thermal Spray Services', org: 'Ambarnath, Maharashtra', country: 'India' }
         ]
       }
     };
