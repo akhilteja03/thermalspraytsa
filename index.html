@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thermal Spray Global Association (TSGA) | Connecting Knowledge, Research and Industry</title>
+ <title>Thermal Spray Global Association (TSGA) | Connecting Researchers with the Industry</title>
   <meta name="description" content="An independent global platform dedicated to thermal spray technologies, advanced coatings, thermal spray research, and industrial innovation." />
   <meta property="og:title" content="Thermal Spray Global Association (TSGA)" />
-  <meta property="og:description" content="Connecting Knowledge, Research and Industry in thermal spray technology." />
+  <meta property="og:description" content="Connecting Researchers with the Industry in thermal spray technology." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.thermalsprayglobal.com" />
 
@@ -54,7 +54,7 @@
     .haptic-surface:hover::before { opacity: 1; }
     .haptic-surface > * { position: relative; z-index: 2; }
 
-    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 1.75rem; }
+.container { width: 100%; max-width: 1620px; margin: 0 auto; padding: 0 2.5rem; }
     .section { padding: 4.75rem 0; }
     .section-light { background-color: var(--bg-canvas); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .section-header { max-width: 720px; margin-bottom: 2.75rem; }
@@ -122,9 +122,9 @@
     .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: linear-gradient(95deg, rgba(7, 13, 23, 0.90) 0%, rgba(11, 18, 32, 0.72) 42%, rgba(11, 18, 32, 0.12) 76%, rgba(7, 13, 23, 0.35) 100%); }
     .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
     .hero .container { position: relative; z-index: 3; }
-    .hero-content { max-width: 680px; }
+    .hero-content { max-width: 860px; }
     .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #E2E8F0; border-left: 2.5px solid var(--copper); padding-left: 0.75rem; margin-bottom: 1.35rem; }
-    .hero h1 { color: #FFFFFF; font-size: clamp(2.15rem, 4.3vw, 3.35rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.75rem; text-shadow: 0 4px 24px rgba(7, 13, 23, 0.55); }
+    .hero h1 { color: #FFFFFF; font-size: clamp(1.7rem, 2.65vw, 2.85rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem; text-shadow: 0 4px 24px rgba(7, 13, 23, 0.55); white-space: nowrap; }
     .hero-tagline { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 500; color: #CBD5E1; margin-bottom: 1.25rem; }
     .hero-desc { font-size: 1.02rem; color: #94A3B8; max-width: 610px; margin-bottom: 2rem; line-height: 1.72; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.1rem; }
@@ -441,6 +441,444 @@
       .modal-card { padding: 1.35rem; }
       .toast { left: 1rem; right: 1rem; bottom: 1rem; text-align: center; }
     }
+    /* FEATURED DROPDOWN LINK */
+    .dropdown a.dropdown-featured { font-weight: 600; color: var(--steel-blue); background: var(--steel-blue-soft); margin-bottom: 0.3rem; border: 1px solid rgba(27, 75, 122, 0.18); }
+    .dropdown a.dropdown-featured:hover { background: var(--steel-blue); color: #FFFFFF; }
+
+    /* THERMAL SPRAY PROCESSES OVERVIEW (FLOWCHART, GUNS & FEEDSTOCKS) */
+    .ts-overview-banner-cta {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
+      background: linear-gradient(105deg, var(--slate-950) 0%, #13243B 100%);
+      color: #FFFFFF; padding: 1.5rem 1.85rem; border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.22); border-left: 4px solid var(--copper);
+      margin-bottom: 2.25rem; box-shadow: var(--shadow-md);
+    }
+    .ts-overview-banner-cta h3 { color: #FFFFFF; font-size: 1.18rem; margin-bottom: 0.25rem; }
+    .ts-overview-banner-cta p { color: #CBD5E1; font-size: 0.9rem; margin: 0; max-width: 760px; }
+
+    .flowchart-shell {
+      background: var(--bg-canvas); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 2.25rem 1.75rem; margin-bottom: 3rem; position: relative; overflow-x: auto;
+    }
+    .fc-root-wrap { display: flex; justify-content: center; margin-bottom: 2rem; position: relative; }
+    .fc-root-wrap::after { content: ''; position: absolute; bottom: -2rem; left: 50%; width: 2px; height: 2rem; background: var(--steel-blue); transform: translateX(-50%); }
+    .fc-root-node {
+      background: linear-gradient(135deg, var(--slate-950), var(--steel-blue));
+      color: #FFFFFF; padding: 1rem 2.25rem; border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 3px solid var(--copper);
+      text-align: center; box-shadow: var(--shadow-md);
+    }
+    .fc-root-node .fc-kicker { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: #FDBA74; display: block; margin-bottom: 0.2rem; }
+    .fc-root-node h3 { color: #FFFFFF; font-size: 1.2rem; margin: 0; }
+
+    .fc-branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; position: relative; padding-top: 1.75rem; }
+    .fc-branches::before { content: ''; position: absolute; top: 0; left: 16.66%; right: 16.66%; height: 2px; background: var(--steel-blue); }
+    .fc-branch { position: relative; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem 1.25rem; box-shadow: var(--shadow-xs); }
+    .fc-branch::before { content: ''; position: absolute; top: -1.75rem; left: 50%; width: 2px; height: 1.75rem; background: var(--steel-blue); transform: translateX(-50%); }
+    .fc-branch-header { background: var(--slate-900); color: #FFFFFF; padding: 0.7rem 1rem; border-radius: var(--radius-sm); text-align: center; margin-bottom: 1.15rem; border-left: 3px solid var(--copper); }
+    .fc-branch-header span { display: block; font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94A3B8; }
+    .fc-branch-header strong { font-size: 0.96rem; color: #FFFFFF; }
+    .fc-children { display: flex; flex-direction: column; gap: 0.65rem; position: relative; padding-left: 1rem; border-left: 2px dashed var(--border-strong); margin-left: 0.5rem; }
+    .fc-child-node {
+      position: relative; background: var(--bg-canvas); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.72rem 0.9rem; cursor: pointer;
+      transition: var(--transition); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    }
+    .fc-child-node::before { content: ''; position: absolute; left: -1rem; top: 50%; width: 1rem; height: 2px; background: var(--border-strong); }
+    .fc-child-node:hover { background: #FFFFFF; border-color: var(--steel-blue); transform: translateX(4px); box-shadow: var(--shadow-sm); }
+    .fc-child-title { font-weight: 600; font-size: 0.88rem; color: var(--text-primary); display: block; }
+    .fc-child-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+    .fc-child-arrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--copper); }
+
+    .gun-process-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-top: 3px solid var(--steel-blue);
+      border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; transition: var(--transition);
+    }
+    .gun-process-card:hover { border-color: var(--border-strong); border-top-color: var(--copper); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .gun-process-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; border-bottom: 1px solid var(--slate-100); padding-bottom: 0.75rem; }
+    .gun-process-head h3 { font-size: 1.08rem; color: var(--text-primary); }
+    .gun-family-badge { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.55rem; border-radius: 3px; background: var(--steel-blue-soft); color: var(--steel-blue); white-space: nowrap; }
+    .gun-chip-list { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .gun-chip { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; padding: 0.34rem 0.65rem; border-radius: 4px; background: var(--bg-canvas); border: 1px solid var(--border); color: var(--text-primary); transition: var(--transition); }
+    .gun-chip:hover { background: var(--slate-900); color: #FFFFFF; border-color: var(--slate-900); }
+    .gun-card-footer { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--slate-100); display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; }
+
+    .feedstock-badge { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; padding: 0.24rem 0.6rem; border-radius: 4px; margin: 0.15rem 0.25rem 0.15rem 0; }
+    .fs-powder { background: #FEF3EC; color: #9A4218; border: 1px solid #F5D0B9; }
+    .fs-wire { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .fs-rod { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .fs-cored { background: #F4EFFA; color: #5B21B6; border: 1px solid #DDD6FE; }
+    .fs-susp { background: #ECFEFF; color: #155E75; border: 1px solid #A5F3FC; }
+
+    /* REDESIGNED ABOUT US PAGE (8-SECTION ASSOCIATION LAYOUT) */
+    .about-hero {
+      position: relative; overflow: hidden; color: #FFFFFF;
+      background: radial-gradient(ellipse at 78% 45%, rgba(27, 75, 122, 0.34) 0%, transparent 58%),
+                  radial-gradient(ellipse at 20% 80%, rgba(184, 82, 32, 0.14) 0%, transparent 45%),
+                  linear-gradient(115deg, #070D17 0%, #0D1727 52%, #13253E 100%);
+      padding: 5.25rem 0 4.75rem; border-bottom: 3px solid var(--copper);
+    }
+    .about-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .about-hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; position: relative; z-index: 2; }
+    .about-id-badge {
+      display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.38rem 0.9rem; border-radius: 999px;
+      background: rgba(27, 75, 122, 0.28); border: 1px solid rgba(148, 163, 184, 0.32);
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #E2E8F0; margin-bottom: 1.4rem;
+    }
+    .about-id-badge .id-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 10px rgba(251, 146, 60, 0.85); }
+    .about-hero h1 { color: #FFFFFF; font-size: clamp(2rem, 3.5vw, 3.1rem); font-weight: 700; line-height: 1.16; letter-spacing: -0.025em; margin-bottom: 1.2rem; }
+    .about-hero-sub { font-size: 1.08rem; color: #CBD5E1; line-height: 1.72; max-width: 580px; margin-bottom: 2rem; }
+    .about-hero-cta { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .about-globe-panel {
+      position: relative; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: var(--radius-lg); padding: 1.5rem; backdrop-filter: blur(8px); box-shadow: 0 24px 60px rgba(4, 9, 18, 0.5);
+    }
+    .about-globe-svg { width: 100%; height: auto; display: block; }
+    .net-pulse { transform-box: fill-box; transform-origin: center; animation: netPulse 3s ease-in-out infinite; }
+    .net-arc { stroke-dasharray: 5 5; animation: arcFlow 16s linear infinite; }
+    @keyframes netPulse { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 1; transform: scale(1.45); } }
+    @keyframes arcFlow { to { stroke-dashoffset: -100; } }
+    .about-globe-legend {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 1rem; padding-top: 0.85rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16); font-family: var(--font-mono); font-size: 0.68rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+
+    .about-who-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+    .about-who-lead { font-size: 1.04rem; color: var(--text-body); line-height: 1.8; margin-bottom: 1.15rem; }
+    .about-bridge-box {
+      background: linear-gradient(145deg, var(--slate-950) 0%, #152945 100%); color: #FFFFFF;
+      border-radius: var(--radius-lg); padding: 2rem; border: 1px solid rgba(148, 163, 184, 0.22); border-top: 3px solid var(--copper); box-shadow: var(--shadow-lg);
+    }
+    .about-bridge-step { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .about-bridge-step:first-child { padding-top: 0; }
+    .about-bridge-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .bridge-icon {
+      width: 38px; height: 38px; border-radius: var(--radius-sm); flex-shrink: 0;
+      background: rgba(27, 75, 122, 0.5); border: 1px solid rgba(253, 186, 116, 0.4);
+      display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: #FDBA74;
+    }
+    .about-bridge-step h4 { color: #FFFFFF; font-size: 0.96rem; margin-bottom: 0.2rem; }
+    .about-bridge-step p { color: #CBD5E1; font-size: 0.85rem; line-height: 1.55; margin: 0; }
+
+    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .vm-card { border-radius: var(--radius-lg); padding: 2.35rem 2.2rem; display: flex; flex-direction: column; gap: 1rem; transition: var(--transition); }
+    .vm-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .vm-card-vision { background: linear-gradient(155deg, var(--slate-950) 0%, #142640 100%); color: #FFFFFF; border: 1px solid rgba(148, 163, 184, 0.22); border-top: 3.5px solid var(--copper); }
+    .vm-card-vision h3 { color: #FFFFFF; font-size: 1.45rem; }
+    .vm-card-vision p { color: #CBD5E1; font-size: 1.04rem; line-height: 1.78; }
+    .vm-card-mission { background: #FFFFFF; border: 1px solid var(--border); border-top: 3.5px solid var(--steel-blue); box-shadow: var(--shadow-sm); }
+    .vm-card-mission h3 { font-size: 1.45rem; color: var(--text-primary); }
+    .vm-mission-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.35rem; }
+    .vm-mission-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem; color: var(--text-body); line-height: 1.55; }
+    .vm-check { width: 24px; height: 24px; border-radius: 4px; flex-shrink: 0; margin-top: 0.05rem; background: var(--steel-blue-soft); color: var(--steel-blue); display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; }
+
+    .eco-diagram-stage { position: relative; max-width: 1080px; margin: 2.5rem auto 0; min-height: 490px; display: flex; align-items: center; justify-content: center; }
+    .eco-lines-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .eco-center-hub {
+      position: relative; z-index: 3; width: 176px; height: 176px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #1B4B7A 0%, #0B1220 75%);
+      border: 3px solid var(--copper); color: #FFFFFF;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      box-shadow: 0 0 0 12px rgba(27, 75, 122, 0.10), 0 18px 42px rgba(11, 18, 32, 0.28); padding: 1rem;
+    }
+    .eco-center-hub .hub-code { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF; }
+    .eco-center-hub .hub-sub { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: #FDBA74; margin-top: 0.2rem; }
+    .eco-node {
+      position: absolute; z-index: 3; width: 255px; background: #FFFFFF; border: 1px solid var(--border); border-left: 3.5px solid var(--steel-blue);
+      border-radius: var(--radius); padding: 1rem 1.15rem; box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; gap: 0.85rem; cursor: pointer; transition: var(--transition);
+    }
+    .eco-node:hover { border-left-color: var(--copper); border-color: var(--steel-blue); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .eco-node-icon { width: 40px; height: 40px; border-radius: var(--radius-sm); flex-shrink: 0; background: var(--steel-blue-soft); color: var(--steel-blue); display: grid; place-items: center; transition: var(--transition); }
+    .eco-node:hover .eco-node-icon { background: var(--steel-blue); color: #FFFFFF; }
+    .eco-node-title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+    .eco-node-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); margin-top: 0.15rem; display: block; }
+    .eco-pos-1 { top: 22px; left: 18px; }
+    .eco-pos-2 { top: 50%; left: 0; transform: translateY(-50%); }
+    .eco-pos-2:hover { transform: translateY(calc(-50% - 4px)); }
+    .eco-pos-3 { bottom: 22px; left: 18px; }
+    .eco-pos-4 { top: 22px; right: 18px; }
+    .eco-pos-5 { top: 50%; right: 0; transform: translateY(-50%); }
+    .eco-pos-5:hover { transform: translateY(calc(-50% - 4px)); }
+    .eco-pos-6 { bottom: 22px; right: 18px; }
+
+    .what-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.85rem 1.65rem; display: flex; flex-direction: column; gap: 0.85rem; border-top: 3px solid var(--steel-blue); transition: var(--transition); }
+    .what-card:hover { transform: translateY(-5px); border-top-color: var(--copper); box-shadow: var(--shadow-md); }
+    .what-num { font-family: var(--font-mono); font-size: 1.65rem; font-weight: 700; color: var(--steel-blue); line-height: 1; }
+    .what-card:hover .what-num { color: var(--copper); }
+    .what-card h3 { font-size: 1.12rem; color: var(--text-primary); }
+    .what-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.68; margin: 0; }
+
+    .about-philosophy {
+      position: relative; overflow: hidden; padding: 5.5rem 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(27, 75, 122, 0.34) 0%, transparent 60%), linear-gradient(180deg, #070D17 0%, #0D1727 100%);
+      color: #FFFFFF; text-align: center; border-top: 2px solid rgba(184, 82, 32, 0.55); border-bottom: 2px solid rgba(184, 82, 32, 0.55);
+    }
+    .about-philosophy::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px); background-size: 38px 38px; }
+    .about-philosophy .container { position: relative; z-index: 2; max-width: 960px; }
+    .philosophy-quote { font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; color: #FFFFFF; line-height: 1.32; letter-spacing: -0.02em; margin: 0.85rem 0 1.5rem; }
+    .philosophy-quote span { color: #FDBA74; }
+    .philosophy-body { font-size: 1.04rem; color: #CBD5E1; line-height: 1.8; max-width: 780px; margin: 0 auto; }
+
+    .est-card { background: var(--bg-canvas); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.75rem 2.5rem; display: grid; grid-template-columns: auto 1fr; gap: 2.5rem; align-items: center; box-shadow: var(--shadow-sm); }
+    .est-badge { background: linear-gradient(145deg, var(--slate-950), var(--steel-blue)); color: #FFFFFF; padding: 1.6rem 2rem; border-radius: var(--radius); text-align: center; border-bottom: 4px solid var(--copper); min-width: 230px; box-shadow: var(--shadow-md); }
+    .est-badge-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: #FDBA74; display: block; margin-bottom: 0.25rem; }
+    .est-badge-year { font-family: var(--font-mono); font-size: 2.65rem; font-weight: 700; line-height: 1; letter-spacing: 0.04em; }
+    .est-timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; margin-top: 1.35rem; padding-top: 1.35rem; border-top: 1px solid var(--border); }
+    .est-step { font-size: 0.84rem; color: var(--text-muted); }
+    .est-step strong { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--steel-blue); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+
+    .about-cta-box { background: linear-gradient(120deg, #0D1727 0%, #152D4A 65%, #1B4B7A 100%); border-radius: var(--radius-lg); padding: 3.75rem 2.5rem; text-align: center; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 4px solid var(--copper); box-shadow: var(--shadow-lg); }
+    .about-cta-box h2 { color: #FFFFFF; font-size: clamp(1.7rem, 3vw, 2.35rem); margin-bottom: 0.9rem; }
+    .about-cta-box p { color: #CBD5E1; font-size: 1.02rem; max-width: 680px; margin: 0 auto 2rem; line-height: 1.72; }
+    .about-cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+
+    @media (max-width: 1024px) {
+      .hero h1 { white-space: normal; }
+      .about-hero-grid, .about-who-grid, .vm-grid { grid-template-columns: 1fr; }
+      .fc-branches { grid-template-columns: 1fr; padding-top: 0; }
+      .fc-branches::before, .fc-branch::before, .fc-root-wrap::after { display: none; }
+      .eco-diagram-stage { min-height: auto; flex-direction: column; gap: 1rem; }
+      .eco-lines-svg { display: none; }
+      .eco-center-hub { width: 140px; height: 140px; margin-bottom: 0.5rem; }
+      .eco-node { position: static; width: 100%; transform: none !important; }
+      .est-card { grid-template-columns: 1fr; text-align: center; }
+      .est-badge { margin: 0 auto; }
+      .est-timeline { grid-template-columns: 1fr; text-align: left; }
+    }
+    @media (max-width: 580px) {
+      .hero h1 { font-size: 1.75rem; white-space: normal; }
+      .about-hero { padding: 3.25rem 0 3rem; }
+      .about-hero-cta .btn, .about-cta-buttons .btn { width: 100%; }
+      .vm-card { padding: 1.5rem 1.25rem; }
+      .est-card { padding: 1.5rem 1.2rem; }
+      .about-cta-box { padding: 2.35rem 1.35rem; }
+      .flowchart-shell { padding: 1.25rem 1rem; }
+    }
+    /* SPONSORS & PARTNERS SECTION (HOMEPAGE) */
+    .sponsors-section {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border);
+    }
+    .sponsors-tier-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .sponsors-tier-bar::before,
+    .sponsors-tier-bar::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .sponsors-tier-bar span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .sponsors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .sponsor-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 185px;
+      padding: 1.75rem 1.25rem;
+      border-radius: var(--radius);
+      background-color: var(--bg-canvas);
+      border: 1.5px dashed var(--border-strong);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .sponsor-slot:hover {
+      background-color: #FFFFFF;
+      border-style: solid;
+      border-color: var(--steel-blue);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .sponsor-slot-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--slate-100);
+      border: 1px solid var(--border);
+      color: var(--steel-blue);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 0.85rem;
+      transition: var(--transition);
+    }
+    .sponsor-slot:hover .sponsor-slot-icon {
+      background: var(--steel-blue);
+      border-color: var(--steel-blue);
+      color: #FFFFFF;
+      transform: scale(1.06);
+    }
+    .sponsor-slot-tier {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.3rem;
+    }
+    .sponsor-slot-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+    .sponsor-slot-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 0.75rem;
+    }
+    .sponsor-slot-cta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--steel-blue);
+      letter-spacing: 0.04em;
+      transition: var(--transition);
+    }
+    .sponsor-slot:hover .sponsor-slot-cta {
+      color: var(--copper);
+      transform: translateX(3px);
+    }
+
+    /* Ready-to-use class for real sponsor logos later */
+    .sponsor-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 185px;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--steel-blue);
+      transition: var(--transition);
+    }
+    .sponsor-card:hover {
+      border-color: var(--border-strong);
+      border-top-color: var(--copper);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .sponsor-card img {
+      max-height: 56px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: var(--transition);
+      margin-bottom: 0.75rem;
+    }
+    .sponsor-card:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+
+    /* Dark-navy invitation strip below the slots */
+    .sponsor-cta-strip {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 2rem 2.25rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(108deg, var(--slate-950) 0%, #101E33 58%, #163152 100%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 4px solid var(--copper);
+      box-shadow: var(--shadow-md);
+      color: #FFFFFF;
+    }
+    .sponsor-cta-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .sponsor-cta-content,
+    .sponsor-cta-actions {
+      position: relative;
+      z-index: 2;
+    }
+    .sponsor-cta-content {
+      max-width: 720px;
+    }
+    .sponsor-cta-content h3 {
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      margin-bottom: 0.35rem;
+    }
+    .sponsor-cta-content p {
+      color: #CBD5E1;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 0.9rem;
+    }
+    .sponsor-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+    }
+    .sponsor-perk {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 0.26rem 0.65rem;
+      border-radius: 4px;
+    }
+    .sponsor-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 1024px) {
+      .sponsors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .sponsors-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+      .sponsor-slot { min-height: 150px; padding: 1.35rem 1rem; }
+      .sponsor-cta-strip { padding: 1.5rem 1.25rem; }
+      .sponsor-cta-actions { width: 100%; flex-direction: column; }
+      .sponsor-cta-actions .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -454,7 +892,7 @@
         <div class="brand-mark">TSGA</div>
         <div class="brand-text">
           <span class="brand-name">Thermal Spray Global Association</span>
-          <span class="brand-tag">Thermal Spray Platform</span>
+<span class="brand-tag">Connecting Researchers with the Industry</span>
         </div>
       </a>
 
@@ -517,7 +955,7 @@
           <div class="hero-content">
             <span class="hero-badge">International Thermal Spray Knowledge Platform</span>
             <h1>THERMAL SPRAY GLOBAL ASSOCIATION</h1>
-            <p class="hero-tagline">Connecting Knowledge, Research and Industry.</p>
+            <p class="hero-tagline">Connecting Researchers with the Industry.</p>
             <p class="hero-desc">
               An independent global platform dedicated to thermal spray technologies, advanced coatings, thermal spray research, and industrial innovation.
             </p>
@@ -561,7 +999,84 @@
           </div>
         </div>
       </section>
+<!-- SPONSORS & PARTNERS -->
+      <section class="section sponsors-section" id="sponsors-section" aria-labelledby="sponsors-heading">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">Sponsorship & Industry Support</span>
+            <h2 class="section-title" id="sponsors-heading">Sponsors & Partners</h2>
+            <p class="section-subtitle">
+              Thermal Spray Global Association is currently welcoming founding sponsors, equipment manufacturers, feedstock suppliers, and research institutions to support open technical knowledge and biannual online workshops.
+            </p>
+          </div>
 
+          <div class="sponsors-tier-bar">
+            <span>Founding Partnership Opportunities · 2027</span>
+          </div>
+
+          <div class="sponsors-grid">
+            <button type="button" class="sponsor-slot haptic-surface tactile" onclick="openSponsorInquiry('Founding Partner')">
+              <span class="sponsor-slot-icon">+</span>
+              <span class="sponsor-slot-tier">Strategic Tier</span>
+              <span class="sponsor-slot-title">Founding Partner</span>
+              <span class="sponsor-slot-sub">Homepage prominence & annual roadmap recognition</span>
+              <span class="sponsor-slot-cta">Slot Available →</span>
+            </button>
+
+            <button type="button" class="sponsor-slot haptic-surface tactile" onclick="openSponsorInquiry('Platinum Sponsor')">
+              <span class="sponsor-slot-icon">+</span>
+              <span class="sponsor-slot-tier">Flagship Tier</span>
+              <span class="sponsor-slot-title">Platinum Sponsor</span>
+              <span class="sponsor-slot-sub">Featured across biannual online workshops & hubs</span>
+              <span class="sponsor-slot-cta">Slot Available →</span>
+            </button>
+
+            <button type="button" class="sponsor-slot haptic-surface tactile" onclick="openSponsorInquiry('Gold Sponsor')">
+              <span class="sponsor-slot-icon">+</span>
+              <span class="sponsor-slot-tier">Technical Tier</span>
+              <span class="sponsor-slot-title">Gold Sponsor</span>
+              <span class="sponsor-slot-sub">Brand placement on resources & workshop bulletins</span>
+              <span class="sponsor-slot-cta">Slot Available →</span>
+            </button>
+
+            <button type="button" class="sponsor-slot haptic-surface tactile" onclick="openSponsorInquiry('Supporting Partner')">
+              <span class="sponsor-slot-icon">+</span>
+              <span class="sponsor-slot-tier">Industry / Academic</span>
+              <span class="sponsor-slot-title">Supporting Partner</span>
+              <span class="sponsor-slot-sub">Directory spotlight & collaborative session support</span>
+              <span class="sponsor-slot-cta">Slot Available →</span>
+            </button>
+
+            <!--
+              FUTURE REAL SPONSOR TEMPLATE:
+              When a sponsor joins, replace one of the <button class="sponsor-slot"> blocks above with:
+
+              <a href="https://sponsor-website.com" target="_blank" rel="noopener noreferrer" class="sponsor-card haptic-surface tactile">
+                <img src="logo-filename.png" alt="Sponsor Company Name" loading="lazy" />
+                <span class="sponsor-slot-tier">Platinum Sponsor</span>
+                <span class="sponsor-slot-title">Company Name</span>
+              </a>
+            -->
+          </div>
+
+          <div class="sponsor-cta-strip">
+            <div class="sponsor-cta-content">
+              <span class="eyebrow" style="color:#FDBA74; margin-bottom:0.3rem;">Early Supporter Program</span>
+              <h3>Become a Founding Sponsor of TSGA</h3>
+              <p>Connect your brand directly with global thermal spray researchers, coating engineers, OEMs, and graduate scholars while keeping technical guides accessible worldwide.</p>
+              <div class="sponsor-perks">
+                <span class="sponsor-perk">Biannual Workshop Branding</span>
+                <span class="sponsor-perk">Homepage & Directory Spotlight</span>
+                <span class="sponsor-perk">Technical Session Participation</span>
+              </div>
+            </div>
+            <div class="sponsor-cta-actions">
+              <button type="button" class="btn btn-copper tactile" onclick="openSponsorInquiry('Founding Sponsor')">Become a Sponsor →</button>
+              <a href="mailto:thermalsprayassociation@gmail.com?subject=TSGA%20Sponsorship%20Inquiry" class="btn btn-outline tactile">Email Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="section" id="faq-section">
         <div class="container">
           <div class="section-header center">
@@ -589,7 +1104,7 @@
       </section>
     </div>
 
-    <!-- PAGE 2: TECHNOLOGIES DIRECTORY -->
+<!-- PAGE 2: TECHNOLOGIES DIRECTORY -->
     <div id="page-technologies" class="page-view">
       <section class="page-banner">
         <div class="container">
@@ -600,11 +1115,151 @@
       </section>
       <section class="section">
         <div class="container">
+          <div class="ts-overview-banner-cta">
+            <div>
+              <span class="eyebrow" style="color:#FDBA74; margin-bottom:0.3rem;">Master Reference · Flowchart, Gun Catalog & Feedstocks</span>
+              <h3>Thermal Spray — Complete Process Overview</h3>
+              <p>View the full thermal spray process flowchart, commercial spray gun models under each process (5P, 6P, 18E, 19E, Powder Jet 85/86, DJ 2700, JP-5000, F4MB-XL, etc.), and all compatible feedstocks per process.</p>
+            </div>
+            <button class="btn btn-copper tactile" onclick="navigate('thermal-spray-overview')">Open Thermal Spray Overview →</button>
+          </div>
+
           <div class="tech-schematic-box">
             <span class="tech-schematic-caption">Live Process Schematic · Thermal Spray Deposition</span>
             <canvas class="tech-schematic-canvas" id="techOverviewCanvas"></canvas>
           </div>
           <div class="grid-3" id="allTechGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 2B: THERMAL SPRAY PROCESSES OVERVIEW (FLOWCHART, GUNS & FEEDSTOCKS) -->
+    <div id="page-thermal-spray-overview" class="page-view">
+      <section class="page-banner">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="#home" onclick="navigate('home')">Home</a> /
+            <a href="#technologies" onclick="navigate('technologies')">Technologies</a> /
+            <span>Thermal Spray</span>
+          </div>
+          <h1>Thermal Spray — Process Flowchart, Spray Guns & Feedstocks</h1>
+          <p>Complete structural flowchart of thermal spray processes, commercial spray gun catalog under each process, and a mapping of all possible feedstocks.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- 01: PROCESS CLASSIFICATION FLOWCHART -->
+          <div class="section-header">
+            <span class="eyebrow">01 · Process Architecture</span>
+            <h2 class="section-title">Thermal Spray Process Classification Flowchart</h2>
+            <p class="section-subtitle">Click any process in the flowchart to jump directly to its spray gun catalog below.</p>
+          </div>
+
+          <div class="flowchart-shell">
+            <div class="fc-root-wrap">
+              <div class="fc-root-node">
+                <span class="fc-kicker">Surface Engineering Taxonomy</span>
+                <h3>THERMAL SPRAY PROCESSES</h3>
+              </div>
+            </div>
+
+            <div class="fc-branches">
+              <div class="fc-branch">
+                <div class="fc-branch-header">
+                  <span>Chemical Energy Source</span>
+                  <strong>Combustion Processes</strong>
+                </div>
+                <div class="fc-children">
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('flame')">
+                    <div><span class="fc-child-title">Flame Spray (LVOF)</span><span class="fc-child-sub">Powder, Wire & Rod Combustion</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('hvof')">
+                    <div><span class="fc-child-title">HVOF (Gas-Fueled)</span><span class="fc-child-sub">Supersonic Oxy-Fuel (Propylene / H₂ / Propane)</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('hvolf')">
+                    <div><span class="fc-child-title">HVOLF (Liquid-Fueled)</span><span class="fc-child-sub">High-Pressure Kerosene + O₂</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('hvaf')">
+                    <div><span class="fc-child-title">HVAF & Detonation (D-Gun)</span><span class="fc-child-sub">Air-Fuel / Pulsed Detonation</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fc-branch">
+                <div class="fc-branch-header">
+                  <span>Electrical / Ionized Gas Energy</span>
+                  <strong>Electric & Plasma Processes</strong>
+                </div>
+                <div class="fc-children">
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('aps')">
+                    <div><span class="fc-child-title">Atmospheric Plasma Spray (APS)</span><span class="fc-child-sub">DC Plasma Jet · Ceramics & TBCs</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('arc')">
+                    <div><span class="fc-child-title">Twin-Wire Electric Arc Spray</span><span class="fc-child-sub">DC Arc · Solid & Cored Wires</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('vps')">
+                    <div><span class="fc-child-title">VPS / LPPS / SPS</span><span class="fc-child-sub">Vacuum, Low-Pressure & Suspension Plasma</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fc-branch">
+                <div class="fc-branch-header">
+                  <span>Supersonic Kinetic Energy</span>
+                  <strong>Solid-State Processes</strong>
+                </div>
+                <div class="fc-children">
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('cold-spray')">
+                    <div><span class="fc-child-title">High-Pressure Cold Spray (HPCS)</span><span class="fc-child-sub">N₂ / He · Up to 5 MPa · de Laval Nozzle</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                  <div class="fc-child-node tactile" onclick="scrollToGunCard('cold-spray')">
+                    <div><span class="fc-child-title">Low-Pressure Cold Spray (LPCS)</span><span class="fc-child-sub">Air / N₂ · Portable Solid-State Repair</span></div>
+                    <span class="fc-child-arrow">↓</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02: SPRAY GUN MODELS BY PROCESS -->
+          <div class="section-header" style="margin-bottom: 1.5rem;">
+            <span class="eyebrow">02 · Equipment & Gun Directory</span>
+            <h2 class="section-title">Spray Gun Models by Process</h2>
+            <p class="section-subtitle">Search any gun model (e.g., 5P, 6P, 18E, 19E, Powder Jet 85, Powder Jet 86, DJ 2700, JP-5000, F4MB) or browse by process.</p>
+          </div>
+          <div class="hub-controls">
+            <input type="search" id="gunSearch" class="search-box" placeholder="Search gun model or process (e.g., 5P, 6P, 18E, 19E, Powder Jet 85, JP-5000)..." oninput="renderProcessGuns()" />
+          </div>
+          <div class="grid-3" id="processGunsGrid" style="margin-bottom: 3.5rem;"></div>
+
+          <!-- 03: PROCESS & ALL POSSIBLE FEEDSTOCKS -->
+          <div class="section-header" style="margin-bottom: 1.5rem;">
+            <span class="eyebrow">03 · Feedstock Compatibility</span>
+            <h2 class="section-title">Processes & All Possible Feedstocks</h2>
+            <p class="section-subtitle">Complete mapping of each thermal spray process to every physical feedstock form it supports.</p>
+          </div>
+          <div class="kb-table-wrap" style="margin-top:0;">
+            <table class="kb-table">
+              <thead>
+                <tr>
+                  <th style="width:22%;">Thermal Spray Process</th>
+                  <th style="width:28%;">Possible Feedstocks</th>
+                  <th style="width:24%;">Typical Feedstock Spec</th>
+                  <th style="width:26%;">Representative Materials</th>
+                </tr>
+              </thead>
+              <tbody id="processFeedstockTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </div>
@@ -826,44 +1481,291 @@
       </section>
     </div>
 
-    <!-- PAGE 11: ABOUT TSGA -->
+  <!-- PAGE 11: ABOUT TSGA (8-SECTION INTERNATIONAL ASSOCIATION DESIGN) -->
     <div id="page-about" class="page-view">
-      <section class="page-banner">
-        <div class="container">
-          <div class="breadcrumb"><a href="#home" onclick="navigate('home')">Home</a> / About</div>
-          <h1>About Thermal Spray Global Association</h1>
-          <p>Connecting academic researchers and industrial leaders in thermal spray technology through open technical knowledge and biannual online workshops.</p>
+
+      <!-- SECTION 1 – HERO BANNER -->
+      <section class="about-hero" aria-label="About Thermal Spray Global Association">
+        <div class="container about-hero-grid">
+          <div>
+            <div class="about-id-badge">
+              <span class="id-dot"></span>
+              <span>Thermal Spray Global Association · Independent International Platform</span>
+            </div>
+            <h1>Connecting Research with Industry. Connecting Industry with the World.</h1>
+            <p class="about-hero-sub">
+              Advancing Thermal Spray Technology Through Global Knowledge, Research and Collaboration.
+            </p>
+            <div class="about-hero-cta">
+              <a href="#about-vision-mission" class="btn btn-copper tactile" onclick="event.preventDefault(); document.getElementById('about-vision-mission').scrollIntoView({behavior:'smooth'});">Explore Our Mission</a>
+              <a href="#contact" class="btn btn-outline tactile" onclick="navigate('contact')">Join Our Community</a>
+            </div>
+          </div>
+
+          <div class="about-globe-panel" aria-hidden="true">
+            <svg class="about-globe-svg" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#1B4B7A" stop-opacity="0.45"/>
+                  <stop offset="70%" stop-color="#0D1727" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#070D17" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#FDBA74" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+              <circle cx="230" cy="158" r="128" fill="url(#globeGlow)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+              <ellipse cx="230" cy="158" rx="128" ry="48" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+              <ellipse cx="230" cy="158" rx="128" ry="92" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+              <ellipse cx="230" cy="158" rx="52" ry="128" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>
+              <ellipse cx="230" cy="158" rx="96" ry="128" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+              <line x1="102" y1="158" x2="358" y2="158" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+              <line x1="230" y1="30" x2="230" y2="286" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+              <path d="M138 112 L166 96 L186 114 L178 138 L154 146 L142 130 Z" fill="rgba(125,211,252,0.14)" stroke="rgba(125,211,252,0.32)" stroke-width="0.9"/>
+              <path d="M168 168 L188 176 L194 214 L176 238 L162 212 Z" fill="rgba(125,211,252,0.12)" stroke="rgba(125,211,252,0.28)" stroke-width="0.9"/>
+              <path d="M214 96 L256 92 L274 114 L262 132 L222 128 Z" fill="rgba(125,211,252,0.15)" stroke="rgba(125,211,252,0.34)" stroke-width="0.9"/>
+              <path d="M222 142 L254 146 L264 186 L244 222 L226 196 Z" fill="rgba(125,211,252,0.12)" stroke="rgba(125,211,252,0.28)" stroke-width="0.9"/>
+              <path d="M272 110 L322 108 L336 138 L314 162 L278 154 Z" fill="rgba(253,186,116,0.16)" stroke="rgba(253,186,116,0.38)" stroke-width="0.9"/>
+              <path d="M308 192 L338 196 L342 220 L314 224 Z" fill="rgba(125,211,252,0.14)" stroke="rgba(125,211,252,0.32)" stroke-width="0.9"/>
+              <path class="net-arc" d="M158 118 Q200 72 240 108" stroke="url(#arcGrad)" stroke-width="1.5" fill="none"/>
+              <path class="net-arc" d="M240 108 Q272 90 294 144" stroke="url(#arcGrad)" stroke-width="1.5" fill="none"/>
+              <path class="net-arc" d="M294 144 Q322 126 326 132" stroke="url(#arcGrad)" stroke-width="1.4" fill="none"/>
+              <path class="net-arc" d="M294 144 Q316 176 324 208" stroke="url(#arcGrad)" stroke-width="1.4" fill="none"/>
+              <path class="net-arc" d="M158 118 Q226 174 294 144" stroke="rgba(125,211,252,0.55)" stroke-width="1.2" fill="none"/>
+              <path class="net-arc" d="M180 198 Q236 174 294 144" stroke="rgba(125,211,252,0.45)" stroke-width="1.1" fill="none"/>
+              <g><circle class="net-pulse" cx="158" cy="118" r="8" fill="rgba(125,211,252,0.28)"/><circle cx="158" cy="118" r="3.8" fill="#7DD3FC"/></g>
+              <g><circle class="net-pulse" cx="240" cy="108" r="8" fill="rgba(125,211,252,0.28)"/><circle cx="240" cy="108" r="3.8" fill="#7DD3FC"/></g>
+              <g><circle class="net-pulse" cx="294" cy="144" r="10" fill="rgba(251,146,60,0.34)"/><circle cx="294" cy="144" r="4.5" fill="#FDBA74"/></g>
+              <g><circle class="net-pulse" cx="326" cy="132" r="7.5" fill="rgba(125,211,252,0.28)"/><circle cx="326" cy="132" r="3.5" fill="#7DD3FC"/></g>
+              <g><circle class="net-pulse" cx="324" cy="208" r="7.5" fill="rgba(251,146,60,0.28)"/><circle cx="324" cy="208" r="3.5" fill="#FDBA74"/></g>
+              <g><circle class="net-pulse" cx="180" cy="198" r="7" fill="rgba(125,211,252,0.25)"/><circle cx="180" cy="198" r="3.2" fill="#7DD3FC"/></g>
+              <text x="116" y="108" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="8.5">NORTH AMERICA</text>
+              <text x="224" y="88" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="8.5">EUROPE</text>
+              <text x="276" y="164" fill="#FDBA74" font-family="IBM Plex Mono, monospace" font-size="8.5">INDIA / ASIA</text>
+              <text x="304" y="238" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="8.5">OCEANIA</text>
+            </svg>
+            <div class="about-globe-legend">
+              <span>● Universities & Labs</span>
+              <span>● Industrial OEMs</span>
+              <span>● Global Collaboration</span>
+            </div>
+          </div>
         </div>
       </section>
-      <section class="section">
-        <div class="container">
-          <div class="info-callout">
-            <h3>Purpose of This Platform</h3>
-            <p><strong>Thermal Spray Global Association (TSGA)</strong> was created with a clear, focused mission: to <strong>connect researchers and industry</strong> across the global thermal spray community and to <strong>arrange dedicated online workshops once every six months</strong>. By bridging fundamental laboratory research with shop-floor industrial practice, TSGA provides an accessible, vendor-neutral hub for thermal spray process knowledge, feedstock references, and technical exchange.</p>
+
+      <!-- SECTION 2 – WHO WE ARE -->
+      <section class="section" aria-labelledby="about-who-heading">
+        <div class="container about-who-grid">
+          <div>
+            <span class="eyebrow">01 · Who We Are</span>
+            <h2 class="section-title" id="about-who-heading">Bringing the Global Thermal Spray Community Together</h2>
+            <p class="about-who-lead">
+              The <strong>Thermal Spray Global Association (TSGA)</strong> is an independent international technical initiative dedicated to connecting academic research, industrial applications, technology manufacturers, and the surface engineering community worldwide.
+            </p>
+            <p class="about-who-lead" style="margin-bottom:0;">
+              TSGA bridges the gap between <strong>laboratory research and real-world industrial applications</strong>—providing a vendor-neutral global hub where scientific developments, process engineering expertise, and industrial deployment converge.
+            </p>
           </div>
-          <div class="grid-3" style="margin-bottom: 2.5rem;">
-            <div class="material-card haptic-surface"><div class="material-index">Mission 01</div><h3>Bridge Research & Industry</h3><p class="card-text" style="margin:0;">Create a direct channel between university researchers, PhD scholars, equipment/powder manufacturers, and industrial coating engineers.</p></div>
-            <div class="material-card wire-card haptic-surface"><div class="material-index wire">Mission 02</div><h3>Online Workshops Every 6 Months</h3><p class="card-text" style="margin:0;">Organize structured, high-impact online thermal spray workshops once every six months featuring expert talks, troubleshooting, and live Q&A.</p></div>
-            <div class="material-card cored-card haptic-surface"><div class="material-index cored">Mission 03</div><h3>Open Technical Reference</h3><p class="card-text" style="margin:0;">Maintain a clean, handbook-backed knowledge library covering thermal spray processes, powder/wire feedstocks, surface preparation, and testing standards.</p></div>
-          </div>
-          <div class="section-header" style="margin-bottom:1.25rem;">
-            <span class="eyebrow">Who We Serve</span>
-            <h2 class="section-title">Our Global Thermal Spray Ecosystem</h2>
-          </div>
-          <div class="ecosystem-grid" style="margin-top:0; margin-bottom:2.5rem;">
-            <div class="ecosystem-card haptic-surface tactile" onclick="openDirectory('researchers')"><span>Researchers & Academics</span><span class="eco-arrow">→</span></div>
-            <div class="ecosystem-card haptic-surface tactile" onclick="openDirectory('industry')"><span>Industrial Professionals</span><span class="eco-arrow">→</span></div>
-            <div class="ecosystem-card haptic-surface tactile" onclick="openDirectory('students')"><span>Graduate & PhD Students</span><span class="eco-arrow">→</span></div>
-            <div class="ecosystem-card haptic-surface tactile" onclick="openDirectory('equipment')"><span>Equipment Manufacturers</span><span class="eco-arrow">→</span></div>
-            <div class="ecosystem-card haptic-surface tactile" onclick="openDirectory('powder')"><span>Powder Manufacturers</span><span class="eco-arrow">→</span></div>
-            <div class="ecosystem-card haptic-surface tactile" onclick="openDirectory('providers')"><span>Coating Service Providers</span><span class="eco-arrow">→</span></div>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
-            <a href="#contact" class="btn btn-copper tactile" onclick="navigate('contact')">Collaborate or Propose a Workshop</a>
-            <a href="#technologies" class="btn btn-outline-dark tactile" onclick="navigate('technologies')">Explore Technologies</a>
+          <div class="about-bridge-box">
+            <div class="about-bridge-step">
+              <div class="bridge-icon">LAB</div>
+              <div>
+                <h4>Academic & Fundamental Research</h4>
+                <p>Microstructural science, novel feedstocks, process diagnostics, and emerging coating architectures from global universities.</p>
+              </div>
+            </div>
+            <div class="about-bridge-step">
+              <div class="bridge-icon">HUB</div>
+              <div>
+                <h4>TSGA Open Technical Platform</h4>
+                <p>Structured process references, spray gun catalogs, powder and wire libraries, and biannual international workshops.</p>
+              </div>
+            </div>
+            <div class="about-bridge-step">
+              <div class="bridge-icon">IND</div>
+              <div>
+                <h4>Real-World Industrial Applications</h4>
+                <p>Scalable surface protection across aerospace, power generation, oil & gas, manufacturing, biomedical, and infrastructure.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      <!-- SECTION 3 – OUR VISION AND MISSION -->
+      <section class="section section-light" id="about-vision-mission" aria-labelledby="about-vm-heading">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">02 · Purpose & Direction</span>
+            <h2 class="section-title" id="about-vm-heading">Our Vision and Mission</h2>
+            <p class="section-subtitle">Guided by technical rigor, vendor neutrality, and a long-term commitment to the global thermal spray community.</p>
+          </div>
+          <div class="vm-grid">
+            <article class="vm-card vm-card-vision">
+              <span class="eyebrow" style="color:#FDBA74; margin-bottom:0;">Long-Term Direction</span>
+              <h3>Our Vision</h3>
+              <p>To become a globally recognized platform advancing thermal spray technology through international collaboration, research, industrial innovation, and technical education.</p>
+            </article>
+            <article class="vm-card vm-card-mission">
+              <span class="eyebrow" style="margin-bottom:0;">Core Mandate</span>
+              <h3>Our Mission</h3>
+              <ul class="vm-mission-list">
+                <li><span class="vm-check">01</span><span>Bridge academic research and industrial applications.</span></li>
+                <li><span class="vm-check">02</span><span>Connect thermal spray professionals across countries.</span></li>
+                <li><span class="vm-check">03</span><span>Promote technical knowledge and education.</span></li>
+                <li><span class="vm-check">04</span><span>Encourage industry-academia collaboration.</span></li>
+                <li><span class="vm-check">05</span><span>Organize international workshops and expert discussions.</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 – OUR GLOBAL ECOSYSTEM -->
+      <section class="section" aria-labelledby="about-eco-heading">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">03 · Interconnected Network</span>
+            <h2 class="section-title" id="about-eco-heading">Our Global Ecosystem</h2>
+            <p class="section-subtitle">TSGA connects six core stakeholder groups across the global surface engineering landscape. Select any group to explore our live directory.</p>
+          </div>
+
+          <div class="eco-diagram-stage">
+            <svg class="eco-lines-svg" viewBox="0 0 1080 490" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="270" y1="68" x2="540" y2="245" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+              <line x1="255" y1="245" x2="540" y2="245" stroke="#1B4B7A" stroke-width="2" stroke-dasharray="6 5"/>
+              <line x1="270" y1="422" x2="540" y2="245" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+              <line x1="810" y1="68" x2="540" y2="245" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+              <line x1="825" y1="245" x2="540" y2="245" stroke="#1B4B7A" stroke-width="2" stroke-dasharray="6 5"/>
+              <line x1="810" y1="422" x2="540" y2="245" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+              <circle cx="540" cy="245" r="128" fill="none" stroke="rgba(27,75,122,0.14)" stroke-width="1.5" stroke-dasharray="4 6"/>
+            </svg>
+
+            <div class="eco-center-hub">
+              <span class="hub-code">TSGA</span>
+              <span class="hub-sub">Global Hub</span>
+            </div>
+
+            <div class="eco-node eco-pos-1 tactile haptic-surface" onclick="openDirectory('researchers')">
+              <div class="eco-node-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6m-5 0v5.5L5.5 17A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3L14 8.5V3"/></svg></div>
+              <div><div class="eco-node-title">Researchers & Academicians</div><span class="eco-node-meta">View Directory →</span></div>
+            </div>
+
+            <div class="eco-node eco-pos-2 tactile haptic-surface" onclick="openDirectory('industry')">
+              <div class="eco-node-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+              <div><div class="eco-node-title">Industrial Professionals</div><span class="eco-node-meta">View Directory →</span></div>
+            </div>
+
+            <div class="eco-node eco-pos-3 tactile haptic-surface" onclick="openDirectory('students')">
+              <div class="eco-node-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+              <div><div class="eco-node-title">Universities & Research Institutions</div><span class="eco-node-meta">View Scholars & Labs →</span></div>
+            </div>
+
+            <div class="eco-node eco-pos-4 tactile haptic-surface" onclick="openDirectory('equipment')">
+              <div class="eco-node-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3"/></svg></div>
+              <div><div class="eco-node-title">Equipment Manufacturers</div><span class="eco-node-meta">View OEMs →</span></div>
+            </div>
+
+            <div class="eco-node eco-pos-5 tactile haptic-surface" onclick="openDirectory('powder')">
+              <div class="eco-node-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+              <div><div class="eco-node-title">Powder & Material Manufacturers</div><span class="eco-node-meta">View Producers →</span></div>
+            </div>
+
+            <div class="eco-node eco-pos-6 tactile haptic-surface" onclick="openDirectory('providers')">
+              <div class="eco-node-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div><div class="eco-node-title">Coating Service Providers</div><span class="eco-node-meta">View Service Centers →</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 – WHAT WE DO -->
+      <section class="section section-light" aria-labelledby="about-what-heading">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow">04 · Core Activities</span>
+            <h2 class="section-title" id="about-what-heading">What We Do</h2>
+            <p class="section-subtitle">Focused technical initiatives advancing knowledge exchange, research visibility, and global collaboration.</p>
+          </div>
+          <div class="grid-4">
+            <article class="what-card haptic-surface">
+              <div class="what-num">01</div>
+              <h3>Knowledge Sharing</h3>
+              <p>Technical articles, process guides, material references, and educational resources.</p>
+            </article>
+            <article class="what-card haptic-surface">
+              <div class="what-num">02</div>
+              <h3>Research & Innovation</h3>
+              <p>Promoting research developments, publications, advanced coatings, and emerging technologies.</p>
+            </article>
+            <article class="what-card haptic-surface">
+              <div class="what-num">03</div>
+              <h3>Global Workshops</h3>
+              <p>International online workshops, expert lectures, technical presentations, and interactive discussions.</p>
+            </article>
+            <article class="what-card haptic-surface">
+              <div class="what-num">04</div>
+              <h3>Industry Collaboration</h3>
+              <p>Connecting manufacturers, coating companies, researchers, and technology developers.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 – OUR PHILOSOPHY -->
+      <section class="about-philosophy" aria-labelledby="about-phil-heading">
+        <div class="container">
+          <span class="eyebrow" style="color:#FDBA74;">05 · Our Philosophy</span>
+          <h2 class="philosophy-quote" id="about-phil-heading">
+            "Scientific Research Drives Innovation. Industrial Experience Makes It Practical. <span>Global Collaboration Takes It Further.</span>"
+          </h2>
+          <p class="philosophy-body">
+            We believe that the advancement of thermal spray technology requires continuous interaction between researchers and industry. TSGA aims to create an environment where knowledge flows freely, opportunities are shared, and collaborations extend beyond geographical boundaries.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 7 – ESTABLISHMENT -->
+      <section class="section" aria-labelledby="about-est-heading">
+        <div class="container">
+          <div class="est-card">
+            <div class="est-badge">
+              <span class="est-badge-label">Established In</span>
+              <div class="est-badge-year">2027</div>
+            </div>
+            <div>
+              <span class="eyebrow">06 · Foundation & Roadmap</span>
+              <h2 class="section-title" id="about-est-heading" style="margin-bottom:0.45rem;">ESTABLISHED IN 2027</h2>
+              <p class="section-subtitle" style="color:var(--text-body);">
+                Building a Global Platform for Thermal Spray Knowledge, Research and Industrial Collaboration.
+              </p>
+              <div class="est-timeline">
+                <div class="est-step"><strong>Phase I · Open Reference</strong>Handbook-backed process guides, spray gun catalogs, and powder/wire libraries.</div>
+                <div class="est-step"><strong>Phase II · Global Ecosystem</strong>Connecting universities, OEMs, feedstock suppliers, and coating centers worldwide.</div>
+                <div class="est-step"><strong>Phase III · Biannual Exchange</strong>International online workshops, expert lectures, and collaborative R&D forums.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8 – CALL TO ACTION -->
+      <section class="section" style="padding-top:0;" aria-labelledby="about-cta-heading">
+        <div class="container">
+          <div class="about-cta-box">
+            <span class="eyebrow" style="color:#FDBA74;">07 · Get Involved</span>
+            <h2 id="about-cta-heading">Be Part of the Global Thermal Spray Community.</h2>
+            <p>Whether you are a researcher, student, industry professional, manufacturer, or technology enthusiast, there is a place for you in our growing global community.</p>
+            <div class="about-cta-buttons">
+              <a href="#contact" class="btn btn-copper tactile" onclick="navigate('contact')">Join Our Community</a>
+              <a href="#workshops" class="btn btn-outline tactile" onclick="navigate('workshops')">Collaborate With Us</a>
+              <a href="#contact" class="btn btn-outline tactile" onclick="navigate('contact')">Contact TSGA</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <!-- PAGE 12: MY PROFILE -->
@@ -1104,7 +2006,7 @@
             const substrateX = Math.min(vW - 30, nozzleTipX + 195);
             return { gunX, gunY, nozzleTipX, substrateX, scale, vW, vH };
           }
-          const gunX = width * 0.50, gunY = height * 0.52, nozzleTipX = gunX + 152;
+          const gunX = width * 0.56, gunY = height * 0.54, nozzleTipX = gunX + 152;
           return { gunX, gunY, nozzleTipX, substrateX: Math.min(width - 56, nozzleTipX + 390), scale: 1, vW: width, vH: height };
         }
         const scale = width < 600 ? Math.max(0.56, width / 600) : 1, vW = width / scale, vH = height / scale;
@@ -1753,15 +2655,135 @@ researchers: {
       `).join('');
     }
 
+/* DATA: SPRAY GUNS & FEEDSTOCKS BY PROCESS */
+    const PROCESS_GUNS = [
+      {
+        id: 'flame',
+        process: 'Flame Spray (LVOF)',
+        family: 'Combustion',
+        detailId: 'flame',
+        guns: ['Metco 5P / 5P-II', 'Metco 6P / 6P-II', 'Metco 18E', 'Metco 19E', 'Metco 14E / 16E', 'MEC Powder Jet 85', 'MEC Powder Jet 86', 'MEC Wire Jet 96', 'Castolin SuperJet', 'Rokide Ceramic Rod Gun']
+      },
+      {
+        id: 'hvof',
+        process: 'HVOF (Gas-Fueled)',
+        family: 'Supersonic Combustion',
+        detailId: 'hvof',
+        guns: ['Oerlikon Metco DJ 2600', 'Oerlikon Metco DJ 2700', 'Metco Diamond Jet Hybrid', 'Jet Kote II / III', 'Praxair HV-2000', 'MEC Hipojet 2100', 'TopGun HVOF', 'GTV TopGun-G']
+      },
+      {
+        id: 'hvolf',
+        process: 'HVOLF (Liquid-Fueled)',
+        family: 'Supersonic Liquid Fuel',
+        detailId: 'hvolf',
+        guns: ['Linde / Praxair JP-5000', 'Linde / Praxair JP-8000', 'Oerlikon Metco WokaJet-400', 'Oerlikon Metco WokaStar-600', 'GTV K2', 'MEC Hipojet 2700', 'CJS (Carbide Jet System)']
+      },
+      {
+        id: 'aps',
+        process: 'Atmospheric Plasma Spray (APS)',
+        family: 'Plasma',
+        detailId: 'aps',
+        guns: ['Oerlikon Metco F4MB-XL', 'Metco 9MB / 9MBM', 'Metco 3MB', 'Praxair SG-100', 'Metco SinplexPro', 'Metco TriplexPro-210', 'Progressive 100HE', 'MEC Plasma-Jet 40/80 kW']
+      },
+      {
+        id: 'arc',
+        process: 'Twin-Wire Electric Arc Spray',
+        family: 'Electric Arc',
+        detailId: 'arc',
+        guns: ['Oerlikon Metco SmartArc', 'Metco 9000 / 9R', 'Praxair / TAFA 8835', 'Praxair / TAFA 9935', 'Metallisation Arc140 / Arc145', 'MEC Arcjet 96 / 99', 'OSU LD-U2']
+      },
+      {
+        id: 'cold-spray',
+        process: 'Cold Spray (CGDS)',
+        family: 'Solid-State Kinetic',
+        detailId: 'cold-spray',
+        guns: ['Oerlikon Metco Kinetics 4000', 'Kinetics 8000', 'Impact Innovations 5/11', 'Plasma Giken PCS-1000', 'VRC Gen III', 'CenterLine SST', 'DYMET 423 (LPCS)']
+      },
+      {
+        id: 'hvaf',
+        process: 'HVAF & Detonation (D-Gun)',
+        family: 'High-Velocity Combustion',
+        detailId: 'hvof',
+        guns: ['Kermetico AK-06 / AK-07', 'Kermetico C6 / C7', 'Uniquecoat M2 / M3', 'Praxair D-Gun', 'Super D-Gun (SDG)']
+      },
+      {
+        id: 'vps',
+        process: 'VPS / LPPS / Suspension Plasma',
+        family: 'Specialized Plasma',
+        detailId: 'aps',
+        guns: ['Oerlikon Metco F4-VB (VPS)', 'Metco 03CP (LPPS)', 'Northwest Mettech Axial III (SPS)', 'ProPlasma HP (SPS)']
+      }
+    ];
+
+    const PROCESS_FEEDSTOCKS = [
+      { process: 'Flame Spray (LVOF)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }, { label: 'Wire', cls: 'fs-wire' }, { label: 'Ceramic Rod', cls: 'fs-rod' }], spec: 'Powder: 45–106 µm · Wire: 1.6–4.76 mm · Rod: 3.2–6.4 mm', materials: 'NiCrBSi self-fluxing alloys, Zn, Al, steels, Mo, Al₂O₃/Cr₂O₃ rods, PEEK/polymers' },
+      { process: 'HVOF (Gas-Fueled)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }, { label: 'Wire (Select)', cls: 'fs-wire' }, { label: 'Suspension (HVSFS)', cls: 'fs-susp' }], spec: 'Powder: 15–45 µm (typical) · Suspension: sub-micron to 5 µm', materials: 'WC-12Co, WC-10Co-4Cr, Cr₃C₂-25NiCr, MCrAlY, Inconel 625/718, Stellite' },
+      { process: 'HVOLF (Liquid-Fueled)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }, { label: 'Suspension', cls: 'fs-susp' }], spec: 'Powder: 15–45 µm or 20–53 µm', materials: 'WC-CoCr, Cr₃C₂-NiCr, Hastelloy C-276, MCrAlY, stainless steels' },
+      { process: 'Atmospheric Plasma Spray (APS)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }, { label: 'Suspension (SPS)', cls: 'fs-susp' }, { label: 'Solution Precursor (SPPS)', cls: 'fs-susp' }], spec: 'Powder: 10–45 µm or 45–90 µm · Liquid: nano/sub-micron', materials: 'YSZ (TBC), Al₂O₃, Cr₂O₃, TiO₂, Hydroxyapatite (HAP), MCrAlY, abradables' },
+      { process: 'Twin-Wire Electric Arc Spray', feedstocks: [{ label: 'Solid Wire', cls: 'fs-wire' }, { label: 'Cored Wire', cls: 'fs-cored' }], spec: 'Wire Diameter: 1.6 mm, 2.0 mm, 2.3 mm, or 3.2 mm', materials: 'Zn, Al, Zn-15Al, 316L/420 SS, Inconel 625, Al-Bronze, NiCr-WC & FeCrAl cored wires' },
+      { process: 'Cold Spray (CGDS)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }], spec: 'Powder: 5–45 µm (ductile metals & MMC blends)', materials: 'Cu, Al, Ti, Ni, Ta, Ag, 316L SS, Inconel 718, Cu-Al₂O₃ / Al-SiC composites' },
+      { process: 'HVAF & Detonation (D-Gun)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }], spec: 'Powder: 5–30 µm (HVAF) · 15–45 µm (D-Gun)', materials: 'WC-CoCr, Cr₃C₂-NiCr, amorphous Fe-alloys, superalloys' }
+    ];
+
     /* TECHNOLOGIES */
     function renderTechnologies() {
-      document.getElementById('techDropdown').innerHTML = TECHNOLOGIES.map(t => `<a href="#tech-${t.id}" onclick="openTechDetail('${t.id}')">${t.name}</a>`).join('');
+      document.getElementById('techDropdown').innerHTML =
+        `<a href="#thermal-spray-overview" class="dropdown-featured" onclick="navigate('thermal-spray-overview')">Thermal Spray (Flowchart & Guns)</a>` +
+        TECHNOLOGIES.map(t => `<a href="#tech-${t.id}" onclick="openTechDetail('${t.id}')">${t.name}</a>`).join('');
+
       document.getElementById('allTechGrid').innerHTML = TECHNOLOGIES.map(t => `
         <article class="card haptic-surface tactile" style="cursor:pointer;" onclick="openTechDetail('${t.id}')">
           <div class="card-img"><img src="${t.img}" alt="${t.name}" loading="lazy" /><span class="card-badge">${t.id.toUpperCase()}</span></div>
           <div class="card-body"><h3 class="card-title">${t.name}</h3><p class="card-text">${t.short}</p><span class="card-link">Read Technical Reference →</span></div>
         </article>
       `).join('');
+    }
+
+    function renderProcessGuns() {
+      const q = (document.getElementById('gunSearch')?.value || '').toLowerCase().trim();
+      const filtered = PROCESS_GUNS.filter(pg =>
+        !q || pg.process.toLowerCase().includes(q) || pg.family.toLowerCase().includes(q) || pg.guns.some(g => g.toLowerCase().includes(q))
+      );
+      const grid = document.getElementById('processGunsGrid');
+      if (!grid) return;
+      grid.innerHTML = filtered.length ? filtered.map(pg => `
+        <article class="gun-process-card haptic-surface" id="gun-card-${pg.id}">
+          <div class="gun-process-head">
+            <h3>${pg.process}</h3>
+            <span class="gun-family-badge">${pg.family}</span>
+          </div>
+          <div class="gun-chip-list">
+            ${pg.guns.map(g => `<span class="gun-chip">${g}</span>`).join('')}
+          </div>
+          <div class="gun-card-footer">
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">${pg.guns.length} Commercial Models</span>
+            <a href="#tech-${pg.detailId}" class="card-link" style="margin:0;" onclick="openTechDetail('${pg.detailId}')">Process Guide →</a>
+          </div>
+        </article>
+      `).join('') : `<p style="color:var(--text-muted); grid-column:1/-1;">No spray guns match "${q}".</p>`;
+    }
+
+    function renderProcessFeedstocks() {
+      const tbody = document.getElementById('processFeedstockTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = PROCESS_FEEDSTOCKS.map(row => `
+        <tr>
+          <td><strong>${row.process}</strong></td>
+          <td>${row.feedstocks.map(f => `<span class="feedstock-badge ${f.cls}">${f.label}</span>`).join('')}</td>
+          <td style="font-family:var(--font-mono); font-size:0.78rem;">${row.spec}</td>
+          <td>${row.materials}</td>
+        </tr>
+      `).join('');
+    }
+
+    function scrollToGunCard(id) {
+      triggerHaptic(HAPTICS.detent);
+      const el = document.getElementById(`gun-card-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.style.borderColor = 'var(--copper)';
+        setTimeout(() => { el.style.borderColor = ''; }, 1400);
+      }
     }
 
     function openTechDetail(id) {
@@ -1881,7 +2903,20 @@ researchers: {
       const items = guide.items.filter(i => !q || i.title.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
       panel.innerHTML = `<div class="kb-reference-panel"><div class="kb-ref-header"><div><span class="eyebrow">${guide.eyebrow}</span><h2>${guide.title}</h2><p>${guide.subtitle}</p></div></div><div class="grid-2">${items.map(i=>`<div class="kb-class-card haptic-surface"><div class="kb-class-meta"><span>${i.code}</span><span>Technical Reference</span></div><h3>${i.title}</h3><p>${i.desc}</p></div>`).join('')}</div></div>`;
     }
-
+/* SPONSORSHIP INQUIRY HELPER */
+    function openSponsorInquiry(tier = 'Sponsorship') {
+      navigate('contact');
+      const topic = document.getElementById('cTopic');
+      const msg = document.getElementById('cMsg');
+      if (topic) topic.value = 'Industry Partnership';
+      if (msg && !msg.value.trim()) {
+        msg.value = `We are interested in exploring a ${tier} opportunity with Thermal Spray Global Association (TSGA).`;
+      }
+      setTimeout(() => {
+        const nameInput = document.getElementById('cName');
+        if (nameInput) nameInput.focus({ preventScroll: true });
+      }, 300);
+    }
     /* WEB3FORMS, TOAST & CLIPBOARD */
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200); }
     function copyEmail() { triggerHaptic(HAPTICS.confirm); navigator.clipboard.writeText('thermalsprayassociation@gmail.com').then(() => showToast('Email copied: thermalsprayassociation@gmail.com')).catch(() => showToast('Email: thermalsprayassociation@gmail.com')); }
@@ -1914,9 +2949,10 @@ researchers: {
       techOverviewSchematic = createSpraySchematic('techOverviewCanvas', null, 'flame', false);
       techDetailSchematic = createSpraySchematic('techDetailCanvas', null, 'hvof', false);
       populateNightSky('researchStars'); populateNightSky('profileStars');
-      renderTechnologies(); renderPowderFilters(); renderMaterials();
+     renderTechnologies(); renderPowderFilters(); renderMaterials();
       renderWireFilters(); renderWires(); renderApplications();
       renderHomeFaqs(); renderFullFaqs(); renderHubFilters(); renderKnowledgeHub(); renderDirectory();
+      renderProcessGuns(); renderProcessFeedstocks();
     });
   </script>
 </body>
