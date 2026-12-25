@@ -4152,71 +4152,291 @@ researchers: {
       aboutGlobe = createInteractiveGlobe('aboutGlobeCanvas', 'globeTooltip');
       renderWorkshopsPage();
     });
-    /*SprayGPT*/
-       const SPRAYGPT_ENDPOINT = '/api/spraygpt'; // Replace with your Worker/server proxy URL
-    const spraygptHistory = [];
+      /* ========================================================================
+       SPRAYGPT — 100% SELF-CONTAINED INTERACTIVE SITE ASSISTANT (NO EXTERNAL API)
+       ======================================================================== */
+    let spraygptInitialized = false;
+
+    const SPRAYGPT_FLOW = {
+      root: {
+        reply: 'Welcome to TSGA! I am SprayGPT. Choose a topic below or type any question (e.g., "Flame Spray parameters", "WC-10Co-4Cr", "Cold Spray", "DJ 2700", "ITSS 2027").',
+        chips: [
+          { label: 'About TSGA', next: 'about' },
+          { label: 'Knowledge Hub', next: 'hub' },
+          { label: 'Powders & Wires', next: 'materials' },
+          { label: 'Process Guns', next: 'guns' },
+          { label: 'Global Directory', next: 'directory' },
+          { label: 'ITSS 2027 & Events', next: 'events' },
+          { label: 'Contact & Support', next: 'contact' }
+        ]
+      },
+      about: {
+        reply: 'Thermal Spray Global Association (TSGA) is an independent international platform connecting researchers, academicians, industry professionals, and manufacturers worldwide.',
+        action: { label: 'Open About Page →', run: () => navigate('about') },
+        chips: [
+          { label: 'Workshops & Events', next: 'events' },
+          { label: 'Main Menu', next: 'root' }
+        ]
+      },
+      hub: {
+        reply: 'Select a Knowledge Hub section below to jump straight to it:',
+        chips: [
+          { label: 'Flame Spray (LVOF) Params', query: 'flame spray lvof parameters' },
+          { label: 'Cold Spray (CGDS)', query: 'cold spray cgds' },
+          { label: 'Coating Materials', action: () => filterAndGo('Coating Materials') },
+          { label: 'Surface Prep (Grit Blast)', action: () => filterAndGo('Surface Preparation') },
+          { label: 'Testing Standards', action: () => filterAndGo('Testing Standards') },
+          { label: 'Main Menu', next: 'root' }
+        ]
+      },
+      materials: {
+        reply: 'Our library contains 54 Thermal Spray Powders, 34 Wires, and a Cored Wires guide. You can also type a material like "Inconel 625" or "WC-10Co-4Cr".',
+        chips: [
+          { label: 'Open Powders (54)', action: () => openMaterialsTab('powder') },
+          { label: 'Open Wires (34)', action: () => openMaterialsTab('wire') },
+          { label: 'Cored Wires Guide', action: () => openMaterialsTab('cored') },
+          { label: 'Main Menu', next: 'root' }
+        ]
+      },
+      guns: {
+        reply: 'Browse commercial spray guns (5P, 6P, DJ 2700, JP-5000, F4MB-XL, SmartArc, Kinetics 8000, etc.) and the process flowchart.',
+        action: { label: 'Open Process Flowchart & Guns →', run: () => navigate('thermal-spray-overview') },
+        chips: [
+          { label: 'HVOF Guns', query: 'dj 2700' },
+          { label: 'Main Menu', next: 'root' }
+        ]
+      },
+      directory: {
+        reply: 'Explore our Global Thermal Spray Directory by category:',
+        chips: [
+          { label: 'Researchers', action: () => openDirectory('researchers') },
+          { label: 'Industry', action: () => openDirectory('industry') },
+          { label: 'Students / Postdocs', action: () => openDirectory('students') },
+          { label: 'Equipment OEMs', action: () => openDirectory('equipment') },
+          { label: 'Coating Providers', action: () => openDirectory('providers') },
+          { label: 'Main Menu', next: 'root' }
+        ]
+      },
+      events: {
+        reply: 'ITSS 2027 (International Thermal Spray Symposium) — Online mode, from May 13th onwards. Registration is free; detailed schedule to be announced soon.',
+        action: { label: 'Open ITSS 2027 Details →', run: () => openEventModal('itss-2027') },
+        chips: [
+          { label: 'All Workshops & Events', action: () => navigate('workshops') },
+          { label: 'Register for Free', action: () => window.open('https://forms.gle/3kn8AbSSpZLP5utDA', '_blank', 'noopener') },
+          { label: 'Main Menu', next: 'root' }
+        ]
+      },
+      contact: {
+        reply: 'Reach TSGA at thermalsprayassociation@gmail.com or LinkedIn (linkedin.com/company/thermalsprayassociation).',
+        action: { label: 'Open Contact Form →', run: () => navigate('contact') },
+        chips: [
+          { label: 'Copy Email', action: () => copyEmail() },
+          { label: 'Main Menu', next: 'root' }
+        ]
+      }
+    };
 
     function toggleSprayGPT() {
+      triggerHaptic(HAPTICS.detent);
       const panel = document.getElementById('spraygptPanel');
       const btn = document.querySelector('.spraygpt-fab');
       const isOpen = panel.classList.toggle('open');
       if (btn) btn.setAttribute('aria-expanded', String(isOpen));
-      if (isOpen) document.getElementById('spraygptInput')?.focus();
+      if (isOpen) {
+        if (!spraygptInitialized) {
+          spraygptInitialized = true;
+          renderSprayGPTChips(SPRAYGPT_FLOW.root.chips);
+        }
+        document.getElementById('spraygptInput')?.focus();
+      }
     }
 
-    function buildSprayGPTContext(query) {
-      const q = query.toLowerCase();
-      const matchedFaqs = (typeof FAQS !== 'undefined' ? FAQS : [])
-        .filter(f => f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q))
-        .slice(0, 3);
-      const matchedTech = (typeof TECHNOLOGIES !== 'undefined' ? TECHNOLOGIES : [])
-        .filter(t => t.name.toLowerCase().includes(q) || t.short.toLowerCase().includes(q))
-        .map(t => ({ id: t.id, name: t.name, short: t.short }));
-      return {
-        site: 'Thermal Spray Global Association (thermalsprayglobal.com)',
-        featuredEvent: typeof TSGA_EVENTS_DATA !== 'undefined' ? TSGA_EVENTS_DATA.featured : null,
-        flameSprayParams: typeof PROCESS_PARAMETER_SHEETS !== 'undefined' ? PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'] : null,
-        matchedTech,
-        matchedFaqs
-      };
-    }
-
-    function appendSprayGPTMsg(role, text) {
+    function appendSprayGPTMsg(role, text, action = null) {
       const box = document.getElementById('spraygptMessages');
       if (!box) return;
       const div = document.createElement('div');
       div.className = `spraygpt-msg ${role}`;
       div.textContent = text;
+      if (action && typeof action.run === 'function') {
+        const aBtn = document.createElement('button');
+        aBtn.type = 'button';
+        aBtn.className = 'spraygpt-action-btn tactile';
+        aBtn.textContent = action.label;
+        aBtn.onclick = () => {
+          triggerHaptic(HAPTICS.select);
+          action.run();
+        };
+        div.appendChild(document.createElement('br'));
+        div.appendChild(aBtn);
+      }
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
     }
 
-    async function sendSprayGPT(e) {
+    function renderSprayGPTChips(chips = []) {
+      const box = document.getElementById('spraygptMessages');
+      if (!box) return;
+      box.querySelectorAll('.spraygpt-chips').forEach(el => el.remove());
+      if (!chips.length) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'spraygpt-chips';
+      chips.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'spraygpt-chip tactile';
+        b.textContent = c.label;
+        b.onclick = () => {
+          triggerHaptic(HAPTICS.detent);
+          appendSprayGPTMsg('user', c.label);
+          if (c.action) {
+            c.action();
+            appendSprayGPTMsg('bot', `Opened ${c.label}.`);
+            renderSprayGPTChips(SPRAYGPT_FLOW.root.chips);
+          } else if (c.query) {
+            respondSprayGPT(c.query);
+          } else if (c.next && SPRAYGPT_FLOW[c.next]) {
+            const node = SPRAYGPT_FLOW[c.next];
+            appendSprayGPTMsg('bot', node.reply, node.action || null);
+            renderSprayGPTChips(node.chips || SPRAYGPT_FLOW.root.chips);
+          }
+        };
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function respondSprayGPT(rawPrompt) {
+      const q = rawPrompt.toLowerCase().trim();
+
+      // 1. Flame Spray (LVOF) Process Parameters
+      if (q.includes('flame') && (q.includes('param') || q.includes('lvof') || q.includes('pressure') || q.includes('flow'))) {
+        const sheet = PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'];
+        const lines = sheet.rows.slice(0, 11).map(r => `${r.group} ${r.param}: ${r.standard}`).join(' | ');
+        appendSprayGPTMsg(
+          'bot',
+          `Flame Spray (LVOF) standard parameters: ${lines}. Powder Feed Rate: 20–25 gm/min (Volumetric).`,
+          { label: 'Open Parameter Sheet →', run: () => { activeParamProcess = 'Flame Spray (LVOF)'; filterAndGo('Process Parameters'); } }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.hub.chips);
+        return;
+      }
+
+      // 2. ITSS 2027 / Workshops / Events
+      if (q.includes('itss') || q.includes('symposium') || q.includes('workshop') || q.includes('event') || q.includes('register')) {
+        const ev = TSGA_EVENTS_DATA.featured;
+        appendSprayGPTMsg(
+          'bot',
+          `${ev.title} — ${ev.date}. ${ev.venue}. Free online registration is open.`,
+          { label: 'View ITSS 2027 →', run: () => openEventModal('itss-2027') }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.events.chips);
+        return;
+      }
+
+      // 3. Contact / Email / LinkedIn
+      if (q.includes('contact') || q.includes('email') || q.includes('linkedin') || q.includes('sponsor')) {
+        appendSprayGPTMsg(
+          'bot',
+          'Email: thermalsprayassociation@gmail.com | LinkedIn: www.linkedin.com/company/thermalsprayassociation',
+          { label: 'Open Contact Page →', run: () => navigate('contact') }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.contact.chips);
+        return;
+      }
+
+      // 4. Direct Technology match
+      const techHit = TECHNOLOGIES.find(t =>
+        q.includes(t.id) || t.name.toLowerCase().includes(q) || (q.includes('cold spray') && t.id === 'cold-spray') || (q.includes('plasma') && t.id === 'aps')
+      );
+      if (techHit) {
+        appendSprayGPTMsg(
+          'bot',
+          `${techHit.name}: ${techHit.short}`,
+          { label: `Open ${techHit.name} →`, run: () => openTechDetail(techHit.id) }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.hub.chips);
+        return;
+      }
+
+      // 5. Powder or Wire search
+      const powderHit = POWDERS.find(p => p.name.toLowerCase().includes(q) || q.includes(p.name.toLowerCase()));
+      if (powderHit) {
+        appendSprayGPTMsg(
+          'bot',
+          `Powder #${powderHit.no}: ${powderHit.name} (${powderHit.comp}). Processes: ${powderHit.procs.join(', ')}.`,
+          { label: 'Open Powder Card →', run: () => { openMaterialsTab('powder'); openMaterialModal(powderHit.no); } }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.materials.chips);
+        return;
+      }
+
+      const wireHit = WIRES.find(w => w.name.toLowerCase().includes(q) || w.metco.toLowerCase().includes(q));
+      if (wireHit) {
+        appendSprayGPTMsg(
+          'bot',
+          `Wire #${wireHit.no}: ${wireHit.name} (${wireHit.comp}). Equivalent: ${wireHit.metco}. Hardness: ${wireHit.hard}.`,
+          { label: 'Open Wire Card →', run: () => { openMaterialsTab('wire'); openWireModal(wireHit.no); } }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.materials.chips);
+        return;
+      }
+
+      // 6. Spray Gun lookup
+      const gunHit = PROCESS_GUNS.find(pg => pg.guns.some(g => g.toLowerCase().includes(q) || q.includes(g.toLowerCase().split(' ')[0])));
+      if (gunHit && q.length >= 2) {
+        const matchedGun = gunHit.guns.find(g => g.toLowerCase().includes(q)) || gunHit.guns.slice(0, 3).join(', ');
+        appendSprayGPTMsg(
+          'bot',
+          `${matchedGun} belongs to ${gunHit.process} (${gunHit.family}).`,
+          { label: 'View Gun Catalog →', run: () => { navigate('thermal-spray-overview'); setTimeout(() => scrollToGunCard(gunHit.id), 120); } }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.guns.chips);
+        return;
+      }
+
+      // 7. Keyword-scored FAQ match
+      const words = q.split(/\W+/).filter(w => w.length > 2);
+      let bestFaq = null, bestScore = 0;
+      FAQS.forEach(f => {
+        const hay = (f.q + ' ' + f.a).toLowerCase();
+        const score = words.reduce((acc, w) => acc + (hay.includes(w) ? 1 : 0), 0);
+        if (score > bestScore) { bestScore = score; bestFaq = f; }
+      });
+      if (bestFaq && bestScore > 0) {
+        appendSprayGPTMsg(
+          'bot',
+          `${bestFaq.q} — ${bestFaq.a}`,
+          { label: 'Browse All 25 FAQs →', run: () => navigate('faq') }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.root.chips);
+        return;
+      }
+
+      // 8. Fallback + local log
+      try {
+        const leads = JSON.parse(localStorage.getItem('tsga_spraygpt_leads') || '[]');
+        leads.push({ ts: new Date().toISOString(), prompt: rawPrompt });
+        localStorage.setItem('tsga_spraygpt_leads', JSON.stringify(leads.slice(-50)));
+      } catch (_) {}
+
+      appendSprayGPTMsg(
+        'bot',
+        'I did not find an exact match in the TSGA library. Try choosing a section below, or reach out via Contact for a specific technical inquiry.',
+        { label: 'Open Contact Form →', run: () => navigate('contact') }
+      );
+      renderSprayGPTChips(SPRAYGPT_FLOW.root.chips);
+    }
+
+    function sendSprayGPT(e) {
       e.preventDefault();
       const input = document.getElementById('spraygptInput');
       const prompt = (input?.value || '').trim();
       if (!prompt) return;
       input.value = '';
       appendSprayGPTMsg('user', prompt);
-      spraygptHistory.push({ role: 'user', content: prompt });
-
-      const context = buildSprayGPTContext(prompt);
-      try {
-        const res = await fetch(SPRAYGPT_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: spraygptHistory.slice(-8), context })
-        });
-        if (!res.ok) throw new Error('Endpoint unavailable');
-        const data = await res.json();
-        const reply = data.reply || 'No response returned.';
-        spraygptHistory.push({ role: 'assistant', content: reply });
-        appendSprayGPTMsg('bot', reply);
-      } catch (_) {
-        const fallback = context.matchedFaqs[0]?.a
-          || 'Connect SPRAYGPT_ENDPOINT to your server proxy for full AI answers. Meanwhile, browse Technologies, Knowledge Hub, or Workshops & Events from the top menu.';
-        appendSprayGPTMsg('bot', fallback);
-      }
+      respondSprayGPT(prompt);
+    }
     } 
   </script>
 </body>
