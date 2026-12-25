@@ -4424,17 +4424,113 @@ researchers: {
       box.scrollTop = box.scrollHeight;
     }
 
+        // 1. Conversational & Identity Rules
+    const SPRAYGPT_SMALLTALK = [
+      {
+        test: q => /\b(how are you|how r u|how's it going|how do you do)\b/.test(q),
+        reply: "I'm SprayGPT, running smoothly and ready to help! What would you like to explore in thermal spray today—processes, materials, parameters, or our global directory?"
+      },
+      {
+        test: q => /\b(who are you|what are you|your name|what is spraygpt|who made you|who built you)\b/.test(q),
+        reply: "I'm SprayGPT, the interactive assistant for the Thermal Spray Global Association (TSGA). I can look up processes, powders, wires, spray guns, Flame Spray parameters, directory members, FAQs, and ITSS 2027 details."
+      },
+      {
+        test: q => /\b(what can you do|help me|how to use|options|menu)\b/.test(q),
+        reply: "You can ask me things like:\n• \"Who is Harpreet Singh?\"\n• \"Compare HVOF and APS\"\n• \"Which process is best for ceramics?\"\n• \"Flame Spray parameters\"\n• \"WC-10Co-4Cr\" or \"DJ 2700\"\n• \"When is ITSS 2027?\""
+      },
+      {
+        test: q => /\b(thank you|thanks|thx|great|awesome|nice|good job)\b/.test(q),
+        reply: "You're welcome! Let me know if you need anything else from the TSGA platform."
+      },
+      {
+        test: q => /\b(bye|goodbye|see you|exit|quit)\b/.test(q),
+        reply: "Goodbye! Thanks for visiting Thermal Spray Global Association. Come back anytime you have a coating question."
+      }
+    ];
+
+    // 2. Simple Recommendation / Synonym Reasoning Rules
+    const SPRAYGPT_LOGIC_RULES = [
+      {
+        test: q => /(which|best|recommend|use).*(ceramic|oxide|al2o3|cr2o3|ysz|tbc|thermal barrier)/.test(q),
+        reply: 'For high-melting-point ceramics (Al₂O₃, Cr₂O₃, TiO₂, YSZ / TBCs), Atmospheric Plasma Spray (APS) is typically the best choice because plasma temperatures (>10,000 °C) can melt refractory oxides reliably.',
+        action: { label: 'Open APS Reference →', run: () => openTechDetail('aps') }
+      },
+      {
+        test: q => /(hard chrome|chrome replacement|dense carbide|wc-cocr|wc-10co)/.test(q),
+        reply: 'For hard-chrome replacement and dense wear-resistant carbides (WC-10Co-4Cr, Cr₃C₂-25NiCr), HVOF or HVOLF is usually selected for its high velocity, <1% porosity, and minimal carbide decarburization.',
+        action: { label: 'Open HVOF Reference →', run: () => openTechDetail('hvof') }
+      },
+      {
+        test: q => /(oxide[- ]?free|no melting|solid[- ]?state|heat sensitive|distort|pure copper|cold spray)/.test(q),
+        reply: 'To avoid oxidation, phase decomposition, or thermal distortion (e.g., pure Cu, Al, Ti, or aerospace repairs), Cold Spray (CGDS) is generally preferred because particles bond in the solid state via supersonic impact.',
+        action: { label: 'Open Cold Spray (CGDS) →', run: () => openTechDetail('cold-spray') }
+      },
+      {
+        test: q => /(bridge|marine|zinc|corrosion|high deposition|cheapest|pseudo[- ]?alloy|cored wire)/.test(q),
+        reply: 'For large-area corrosion protection (Zn, Al, Zn-15Al on bridges/marine structures) or high-deposition wire coatings, Twin-Wire Electric Arc Spray offers high thermal efficiency, low heat input, and cored-wire support.',
+        action: { label: 'Open Arc Spray Reference →', run: () => openTechDetail('arc') }
+      }
+    ];
+
+    function findMentionedTechs(q) {
+      const map = [
+        { id: 'hvof', aliases: ['hvof', 'oxy-fuel', 'oxyfuel'] },
+        { id: 'hvolf', aliases: ['hvolf', 'liquid fuel', 'kerosene'] },
+        { id: 'aps', aliases: ['aps', 'plasma'] },
+        { id: 'flame', aliases: ['flame', 'lvof'] },
+        { id: 'arc', aliases: ['arc spray', 'twin-wire', 'electric arc'] },
+        { id: 'cold-spray', aliases: ['cold spray', 'cgds', 'hpcs', 'lpcs'] }
+      ];
+      return map
+        .filter(m => m.aliases.some(a => q.includes(a)))
+        .map(m => TECHNOLOGIES.find(t => t.id === m.id))
+        .filter(Boolean);
+    }
+
     function respondSprayGPT(rawPrompt) {
       const q = rawPrompt.toLowerCase().trim();
 
-      // Greeting
-      if (/^(hi|hello|hey|good morning|good afternoon|good evening|hii+)\b/.test(q)) {
-        appendSprayGPTMsg('bot', 'Hello! Welcome to TSGA. How may I help you today? You can ask me about thermal spray processes, materials, Flame Spray parameters, directory members, or ITSS 2027.');
+      // A. Greetings
+      if (/^(hi|hello|hey|hii+|good morning|good afternoon|good evening)\b/.test(q)) {
+        appendSprayGPTMsg('bot', "Hi! I'm SprayGPT, your TSGA assistant. How may I help you today?");
         renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
         return;
       }
 
-      // Flame Spray (LVOF) Process Parameters
+      // B. Small talk & Identity
+      const st = SPRAYGPT_SMALLTALK.find(r => r.test(q));
+      if (st) {
+        appendSprayGPTMsg('bot', st.reply);
+        renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+        return;
+      }
+
+      // C. Comparison logic (e.g., "difference between hvof and aps" or "hvof vs cold spray")
+      if (/\b(vs|versus|compare|difference|differ|better than)\b/.test(q)) {
+        const mentioned = findMentionedTechs(q);
+        if (mentioned.length >= 2) {
+          const [a, b] = mentioned;
+          const aSpecs = Object.entries(a.specs).slice(0, 3).map(([k, v]) => `${k}: ${v}`).join(', ');
+          const bSpecs = Object.entries(b.specs).slice(0, 3).map(([k, v]) => `${k}: ${v}`).join(', ');
+          appendSprayGPTMsg(
+            'bot',
+            `${a.name} vs ${b.name}:\n• ${a.name}: ${aSpecs}. ${a.short}\n• ${b.name}: ${bSpecs}. ${b.short}`,
+            { label: `Open ${a.id.toUpperCase()} Details →`, run: () => openTechDetail(a.id) }
+          );
+          renderSprayGPTChips(SPRAYGPT_FLOW.tech.chips);
+          return;
+        }
+      }
+
+      // D. Application / Process Recommendation Logic
+      const logicHit = SPRAYGPT_LOGIC_RULES.find(r => r.test(q));
+      if (logicHit) {
+        appendSprayGPTMsg('bot', logicHit.reply, logicHit.action);
+        renderSprayGPTChips(SPRAYGPT_FLOW.tech.chips);
+        return;
+      }
+
+      // E. Flame Spray (LVOF) Process Parameters
       if (q.includes('flame') && (q.includes('param') || q.includes('lvof') || q.includes('pressure') || q.includes('flow') || q.includes('sheet'))) {
         const sheet = PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'];
         const summary = sheet.rows.map(r => `${r.group} – ${r.param}: ${r.standard}`).join(' | ');
@@ -4447,7 +4543,7 @@ researchers: {
         return;
       }
 
-      // ITSS 2027 / Workshops / Events
+      // F. ITSS 2027 / Workshops / Events
       if (q.includes('itss') || q.includes('symposium') || q.includes('workshop') || q.includes('event') || q.includes('register')) {
         const ev = TSGA_EVENTS_DATA.featured;
         appendSprayGPTMsg(
@@ -4459,7 +4555,7 @@ researchers: {
         return;
       }
 
-      // Contact / Founder / Sponsor
+      // G. Contact / Founder / Sponsor
       if (q.includes('contact') || q.includes('email') || q.includes('founder') || q.includes('linkedin') || q.includes('sponsor')) {
         appendSprayGPTMsg(
           'bot',
@@ -4470,7 +4566,7 @@ researchers: {
         return;
       }
 
-      // Directory search (handles "who is harpreet singh", "tell me about...", etc.)
+      // H. Directory search (handles "who is harpreet singh", "tell me about...", etc.)
       const stopWords = new Set(['who', 'is', 'are', 'was', 'the', 'what', 'where', 'tell', 'me', 'about', 'from', 'in', 'of', 'at', 'prof', 'dr', 'mr', 'ms', 'pls', 'please']);
       const dirTokens = q.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w));
       if (dirTokens.length > 0) {
@@ -4480,10 +4576,7 @@ researchers: {
             const hay = `${m.name} ${m.role} ${m.org} ${m.country}`.toLowerCase();
             const score = dirTokens.reduce((acc, w) => acc + (hay.includes(w) ? 1 : 0), 0);
             if (score > bestScore) {
-              bestScore = score;
-              bestMember = m;
-              bestKey = key;
-              bestCat = cat;
+              bestScore = score; bestMember = m; bestKey = key; bestCat = cat;
             }
           }
         }
@@ -4498,8 +4591,21 @@ researchers: {
         }
       }
 
-      // Powder / Wire search
-      const powderHit = POWDERS.find(p => p.name.toLowerCase().includes(q) || q.includes(p.name.toLowerCase()));
+      // I. Direct Technology match
+      const techHits = findMentionedTechs(q);
+      if (techHits.length === 1) {
+        const techHit = techHits[0];
+        appendSprayGPTMsg(
+          'bot',
+          `${techHit.name}: ${techHit.short}`,
+          { label: `Open ${techHit.name} →`, run: () => openTechDetail(techHit.id) }
+        );
+        renderSprayGPTChips(SPRAYGPT_FLOW.tech.chips);
+        return;
+      }
+
+      // J. Powder / Wire search
+      const powderHit = POWDERS.find(p => q.includes(p.name.toLowerCase()) || p.name.toLowerCase().includes(q));
       if (powderHit) {
         appendSprayGPTMsg(
           'bot',
@@ -4510,7 +4616,7 @@ researchers: {
         return;
       }
 
-      const wireHit = WIRES.find(w => w.name.toLowerCase().includes(q) || w.metco.toLowerCase().includes(q));
+      const wireHit = WIRES.find(w => q.includes(w.name.toLowerCase()) || w.name.toLowerCase().includes(q) || q.includes(w.metco.toLowerCase()));
       if (wireHit) {
         appendSprayGPTMsg(
           'bot',
@@ -4521,7 +4627,7 @@ researchers: {
         return;
       }
 
-      // Spray Gun lookup
+      // K. Spray Gun lookup
       const gunHit = PROCESS_GUNS.find(pg => pg.guns.some(g => g.toLowerCase().includes(q)));
       if (gunHit && q.length >= 2) {
         const matchedGun = gunHit.guns.find(g => g.toLowerCase().includes(q));
@@ -4534,7 +4640,7 @@ researchers: {
         return;
       }
 
-      // Surface Preparation / Grit Blasting
+      // L. Surface Preparation / Grit Blasting
       if (q.includes('grit') || q.includes('blast') || q.includes('surface prep')) {
         appendSprayGPTMsg(
           'bot',
@@ -4545,8 +4651,8 @@ researchers: {
         return;
       }
 
-      // FAQ keyword match
-      const words = q.split(/\W+/).filter(w => w.length > 2);
+      // M. FAQ keyword match
+      const words = q.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !stopWords.has(w));
       let bestFaq = null, bestScore = 0;
       FAQS.forEach(f => {
         const hay = (f.q + ' ' + f.a).toLowerCase();
@@ -4563,7 +4669,7 @@ researchers: {
         return;
       }
 
-      // Unknown question fallback
+      // N. Unknown question fallback
       try {
         const leads = JSON.parse(localStorage.getItem('tsga_spraygpt_leads') || '[]');
         leads.push({ ts: new Date().toISOString(), prompt: rawPrompt });
