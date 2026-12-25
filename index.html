@@ -1208,6 +1208,27 @@
       .spraygpt-fab { right: 1rem; bottom: 1rem; padding: 0.75rem 1.05rem; }
       .spraygpt-panel { right: 1rem; left: 1rem; bottom: 4.75rem; width: auto; height: min(520px, calc(100dvh - 6rem)); }
     }
+        /* SprayGPT UX Polish: Staggered Reveal, Meta, Actions & Motion Guard */
+    .spraygpt-msg { white-space: pre-line; }
+    .spraygpt-meta {
+      margin-top: 0.45rem; padding-top: 0.38rem;
+      border-top: 1px dashed var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem;
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted);
+    }
+    .spraygpt-mini-actions { display: inline-flex; gap: 0.3rem; }
+    .spraygpt-mini-btn {
+      padding: 0.18rem 0.45rem; border-radius: 4px; font-size: 0.66rem;
+      background: var(--slate-100); color: var(--text-primary); border: 1px solid var(--border);
+      cursor: pointer; transition: var(--transition);
+    }
+    .spraygpt-mini-btn:hover, .spraygpt-mini-btn.active {
+      background: var(--steel-blue); color: #FFFFFF; border-color: var(--steel-blue);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spraygpt-plume-canvas { display: none !important; }
+      .spraygpt-panel, .spraygpt-msg, .spraygpt-fab { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
