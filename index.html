@@ -1175,12 +1175,13 @@
       100% { left: 130%; }
     }
     .spraygpt-head > * { position: relative; z-index: 2; }
-        #sgBannerCanvas {
+          #sgBannerCanvas {
       position: absolute !important;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: default;
       z-index: 1 !important;
     }
         #sgFalloutCanvas {
@@ -4903,19 +4904,11 @@ researchers: {
       appendSprayGPTMsg('user', prompt);
       showTypingAndReply(() => respondSprayGPT(prompt));
     }
-              /* ========================================================================
-       SPRAYGPT BANNER ANIMATION v3 — Calibrated Pace, Pre-Gun Beat & Fallout
-       17.5s loop:
-         0.0–3.4s : Measured patrol walk (left → right)
-         3.4–5.0s : Peeks from right wall, smiles & blinks
-         5.0–5.8s : Ducks behind right wall
-         5.8–7.3s : NEW pre-gun beat — steps out checking wrist/status LED & nods
-         7.3–8.2s : Holsters check, raises thermal spray gun
-        8.2–11.8s : Sprays plume; coating builds over "SprayGPT" + dropout falls into chat
-        11.8–13.0s: Coating cracks & shatters into rotating shards
-        13.0–15.3s: Gun sputters/smokes; bot tilts head, "?" & shakes gun
-        15.3–17.0s: Tosses gun & jogs away (slower, realistic pace) with dust
-        17.0–17.5s: Pause, then loops
+                  /* ========================================================================
+       SPRAYGPT BANNER ANIMATION v4 — Slow Walk, No Coating, Hover/Click Flee
+       - Walks slowly left → right, peeks & smiles, checks wrist, draws spray gun
+       - Sprays live particles + fallout into chat with NO coating buildup
+       - Pointer hover near robot OR click: stops spraying, tosses gun, flees
        ======================================================================== */
     (function initSprayGPTBannerAnim() {
       const headCanvas = document.getElementById('sgBannerCanvas');
@@ -4927,14 +4920,23 @@ researchers: {
       const hCtx = headCanvas.getContext('2d');
       const fCtx = falloutCanvas.getContext('2d');
 
-      const LOOP = 17.5;
-      let start = performance.now();
+      const WALK_LOOP = 16.0;
+      const startTime = performance.now();
+      let lastNow = startTime;
+
       let particles = [];
       let fallout = [];
-      let shards = [];
       let dust = [];
       let gunThrow = null;
-      let lastT = 0;
+
+      // Interactive flee state: 'normal' | 'fleeing' | 'gone'
+      let mode = 'normal';
+      let fleeTimer = 0;
+      let robotX = -24;
+      let robotFacing = 1;
+      let walkPhase = 0;
+      let botBounds = { x: -999, y: -999, r: 28 };
+      let pointer = { x: -999, y: -999, active: false };
 
       const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
       const easeInOut = t => {
@@ -4957,6 +4959,50 @@ researchers: {
           fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
       }
+
+      function triggerFlee() {
+        if (mode === 'fleeing') return;
+        const hRect = headCanvas.parentElement.getBoundingClientRect();
+        const floorY = hRect.height - 3;
+        mode = 'fleeing';
+        fleeTimer = 0;
+        // Toss the gun in the opposite direction of escape
+        const escapeDir = robotX > hRect.width * 0.55 ? -1 : 1;
+        gunThrow = {
+          x: robotX + escapeDir * 14,
+          y: floorY - 20,
+          vx: -escapeDir * 3.1,
+          vy: -3.6,
+          rot: 0,
+          vRot: -escapeDir * 0.26
+        };
+        robotFacing = escapeDir;
+        triggerHaptic?.(HAPTICS?.detent);
+      }
+
+      function checkProximity(clientX, clientY, isClick = false) {
+        const rect = headCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        pointer.x = x;
+        pointer.y = y;
+        pointer.active = true;
+
+        const dist = Math.hypot(x - botBounds.x, y - botBounds.y);
+        const hitRadius = isClick ? botBounds.r + 14 : botBounds.r + 8;
+        headCanvas.style.cursor = dist <= botBounds.r + 12 ? 'pointer' : 'default';
+
+        if (mode === 'normal' && dist <= hitRadius) {
+          triggerFlee();
+        }
+      }
+
+      headCanvas.addEventListener('pointermove', e => checkProximity(e.clientX, e.clientY, false), { passive: true });
+      headCanvas.addEventListener('pointerdown', e => checkProximity(e.clientX, e.clientY, true));
+      headCanvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        headCanvas.style.cursor = 'default';
+      });
 
       function drawSprayGun(ctx, gx, gy, angle, firing, recoil = 0) {
         ctx.save();
@@ -5014,9 +5060,8 @@ researchers: {
       function drawRobot(ctx, x, y, opts = {}) {
         const {
           facing = 1, walk = 0, smile = false, peek = false,
-          hasGun = false, prepCheck = false, gunAngle = 0, firing = false, recoil = 0,
-          panic = false, inspect = false, blink = false, headTilt = 0,
-          showQuestion = false
+          hasGun = false, prepCheck = false, gunAngle = 0, firing = false,
+          recoil = 0, panic = false, blink = false, headTilt = 0
         } = opts;
 
         ctx.save();
@@ -5033,20 +5078,20 @@ researchers: {
 
         const isWalking = walk !== 0;
         const bob = !peek && isWalking
-          ? Math.abs(Math.sin(walk)) * -1.8
-          : Math.sin(performance.now() * 0.0035) * -0.5;
+          ? Math.abs(Math.sin(walk)) * -1.4
+          : Math.sin(performance.now() * 0.003) * -0.45;
         ctx.translate(0, bob);
 
         if (!peek) {
           const hipY = -9;
-          const stride = isWalking ? Math.sin(walk) * 4.6 : 0;
-          const liftL = isWalking ? Math.max(0, Math.cos(walk)) * -2.0 : 0;
-          const liftR = isWalking ? Math.max(0, -Math.cos(walk)) * -2.0 : 0;
+          const stride = isWalking ? Math.sin(walk) * 3.8 : 0;
+          const liftL = isWalking ? Math.max(0, Math.cos(walk)) * -1.6 : 0;
+          const liftR = isWalking ? Math.max(0, -Math.cos(walk)) * -1.6 : 0;
 
           function drawLeg(ox, swing, lift, color) {
             const footX = ox + swing;
             const footY = lift;
-            const kneeX = ox + swing * 0.5 + 1.3;
+            const kneeX = ox + swing * 0.5 + 1.1;
             const kneeY = hipY * 0.5 + lift * 0.4;
             ctx.strokeStyle = color;
             ctx.lineWidth = 2.6;
@@ -5085,13 +5130,11 @@ researchers: {
           ctx.fill();
           ctx.stroke();
 
-          // Shoulder pauldron accent
           ctx.fillStyle = '#475569';
           ctx.beginPath();
           ctx.roundRect(2.5, -24.5, 6.2, 5.5, 2);
           ctx.fill();
 
-          // Copper chest core
           ctx.fillStyle = panic ? '#EF4444' : '#B85220';
           ctx.beginPath();
           ctx.roundRect(-3.8, -17.5, 7.6, 4.4, 1.2);
@@ -5101,26 +5144,20 @@ researchers: {
           ctx.arc(0, -15.3, 1.25, 0, Math.PI * 2);
           ctx.fill();
 
-          // Articulated arm
           ctx.strokeStyle = '#CBD5E1';
           ctx.lineWidth = 2.4;
           ctx.lineCap = 'round';
           ctx.beginPath();
           if (hasGun) {
             ctx.moveTo(5, -20);
-            ctx.lineTo(10, inspect ? -21 : -18);
-            ctx.lineTo(14 - recoil * 0.6, inspect ? -23 : -18.5);
+            ctx.lineTo(10, -18);
+            ctx.lineTo(14 - recoil * 0.6, -18.5);
           } else if (prepCheck) {
-            // Checking wrist/diagnostic pad before drawing gun
-            ctx.moveTo(5, -20);
-            ctx.lineTo(11, -17);
-            ctx.lineTo(9, -23);
+            ctx.moveTo(5, -20); ctx.lineTo(11, -17); ctx.lineTo(9, -23);
           } else if (panic) {
             ctx.moveTo(5, -20); ctx.lineTo(10, -27); ctx.lineTo(12, -33);
           } else {
-            ctx.moveTo(5, -20);
-            ctx.lineTo(6.5 - stride * 0.4, -14);
-            ctx.lineTo(8 - stride * 0.65, -9);
+            ctx.moveTo(5, -20); ctx.lineTo(6.5 - stride * 0.35, -14); ctx.lineTo(8 - stride * 0.6, -9);
           }
           ctx.stroke();
 
@@ -5138,11 +5175,10 @@ researchers: {
           ctx.stroke();
 
           if (hasGun) {
-            drawSprayGun(ctx, 14, inspect ? -23 : -18.5, gunAngle, firing, recoil);
+            drawSprayGun(ctx, 14, -18.5, gunAngle, firing, recoil);
           }
         }
 
-        // Head & visor
         const headY = peek ? -12 : -36;
         ctx.save();
         ctx.translate(0, headY + 7);
@@ -5194,24 +5230,20 @@ researchers: {
           ctx.arc(0, headY + 7.2, 2.9, 0.12 * Math.PI, 0.88 * Math.PI);
         } else if (panic) {
           ctx.ellipse(0, headY + 8.6, 2.0, 1.8, 0, 0, Math.PI * 2);
-        } else if (inspect || prepCheck) {
+        } else if (prepCheck) {
           ctx.moveTo(-2.3, headY + 8.5); ctx.lineTo(2.3, headY + 8.5);
         } else {
           ctx.moveTo(-2, headY + 8.4); ctx.lineTo(2, headY + 8.4);
         }
         ctx.stroke();
         ctx.restore();
-
-        if (showQuestion) {
-          ctx.scale(facing, 1);
-          ctx.fillStyle = '#FDBA74';
-          ctx.font = '700 11px "IBM Plex Mono", monospace';
-          ctx.fillText('?', -3, headY - 11 + Math.sin(performance.now() * 0.008) * 1.4);
-        }
         ctx.restore();
       }
 
       function frame(now) {
+        const dt = Math.min(0.05, (now - lastNow) / 1000);
+        lastNow = now;
+
         const hRect = headCanvas.parentElement.getBoundingClientRect();
         const pRect = panel.getBoundingClientRect();
         if (hRect.width > 0 && hRect.height > 0 && pRect.width > 0 && pRect.height > 0) {
@@ -5226,162 +5258,130 @@ researchers: {
           hCtx.clearRect(0, 0, W, H);
           fCtx.clearRect(0, 0, pRect.width, pRect.height);
 
-          const t = ((now - start) / 1000) % LOOP;
-          if (t < lastT) {
-            particles = [];
-            fallout = [];
-            shards = [];
-            dust = [];
-            gunThrow = null;
-          }
-          lastT = t;
+          const t = ((now - startTime) / 1000) % WALK_LOOP;
+          const blink = (t > 2.2 && t < 2.35) || (t > 5.4 && t < 5.55);
 
-          const blink = (t > 1.7 && t < 1.85) || (t > 4.2 && t < 4.35) || (t > 14.1 && t < 14.25);
+          let firing = false;
+          let drawOpts = { facing: 1, walk: 0, blink };
 
-          // 1. Coating layer over "SprayGPT"
-          const coverX = 12, coverY = 8, coverW = 198, coverH = H - 15;
-          if (t >= 8.2 && t < 11.8) {
-            const p = easeOut((t - 8.2) / 3.6);
-            const curW = coverW * p;
-            const coatGrad = hCtx.createLinearGradient(coverX, coverY, coverX, coverY + coverH);
-            coatGrad.addColorStop(0, `rgba(214, 108, 48, ${(0.35 + p * 0.62).toFixed(2)})`);
-            coatGrad.addColorStop(0.5, `rgba(184, 82, 32, ${(0.40 + p * 0.58).toFixed(2)})`);
-            coatGrad.addColorStop(1, `rgba(124, 48, 16, ${(0.42 + p * 0.56).toFixed(2)})`);
-            hCtx.fillStyle = coatGrad;
-            hCtx.strokeStyle = `rgba(253, 186, 116, ${(p * 0.88).toFixed(2)})`;
-            hCtx.lineWidth = 1.4;
-            hCtx.beginPath();
-            hCtx.roundRect(coverX, coverY, curW, coverH, 5);
-            hCtx.fill();
-            hCtx.stroke();
-          } else if (t >= 11.8 && t < 12.35) {
-            hCtx.fillStyle = 'rgba(184, 82, 32, 0.96)';
-            hCtx.beginPath();
-            hCtx.roundRect(coverX, coverY, coverW, coverH, 5);
-            hCtx.fill();
-            hCtx.strokeStyle = '#0B1220';
-            hCtx.lineWidth = 2.1;
-            hCtx.beginPath();
-            hCtx.moveTo(coverX + 38, coverY); ctx.lineTo(coverX + 60, coverY + 22); ctx.lineTo(coverX + 44, coverY + coverH);
-            hCtx.moveTo(coverX + 106, coverY); ctx.lineTo(coverX + 92, coverY + 19); ctx.lineTo(coverX + 128, coverY + coverH);
-            hCtx.stroke();
-          }
-
-          if (t >= 12.35 && t < 12.5 && shards.length === 0) {
-            for (let i = 0; i < 24; i++) {
-              shards.push({
-                x: coverX + Math.random() * coverW,
-                y: coverY + Math.random() * coverH,
-                vx: (Math.random() - 0.5) * 4.6,
-                vy: -2.2 - Math.random() * 2.5,
-                rot: Math.random() * Math.PI,
-                vRot: (Math.random() - 0.5) * 0.24,
-                s: 5 + Math.random() * 10,
-                a: 1
-              });
+          if (mode === 'fleeing') {
+            fleeTimer += dt;
+            walkPhase += dt * 13;
+            robotX += robotFacing * dt * 88; // Controlled jog away (not a blur)
+            drawOpts = { facing: robotFacing, walk: walkPhase, panic: true, headTilt: -0.1 };
+            if (Math.random() < 0.35) {
+              dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * (0.7 + Math.random()), vy: -0.35 - Math.random() * 0.5, r: 2 + Math.random() * 2, a: 0.35 });
             }
-          }
+            if (robotX < -45 || robotX > W + 45 || fleeTimer > 4.5) {
+              mode = 'gone';
+              fleeTimer = 0;
+            }
+          } else if (mode === 'gone') {
+            fleeTimer += dt;
+            botBounds = { x: -999, y: -999, r: 28 };
+            if (fleeTimer > 3.2) {
+              // Reset cleanly back into patrol
+              mode = 'normal';
+              gunThrow = null;
+              robotX = -24;
+              robotFacing = 1;
+            }
+          } else {
+            // Normal slow patrol → peek → prep → spray (NO coating buildup)
+            if (t < 5.6) {
+              robotFacing = 1;
+              robotX = -24 + easeInOut(t / 5.6) * (W + 48);
+              walkPhase = t * 6.5;
+              drawOpts = { facing: 1, walk: walkPhase, blink };
+            } else if (t < 7.4) {
+              robotFacing = -1;
+              const k = easeOut((t - 5.6) / 0.8);
+              robotX = W + 12 - k * 21;
+              drawOpts = { facing: -1, peek: true, smile: true, blink };
+            } else if (t < 8.3) {
+              robotFacing = -1;
+              const k = easeInOut((t - 7.4) / 0.9);
+              robotX = W - 9 + k * 26;
+              drawOpts = { facing: -1, peek: true, smile: true };
+            } else if (t < 10.4) {
+              robotFacing = -1;
+              const k = easeOut(Math.min(1, (t - 8.3) / 0.9));
+              robotX = W + 20 - k * 74;
+              drawOpts = { facing: -1, walk: t < 9.2 ? t * 6.5 : 0, prepCheck: t >= 9.2, headTilt: t >= 9.2 ? -0.08 : 0 };
+            } else {
+              robotFacing = -1;
+              robotX = W - 54;
+              firing = true;
+              const recoil = Math.sin(t * 30) * 1.0;
+              drawOpts = { facing: -1, hasGun: true, firing: true, recoil, smile: true };
 
-          // 2. Robot beats
-          if (t < 3.4) {
-            const x = -22 + easeInOut(t / 3.4) * (W + 44);
-            drawRobot(hCtx, x, floorY, { facing: 1, walk: t * 9.5, blink });
-          } else if (t < 5.0) {
-            const k = easeOut((t - 3.4) / 0.65);
-            drawRobot(hCtx, W + 12 - k * 21, floorY - 12, { facing: -1, peek: true, smile: true, blink });
-          } else if (t < 5.8) {
-            const k = easeInOut((t - 5.0) / 0.8);
-            drawRobot(hCtx, W - 9 + k * 26, floorY - 12, { facing: -1, peek: true, smile: true });
-          } else if (t < 7.3) {
-            // Pre-gun beat: steps in & checks wrist diagnostics
-            const k = easeOut(Math.min(1, (t - 5.8) / 0.65));
-            const x = W + 20 - k * 74;
-            drawRobot(hCtx, x, floorY, { facing: -1, walk: t < 6.45 ? t * 9 : 0, prepCheck: t >= 6.45, headTilt: t >= 6.45 ? -0.08 : 0 });
-          } else if (t < 8.2) {
-            const k = easeOut((t - 7.3) / 0.9);
-            drawRobot(hCtx, W - 54, floorY, { facing: -1, hasGun: true, gunAngle: (1 - k) * 0.45 });
-          } else if (t < 11.8) {
-            const x = W - 54;
-            const recoil = Math.sin(t * 34) * 1.1;
-            drawRobot(hCtx, x, floorY, { facing: -1, hasGun: true, firing: true, recoil, smile: true });
+              const gx = robotX - 29;
+              const gy = floorY - 18.5;
+              for (let i = 0; i < 3; i++) {
+                particles.push({
+                  x: gx,
+                  y: gy + (Math.random() - 0.5) * 4,
+                  vx: -(3.6 + Math.random() * 2.2),
+                  vy: (Math.random() - 0.5) * 1.3,
+                  r: 1.0 + Math.random() * 1.5,
+                  a: 0.9,
+                  hot: Math.random() < 0.45
+                });
+              }
 
-            const gx = x - 29, gy = floorY - 18.5;
-            for (let i = 0; i < 4; i++) {
-              const speed = 4.2 + Math.random() * 2.5;
-              particles.push({
-                x: gx, y: gy + (Math.random() - 0.5) * 4,
-                vx: -speed, vy: (Math.random() - 0.5) * 1.4,
-                r: 1.1 + Math.random() * 1.6, a: 0.95, hot: Math.random() < 0.5
-              });
+              // Fallout drops right after nozzle into message box
+              if (Math.random() < 0.65) {
+                const fallX = (pRect.width - 82) + (Math.random() - 0.5) * 14;
+                fallout.push({
+                  x: fallX,
+                  y: H - 2,
+                  vx: (Math.random() - 0.5) * 0.55,
+                  vy: 1.4 + Math.random() * 1.6,
+                  r: 1.0 + Math.random() * 1.4,
+                  a: 0.82,
+                  hot: Math.random() < 0.35
+                });
+              }
             }
-
-            // Nozzle fallout particles dropping down into the message box
-            if (Math.random() < 0.72) {
-              const fallX = (pRect.width - 78) + (Math.random() - 0.5) * 16;
-              fallout.push({
-                x: fallX,
-                y: H - 2,
-                vx: (Math.random() - 0.5) * 0.6,
-                vy: 1.6 + Math.random() * 1.9,
-                r: 1.1 + Math.random() * 1.6,
-                a: 0.85,
-                hot: Math.random() < 0.35
-              });
-            }
-          } else if (t < 13.0) {
-            drawRobot(hCtx, W - 54, floorY, { facing: -1, hasGun: true, panic: t >= 12.35, headTilt: t >= 12.35 ? -0.14 : 0 });
-          } else if (t < 15.3) {
-            const shake = Math.sin(t * 18) * 0.2;
-            drawRobot(hCtx, W - 54, floorY, { facing: -1, hasGun: true, inspect: true, gunAngle: shake, headTilt: 0.16, showQuestion: true, blink });
-            if (Math.random() < 0.16) {
-              particles.push({ x: W - 80, y: floorY - 23, vx: -0.35 + (Math.random() - 0.5) * 0.3, vy: -1.1 - Math.random() * 0.5, r: 2.2 + Math.random() * 2, a: 0.48, smoke: true });
-            }
-          } else if (t < 17.0) {
-            if (!gunThrow) gunThrow = { x: W - 72, y: floorY - 22, vx: -2.4, vy: -3.6, rot: 0 };
-            const k = easeInOut((t - 15.3) / 1.7);
-            const x = (W - 54) + k * 92; // Slower jog/escape pace
-            drawRobot(hCtx, x, floorY, { facing: 1, walk: t * 15, panic: true });
-            if (Math.random() < 0.32) {
-              dust.push({ x: x - 6, y: floorY - 2, vx: -0.9 - Math.random(), vy: -0.4 - Math.random() * 0.7, r: 1.9 + Math.random() * 2.1, a: 0.38 });
-            }
+            botBounds = { x: robotX, y: floorY - 18, r: 30 };
           }
 
+          if (mode !== 'gone') {
+            drawRobot(hCtx, robotX, floorY, drawOpts);
+          }
+
+          // Thrown gun arc
           if (gunThrow) {
-            gunThrow.x += gunThrow.vx; gunThrow.y += gunThrow.vy; gunThrow.vy += 0.22; gunThrow.rot -= 0.22;
+            gunThrow.x += gunThrow.vx;
+            gunThrow.y += gunThrow.vy;
+            gunThrow.vy += 0.22;
+            gunThrow.rot += gunThrow.vRot;
             drawSprayGun(hCtx, gunThrow.x, gunThrow.y, gunThrow.rot, false, 0);
+            if (gunThrow.y > H + 24 || gunThrow.x < -30 || gunThrow.x > W + 30) gunThrow = null;
           }
 
+          // Spray particles
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
-            p.x += p.vx; p.y += p.vy; p.a -= p.smoke ? 0.014 : 0.032;
-            if (p.smoke) p.r += 0.05;
+            p.x += p.vx; p.y += p.vy; p.a -= 0.034;
             if (p.a <= 0 || p.x < 0) { particles.splice(i, 1); continue; }
-            hCtx.fillStyle = p.smoke ? `rgba(203,213,225,${p.a.toFixed(2)})` : p.hot ? `rgba(253,186,116,${p.a.toFixed(2)})` : `rgba(184,82,32,${p.a.toFixed(2)})`;
+            hCtx.fillStyle = p.hot ? `rgba(253,186,116,${p.a.toFixed(2)})` : `rgba(184,82,32,${p.a.toFixed(2)})`;
             hCtx.beginPath(); hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); hCtx.fill();
           }
 
+          // Dust puffs
           for (let i = dust.length - 1; i >= 0; i--) {
             const d = dust[i];
-            d.x += d.vx; d.y += d.vy; d.r += 0.07; d.a -= 0.02;
+            d.x += d.vx; d.y += d.vy; d.r += 0.06; d.a -= 0.02;
             if (d.a <= 0) { dust.splice(i, 1); continue; }
             hCtx.fillStyle = `rgba(203,213,225,${d.a.toFixed(2)})`;
             hCtx.beginPath(); hCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); hCtx.fill();
           }
 
-          for (let i = shards.length - 1; i >= 0; i--) {
-            const s = shards[i];
-            s.x += s.vx; s.y += s.vy; s.vy += 0.22; s.rot += s.vRot; s.a -= 0.017;
-            if (s.a <= 0 || s.y > H + 12) { shards.splice(i, 1); continue; }
-            hCtx.save(); hCtx.translate(s.x, s.y); hCtx.rotate(s.rot);
-            hCtx.fillStyle = `rgba(184,82,32,${s.a.toFixed(2)})`;
-            hCtx.fillRect(-s.s * 0.5, -s.s * 0.3, s.s, s.s * 0.6);
-            hCtx.restore();
-          }
-
-          // Fallout particles inside the message box
+          // Fallout into message box
           for (let i = fallout.length - 1; i >= 0; i--) {
             const f = fallout[i];
-            f.x += f.vx; f.y += f.vy; f.vy += 0.06; f.a -= 0.012;
+            f.x += f.vx; f.y += f.vy; f.vy += 0.05; f.a -= 0.013;
             if (f.a <= 0 || f.y > pRect.height - 56) { fallout.splice(i, 1); continue; }
             fCtx.fillStyle = f.hot ? `rgba(253,186,116,${f.a.toFixed(2)})` : `rgba(184,82,32,${f.a.toFixed(2)})`;
             fCtx.beginPath(); fCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); fCtx.fill();
