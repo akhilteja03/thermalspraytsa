@@ -4830,7 +4830,34 @@ researchers: {
         renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
         return;
       }
+      // H. Directory search (moved after Tech & FAQ so generic terms don't hijack answers)
+      const dirStopWords = new Set(['who', 'is', 'are', 'was', 'the', 'what', 'where', 'tell', 'me', 'about', 'from', 'in', 'of', 'at', 'prof', 'dr', 'mr', 'ms', 'pls', 'please', 'spray', 'thermal', 'coating', 'coatings']);
+      const dirTokens = q.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !dirStopWords.has(w));
+      const isPersonQuery = /\b(who|prof|dr|mr|ms|university|iit|nit|institute|company|ltd|pvt|inc|lab|member|author)\b/.test(q);
 
+      if (dirTokens.length > 0 && (isPersonQuery || !/\b(what|how|why|define|process|parameter|parameters)\b/.test(q))) {
+        let bestMember = null, bestKey = null, bestCat = null, bestScore = 0;
+        for (const [key, cat] of Object.entries(DIRECTORY_DATA)) {
+          for (const m of cat.members) {
+            const nameHay = m.name.toLowerCase();
+            const fullHay = `${m.name} ${m.role} ${m.org} ${m.country}`.toLowerCase();
+            const nameHits = dirTokens.filter(w => nameHay.includes(w)).length;
+            const score = dirTokens.reduce((acc, w) => acc + (fullHay.includes(w) ? 1 : 0), 0);
+            if (nameHits > 0 && score > bestScore) {
+              bestScore = score; bestMember = m; bestKey = key; bestCat = cat;
+            }
+          }
+        }
+        if (bestMember && bestScore >= 1) {
+          appendSprayGPTMsg(
+            'bot',
+            `${bestMember.name} — ${bestMember.role}, ${bestMember.org} (${bestMember.country}) [listed under ${bestCat.title}].`,
+            { label: `Open ${bestCat.title} →`, run: () => openDirectory(bestKey) }
+          );
+          renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+          return;
+        }
+      }
       // N. Unknown question fallback
       try {
         const leads = JSON.parse(localStorage.getItem('tsga_spraygpt_leads') || '[]');
