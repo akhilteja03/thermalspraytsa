@@ -4846,15 +4846,58 @@ researchers: {
       renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
     }
 
-    function sendSprayGPT(e) {
-      e.preventDefault();
-      const input = document.getElementById('spraygptInput');
-      const prompt = (input?.value || '').trim();
-      if (!prompt) return;
-      input.value = '';
-      appendSprayGPTMsg('user', prompt);
-      showTypingAndReply(() => respondSprayGPT(prompt));
-    }
+     async function respondSprayGPTAdvanced(rawPrompt) {
+   const q = rawPrompt.toLowerCase().trim();
+
+   const conv = tryUnitConversion(q);
+   if (conv) {
+     appendSprayGPTMsg('bot', conv, null, 'Unit Converter');
+     renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+     return;
+   }
+
+   const blankCheck = checkBlankSheetQuery(q);
+   if (blankCheck) {
+     appendSprayGPTMsg('bot', blankCheck.text, blankCheck.action, 'Process Sheets Status');
+     renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+     return;
+   }
+
+   if (SPRAYGPT_CONFIG.hybridEnabled) {
+     const chunks = retrieveGroundedChunks(q);
+     try {
+       const res = await fetch(SPRAYGPT_CONFIG.endpoint, {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+           query: rawPrompt,
+           history: spraygptSession.history.slice(-SPRAYGPT_CONFIG.maxHistory),
+           chunks
+         })
+       });
+       if (res.ok) {
+         const data = await res.json();
+         if (data?.reply) {
+           appendSprayGPTMsg('bot', data.reply, { label: 'Contact TSGA →', run: () => navigate('contact') }, data.source || 'Hybrid RAG');
+           renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+           return;
+         }
+       }
+     } catch (_) {}
+   }
+
+   respondSprayGPT(rawPrompt);
+ }
+
+ function sendSprayGPT(e) {
+   e.preventDefault();
+   const input = document.getElementById('spraygptInput');
+   const prompt = (input?.value || '').trim();
+   if (!prompt) return;
+   input.value = '';
+   appendSprayGPTMsg('user', prompt);
+   showTypingAndReply(() => respondSprayGPTAdvanced(prompt));
+ }
   </script>
 </body>
 </html>
