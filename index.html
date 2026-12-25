@@ -4585,6 +4585,113 @@ researchers: {
       appendSprayGPTMsg('user', prompt);
       showTypingAndReply(() => respondSprayGPTAdvanced(prompt));
     }
+    function renderSprayGPTChips(chips) {
+  const box = document.getElementById('spraygptMessages');
+  if (!box || !Array.isArray(chips) || !chips.length) return;
+
+  box.querySelectorAll('.spraygpt-chips').forEach(el => el.remove());
+
+  const wrap = document.createElement('div');
+  wrap.className = 'spraygpt-chips';
+
+  chips.forEach(chip => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'spraygpt-chip tactile';
+    btn.textContent = chip.label;
+    btn.onclick = () => {
+      triggerHaptic(HAPTICS.select);
+      if (typeof chip.action === 'function') {
+        chip.action();
+        return;
+      }
+      if (chip.query) {
+        appendSprayGPTMsg('user', chip.query);
+        showTypingAndReply(() => respondSprayGPTAdvanced(chip.query));
+        return;
+      }
+      if (chip.next === 'root') {
+        greetSprayGPT();
+        return;
+      }
+      const node = SPRAYGPT_FLOW[chip.next];
+      if (node) {
+        appendSprayGPTMsg('user', chip.label);
+        appendSprayGPTMsg('bot', node.reply, node.action || null, 'TSGA Flow');
+        renderSprayGPTChips(node.chips || SPRAYGPT_MENU_CHIPS);
+      }
+    };
+    wrap.appendChild(btn);
+  });
+
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTypingAndReply(fn) {
+  const box = document.getElementById('spraygptMessages');
+  if (!box) {
+    Promise.resolve().then(fn);
+    return;
+  }
+
+  const typing = document.createElement('div');
+  typing.className = 'spraygpt-typing';
+  typing.setAttribute('aria-label', 'SprayGPT is typing');
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  box.appendChild(typing);
+  box.scrollTop = box.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    Promise.resolve().then(fn);
+  }, 320);
+}
+
+function respondSprayGPT(rawPrompt) {
+  const q = rawPrompt.toLowerCase().trim();
+
+  // 1. Check flow shortcuts first
+  for (const [key, node] of Object.entries(SPRAYGPT_FLOW)) {
+    if (q === key || q.includes(key)) {
+      appendSprayGPTMsg('bot', node.reply, node.action || null, 'TSGA Flow');
+      renderSprayGPTChips(node.chips || SPRAYGPT_MENU_CHIPS);
+      return;
+    }
+  }
+
+  // 2. Flame spray parameters shortcut
+  if (q.includes('flame spray') || q.includes('lvof') || q.includes('parameter')) {
+    const sheet = PROCESS_PARAMETER_SHEETS?.['Flame Spray (LVOF)'];
+    const summary = sheet
+      ? 'Flame Spray (LVOF): Acetylene (3GF, 1.0–1.2 Kg/cm², 20–25 NLPM), O2 (3GF, 2–3 Kg/cm², 40–50 NLPM), N2 carrier (4–6 bar, 10–15 SCFH), powder feed 20–25 g/min.'
+      : 'Check Knowledge Hub → Process Parameters for Flame Spray (LVOF).';
+    appendSprayGPTMsg('bot', summary, {
+      label: 'Open Process Parameters →',
+      run: () => { activeParamProcess = 'Flame Spray (LVOF)'; filterAndGo('Process Parameters'); }
+    }, 'TSGA Process Sheet');
+    renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+    return;
+  }
+
+  // 3. Local KB retrieval fallback
+  const hits = retrieveGroundedChunks(q);
+  if (hits.length) {
+    const reply = hits.slice(0, 2).map(h => `• [${h.source}] ${h.text}`).join('\n');
+    appendSprayGPTMsg('bot', reply, null, 'TSGA Local KB');
+    renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+    return;
+  }
+
+  // 4. Default fallback
+  appendSprayGPTMsg(
+    'bot',
+    `I couldn't find a direct match for "${rawPrompt}" in the local TSGA knowledge base. Try a topic below or contact thermalsprayassociation@gmail.com.`,
+    { label: 'Contact TSGA →', run: () => navigate('contact') },
+    'TSGA Fallback'
+  );
+  renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+}
   </script>
 </body>
 </html>
