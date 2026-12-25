@@ -1183,6 +1183,14 @@
       pointer-events: none;
       z-index: 1 !important;
     }
+        #sgFalloutCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
     .spraygpt-head small { display: block; font-family: var(--font-mono); color: #FDBA74; font-size: 0.67rem; }
     .spraygpt-messages {
       padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem;
@@ -4895,28 +4903,34 @@ researchers: {
       appendSprayGPTMsg('user', prompt);
       showTypingAndReply(() => respondSprayGPT(prompt));
     }
-            /* ========================================================================
-       SPRAYGPT BANNER ANIMATION v2 — Realistic Articulated TSGA Bot
-       14.5s loop:
-         0.0–2.8s : Articulated metallic bot walks left → right (bob, shadow, knees)
-         2.8–4.2s : Peeks visor & glowing eyes from right wall, smiles & blinks
-         4.2–5.0s : Ducks back behind right wall
-         5.0–5.9s : Steps out carrying a detailed thermal spray gun
-         5.9–9.0s : Sprays supersonic plume; textured coating builds over "SprayGPT"
-         9.0–10.1s: Coating cracks under stress & shatters into rotating shards
-        10.1–12.3s: Gun sputters/smokes; bot tilts head, shows "?", shakes gun
-        12.3–14.0s: Tosses spinning gun behind & sprints off right wall with dust
-        14.0–14.5s: Brief pause, then loops
+              /* ========================================================================
+       SPRAYGPT BANNER ANIMATION v3 — Calibrated Pace, Pre-Gun Beat & Fallout
+       17.5s loop:
+         0.0–3.4s : Measured patrol walk (left → right)
+         3.4–5.0s : Peeks from right wall, smiles & blinks
+         5.0–5.8s : Ducks behind right wall
+         5.8–7.3s : NEW pre-gun beat — steps out checking wrist/status LED & nods
+         7.3–8.2s : Holsters check, raises thermal spray gun
+        8.2–11.8s : Sprays plume; coating builds over "SprayGPT" + dropout falls into chat
+        11.8–13.0s: Coating cracks & shatters into rotating shards
+        13.0–15.3s: Gun sputters/smokes; bot tilts head, "?" & shakes gun
+        15.3–17.0s: Tosses gun & jogs away (slower, realistic pace) with dust
+        17.0–17.5s: Pause, then loops
        ======================================================================== */
     (function initSprayGPTBannerAnim() {
-      const canvas = document.getElementById('sgBannerCanvas');
-      if (!canvas) return;
+      const headCanvas = document.getElementById('sgBannerCanvas');
+      const panel = document.getElementById('spraygptPanel');
+      const falloutCanvas = document.getElementById('sgFalloutCanvas');
+      if (!headCanvas || !panel || !falloutCanvas) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const ctx = canvas.getContext('2d');
 
-      const LOOP = 14.5;
+      const hCtx = headCanvas.getContext('2d');
+      const fCtx = falloutCanvas.getContext('2d');
+
+      const LOOP = 17.5;
       let start = performance.now();
       let particles = [];
+      let fallout = [];
       let shards = [];
       let dust = [];
       let gunThrow = null;
@@ -4928,35 +4942,39 @@ researchers: {
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       };
 
-      function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
+      function resizeCanvases() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const hRect = headCanvas.parentElement.getBoundingClientRect();
+        if (hRect.width > 0 && hRect.height > 0) {
+          headCanvas.width = hRect.width * dpr;
+          headCanvas.height = hRect.height * dpr;
+          hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        const pRect = panel.getBoundingClientRect();
+        if (pRect.width > 0 && pRect.height > 0) {
+          falloutCanvas.width = pRect.width * dpr;
+          falloutCanvas.height = pRect.height * dpr;
+          fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
       }
 
-      function drawSprayGun(gx, gy, angle, firing, recoil = 0) {
+      function drawSprayGun(ctx, gx, gy, angle, firing, recoil = 0) {
         ctx.save();
         ctx.translate(gx - recoil, gy);
         ctx.rotate(angle);
 
-        // Flexible gas hose trailing down
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(-2, 4);
         ctx.quadraticCurveTo(-8, 12, -14, 9);
         ctx.stroke();
 
-        // Grip
         ctx.fillStyle = '#334155';
         ctx.beginPath();
         ctx.roundRect(-2, 1, 4.5, 7, 1.2);
         ctx.fill();
 
-        // Brushed steel gun body
         const bodyGrad = ctx.createLinearGradient(0, -4, 0, 3);
         bodyGrad.addColorStop(0, '#E2E8F0');
         bodyGrad.addColorStop(0.5, '#64748B');
@@ -4966,33 +4984,24 @@ researchers: {
         ctx.roundRect(-3, -3.5, 13, 6, 1.5);
         ctx.fill();
 
-        // Mini powder hopper on top
         ctx.fillStyle = '#94A3B8';
         ctx.beginPath();
-        ctx.moveTo(1, -3.5);
-        ctx.lineTo(-1, -8);
-        ctx.lineTo(5, -8);
-        ctx.lineTo(3, -3.5);
+        ctx.moveTo(1, -3.5); ctx.lineTo(-1, -8); ctx.lineTo(5, -8); ctx.lineTo(3, -3.5);
         ctx.closePath();
         ctx.fill();
         ctx.fillStyle = '#B85220';
         ctx.fillRect(-1, -8.8, 6, 1.4);
 
-        // Copper nozzle cone
         ctx.fillStyle = '#B85220';
         ctx.beginPath();
-        ctx.moveTo(10, -2.6);
-        ctx.lineTo(15, -1.5);
-        ctx.lineTo(15, 1.5);
-        ctx.lineTo(10, 2.6);
+        ctx.moveTo(10, -2.6); ctx.lineTo(15, -1.5); ctx.lineTo(15, 1.5); ctx.lineTo(10, 2.6);
         ctx.closePath();
         ctx.fill();
 
-        // Muzzle glow & supersonic shock cone
         if (firing) {
           const glow = ctx.createRadialGradient(16, 0, 0.5, 16, 0, 12);
           glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-          glow.addColorStop(0.4, 'rgba(253, 186, 116, 0.75)');
+          glow.addColorStop(0.4, 'rgba(253, 186, 116, 0.72)');
           glow.addColorStop(1, 'rgba(184, 82, 32, 0)');
           ctx.fillStyle = glow;
           ctx.beginPath();
@@ -5002,10 +5011,10 @@ researchers: {
         ctx.restore();
       }
 
-      function drawRobot(x, y, opts = {}) {
+      function drawRobot(ctx, x, y, opts = {}) {
         const {
           facing = 1, walk = 0, smile = false, peek = false,
-          hasGun = false, gunAngle = 0, firing = false, recoil = 0,
+          hasGun = false, prepCheck = false, gunAngle = 0, firing = false, recoil = 0,
           panic = false, inspect = false, blink = false, headTilt = 0,
           showQuestion = false
         } = opts;
@@ -5013,50 +5022,45 @@ researchers: {
         ctx.save();
         ctx.translate(x, y);
 
-        // Ground contact shadow
         if (!peek) {
-          const shadowW = panic ? 13 : 11;
-          ctx.fillStyle = 'rgba(2, 6, 23, 0.55)';
+          ctx.fillStyle = 'rgba(2, 6, 23, 0.52)';
           ctx.beginPath();
-          ctx.ellipse(0, 1, shadowW, 2.6, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 1, 11, 2.5, 0, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.scale(facing, 1);
 
         const isWalking = walk !== 0;
-        const bob = !peek && isWalking ? Math.abs(Math.sin(walk)) * -2.1 : Math.sin(performance.now() * 0.004) * -0.6;
+        const bob = !peek && isWalking
+          ? Math.abs(Math.sin(walk)) * -1.8
+          : Math.sin(performance.now() * 0.0035) * -0.5;
         ctx.translate(0, bob);
 
         if (!peek) {
-          // Articulated legs with knee joints & boots
           const hipY = -9;
-          const stride = isWalking ? Math.sin(walk) * 5.2 : 0;
-          const liftL = isWalking ? Math.max(0, Math.cos(walk)) * -2.4 : 0;
-          const liftR = isWalking ? Math.max(0, -Math.cos(walk)) * -2.4 : 0;
+          const stride = isWalking ? Math.sin(walk) * 4.6 : 0;
+          const liftL = isWalking ? Math.max(0, Math.cos(walk)) * -2.0 : 0;
+          const liftR = isWalking ? Math.max(0, -Math.cos(walk)) * -2.0 : 0;
 
           function drawLeg(ox, swing, lift, color) {
             const footX = ox + swing;
-            const footY = 0 + lift;
-            const kneeX = ox + swing * 0.5 + 1.5;
+            const footY = lift;
+            const kneeX = ox + swing * 0.5 + 1.3;
             const kneeY = hipY * 0.5 + lift * 0.4;
             ctx.strokeStyle = color;
             ctx.lineWidth = 2.6;
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
             ctx.beginPath();
-            ctx.moveTo(ox, hipY);
-            ctx.lineTo(kneeX, kneeY);
-            ctx.lineTo(footX, footY);
+            ctx.moveTo(ox, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(footX, footY);
             ctx.stroke();
 
-            // Joint rivet
             ctx.fillStyle = '#0F172A';
             ctx.beginPath();
             ctx.arc(kneeX, kneeY, 1.3, 0, Math.PI * 2);
             ctx.fill();
 
-            // Boot
             ctx.fillStyle = '#1E293B';
             ctx.strokeStyle = '#94A3B8';
             ctx.lineWidth = 0.8;
@@ -5066,39 +5070,38 @@ researchers: {
             ctx.stroke();
           }
 
-          drawLeg(-2.5, -stride, liftR, '#94A3B8'); // back leg
-          drawLeg(2.5, stride, liftL, '#E2E8F0');   // front leg
+          drawLeg(-2.5, -stride, liftR, '#94A3B8');
+          drawLeg(2.5, stride, liftL, '#E2E8F0');
 
-          // Metallic torso with subtle bevel
           const torsoGrad = ctx.createLinearGradient(-8, -24, 8, -8);
-          torsoGrad.addColorStop(0, '#334E6F');
-          torsoGrad.addColorStop(0.45, '#1B4B7A');
+          torsoGrad.addColorStop(0, '#3B5B82');
+          torsoGrad.addColorStop(0.5, '#1B4B7A');
           torsoGrad.addColorStop(1, '#0F172A');
           ctx.fillStyle = torsoGrad;
           ctx.strokeStyle = '#93C5FD';
           ctx.lineWidth = 1.1;
           ctx.beginPath();
-          ctx.roundRect(-7.5, -24, 15, 16, 4);
+          ctx.roundRect(-7.8, -24, 15.6, 16, 4.2);
           ctx.fill();
           ctx.stroke();
 
-          // Chest specular highlight
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+          // Shoulder pauldron accent
+          ctx.fillStyle = '#475569';
           ctx.beginPath();
-          ctx.roundRect(-6, -22.5, 12, 3.2, 1.5);
+          ctx.roundRect(2.5, -24.5, 6.2, 5.5, 2);
           ctx.fill();
 
-          // Glowing copper core indicator
+          // Copper chest core
           ctx.fillStyle = panic ? '#EF4444' : '#B85220';
           ctx.beginPath();
           ctx.roundRect(-3.8, -17.5, 7.6, 4.4, 1.2);
           ctx.fill();
-          ctx.fillStyle = panic ? '#FCA5A5' : '#FDBA74';
+          ctx.fillStyle = panic ? '#FCA5A5' : '#4ADE80';
           ctx.beginPath();
-          ctx.arc(0, -15.3, 1.2, 0, Math.PI * 2);
+          ctx.arc(0, -15.3, 1.25, 0, Math.PI * 2);
           ctx.fill();
 
-          // Front articulated arm
+          // Articulated arm
           ctx.strokeStyle = '#CBD5E1';
           ctx.lineWidth = 2.4;
           ctx.lineCap = 'round';
@@ -5107,18 +5110,25 @@ researchers: {
             ctx.moveTo(5, -20);
             ctx.lineTo(10, inspect ? -21 : -18);
             ctx.lineTo(14 - recoil * 0.6, inspect ? -23 : -18.5);
-          } else if (panic) {
+          } else if (prepCheck) {
+            // Checking wrist/diagnostic pad before drawing gun
             ctx.moveTo(5, -20);
-            ctx.lineTo(10, -27);
-            ctx.lineTo(12, -33);
+            ctx.lineTo(11, -17);
+            ctx.lineTo(9, -23);
+          } else if (panic) {
+            ctx.moveTo(5, -20); ctx.lineTo(10, -27); ctx.lineTo(12, -33);
           } else {
             ctx.moveTo(5, -20);
-            ctx.lineTo(6.5 - stride * 0.45, -14);
-            ctx.lineTo(8 - stride * 0.7, -9);
+            ctx.lineTo(6.5 - stride * 0.4, -14);
+            ctx.lineTo(8 - stride * 0.65, -9);
           }
           ctx.stroke();
 
-          // Shoulder joint
+          if (prepCheck) {
+            ctx.fillStyle = '#38BDF8';
+            ctx.fillRect(7.5, -25, 4, 2.5);
+          }
+
           ctx.fillStyle = '#0F172A';
           ctx.strokeStyle = '#7DD3FC';
           ctx.lineWidth = 0.9;
@@ -5128,30 +5138,27 @@ researchers: {
           ctx.stroke();
 
           if (hasGun) {
-            drawSprayGun(14, inspect ? -23 : -18.5, gunAngle, firing, recoil);
+            drawSprayGun(ctx, 14, inspect ? -23 : -18.5, gunAngle, firing, recoil);
           }
         }
 
-        // Head with visor & tilt
+        // Head & visor
         const headY = peek ? -12 : -36;
         ctx.save();
         ctx.translate(0, headY + 7);
         ctx.rotate(headTilt);
         ctx.translate(0, -(headY + 7));
 
-        // Antenna
         ctx.strokeStyle = '#93C5FD';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(0, headY);
-        ctx.lineTo(0, headY - 4.5);
+        ctx.moveTo(0, headY); ctx.lineTo(0, headY - 4.5);
         ctx.stroke();
         ctx.fillStyle = panic ? '#F87171' : '#FDBA74';
         ctx.beginPath();
         ctx.arc(0, headY - 5.5, panic ? 2.2 : 1.7, 0, Math.PI * 2);
         ctx.fill();
 
-        // Rounded helmet
         const headGrad = ctx.createLinearGradient(-9, headY, 9, headY + 13);
         headGrad.addColorStop(0, '#1E293B');
         headGrad.addColorStop(0.5, '#0F172A');
@@ -5164,13 +5171,11 @@ researchers: {
         ctx.fill();
         ctx.stroke();
 
-        // Dark glass visor
         ctx.fillStyle = '#071324';
         ctx.beginPath();
         ctx.roundRect(-6.8, headY + 2.4, 13.6, 8.2, 2.5);
         ctx.fill();
 
-        // Glowing LED eyes (supports blinking)
         ctx.fillStyle = panic ? '#FCA5A5' : '#38BDF8';
         if (blink && !panic) {
           ctx.fillRect(-4.6, headY + 5.2, 3.2, 1.0);
@@ -5178,11 +5183,10 @@ researchers: {
         } else {
           ctx.beginPath();
           ctx.arc(-3.2, headY + 5.3, panic ? 1.8 : 1.35, 0, Math.PI * 2);
-          ctx.arc(3.2, headY + 5.3, panic ? 1.8 : 1.35, 0, Math.PI * 2);
+          ctx.arc(3.2,  headY + 5.3, panic ? 1.8 : 1.35, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // Expressive LED mouth
         ctx.strokeStyle = panic ? '#FCA5A5' : '#FDBA74';
         ctx.lineWidth = 1.1;
         ctx.beginPath();
@@ -5190,229 +5194,204 @@ researchers: {
           ctx.arc(0, headY + 7.2, 2.9, 0.12 * Math.PI, 0.88 * Math.PI);
         } else if (panic) {
           ctx.ellipse(0, headY + 8.6, 2.0, 1.8, 0, 0, Math.PI * 2);
-        } else if (inspect) {
-          ctx.moveTo(-2.5, headY + 8.6);
-          ctx.lineTo(2.5, headY + 8.6);
+        } else if (inspect || prepCheck) {
+          ctx.moveTo(-2.3, headY + 8.5); ctx.lineTo(2.3, headY + 8.5);
         } else {
-          ctx.moveTo(-2, headY + 8.4);
-          ctx.lineTo(2, headY + 8.4);
+          ctx.moveTo(-2, headY + 8.4); ctx.lineTo(2, headY + 8.4);
         }
         ctx.stroke();
-
         ctx.restore();
 
-        // Confused "?" badge when gun breaks
         if (showQuestion) {
           ctx.scale(facing, 1);
           ctx.fillStyle = '#FDBA74';
           ctx.font = '700 11px "IBM Plex Mono", monospace';
-          ctx.fillText('?', -3, headY - 11 + Math.sin(performance.now() * 0.01) * 1.5);
+          ctx.fillText('?', -3, headY - 11 + Math.sin(performance.now() * 0.008) * 1.4);
         }
-
         ctx.restore();
       }
 
       function frame(now) {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
+        const hRect = headCanvas.parentElement.getBoundingClientRect();
+        const pRect = panel.getBoundingClientRect();
+        if (hRect.width > 0 && hRect.height > 0 && pRect.width > 0 && pRect.height > 0) {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          if (Math.abs(rect.width - (canvas.width / dpr)) > 2) resize();
+          if (Math.abs(hRect.width - (headCanvas.width / dpr)) > 2 || Math.abs(pRect.height - (falloutCanvas.height / dpr)) > 2) {
+            resizeCanvases();
+          }
 
-          const W = rect.width;
-          const H = rect.height;
+          const W = hRect.width;
+          const H = hRect.height;
           const floorY = H - 3;
-          ctx.clearRect(0, 0, W, H);
+          hCtx.clearRect(0, 0, W, H);
+          fCtx.clearRect(0, 0, pRect.width, pRect.height);
 
           const t = ((now - start) / 1000) % LOOP;
           if (t < lastT) {
             particles = [];
+            fallout = [];
             shards = [];
             dust = [];
             gunThrow = null;
           }
           lastT = t;
 
-          const blink = (t > 1.3 && t < 1.44) || (t > 3.5 && t < 3.64) || (t > 11.2 && t < 11.34);
+          const blink = (t > 1.7 && t < 1.85) || (t > 4.2 && t < 4.35) || (t > 14.1 && t < 14.25);
 
-          // 1. Textured metallic coating layer covering "SprayGPT"
+          // 1. Coating layer over "SprayGPT"
           const coverX = 12, coverY = 8, coverW = 198, coverH = H - 15;
-          if (t >= 5.9 && t < 9.0) {
-            const p = easeOut((t - 5.9) / 3.1);
+          if (t >= 8.2 && t < 11.8) {
+            const p = easeOut((t - 8.2) / 3.6);
             const curW = coverW * p;
-            const coatGrad = ctx.createLinearGradient(coverX, coverY, coverX, coverY + coverH);
+            const coatGrad = hCtx.createLinearGradient(coverX, coverY, coverX, coverY + coverH);
             coatGrad.addColorStop(0, `rgba(214, 108, 48, ${(0.35 + p * 0.62).toFixed(2)})`);
             coatGrad.addColorStop(0.5, `rgba(184, 82, 32, ${(0.40 + p * 0.58).toFixed(2)})`);
             coatGrad.addColorStop(1, `rgba(124, 48, 16, ${(0.42 + p * 0.56).toFixed(2)})`);
-            ctx.fillStyle = coatGrad;
-            ctx.strokeStyle = `rgba(253, 186, 116, ${(p * 0.88).toFixed(2)})`;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.roundRect(coverX, coverY, curW, coverH, 5);
-            ctx.fill();
-            ctx.stroke();
-
-            // Subtle lamellar splat texture lines
-            ctx.strokeStyle = `rgba(255, 237, 213, ${(p * 0.18).toFixed(2)})`;
-            ctx.lineWidth = 1;
-            for (let sy = coverY + 8; sy < coverY + coverH - 4; sy += 9) {
-              ctx.beginPath();
-              ctx.moveTo(coverX + 4, sy);
-              ctx.lineTo(Math.max(coverX + 4, coverX + curW - 6), sy);
-              ctx.stroke();
-            }
-          } else if (t >= 9.0 && t < 9.5) {
-            // Stress cracks right before shattering
-            ctx.fillStyle = 'rgba(184, 82, 32, 0.96)';
-            ctx.strokeStyle = 'rgba(253, 186, 116, 0.85)';
-            ctx.lineWidth = 1.3;
-            ctx.beginPath();
-            ctx.roundRect(coverX, coverY, coverW, coverH, 5);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.strokeStyle = '#0B1220';
-            ctx.lineWidth = 2.1;
-            ctx.beginPath();
-            ctx.moveTo(coverX + 38, coverY); ctx.lineTo(coverX + 60, coverY + 22); ctx.lineTo(coverX + 44, coverY + coverH);
-            ctx.moveTo(coverX + 106, coverY); ctx.lineTo(coverX + 92, coverY + 19); ctx.lineTo(coverX + 128, coverY + coverH);
-            ctx.moveTo(coverX + 158, coverY); ctx.lineTo(coverX + 146, coverY + 26); ctx.lineTo(coverX + 168, coverY + coverH);
-            ctx.stroke();
+            hCtx.fillStyle = coatGrad;
+            hCtx.strokeStyle = `rgba(253, 186, 116, ${(p * 0.88).toFixed(2)})`;
+            hCtx.lineWidth = 1.4;
+            hCtx.beginPath();
+            hCtx.roundRect(coverX, coverY, curW, coverH, 5);
+            hCtx.fill();
+            hCtx.stroke();
+          } else if (t >= 11.8 && t < 12.35) {
+            hCtx.fillStyle = 'rgba(184, 82, 32, 0.96)';
+            hCtx.beginPath();
+            hCtx.roundRect(coverX, coverY, coverW, coverH, 5);
+            hCtx.fill();
+            hCtx.strokeStyle = '#0B1220';
+            hCtx.lineWidth = 2.1;
+            hCtx.beginPath();
+            hCtx.moveTo(coverX + 38, coverY); ctx.lineTo(coverX + 60, coverY + 22); ctx.lineTo(coverX + 44, coverY + coverH);
+            hCtx.moveTo(coverX + 106, coverY); ctx.lineTo(coverX + 92, coverY + 19); ctx.lineTo(coverX + 128, coverY + coverH);
+            hCtx.stroke();
           }
 
-          // Spawn rotating metallic shards on break
-          if (t >= 9.5 && t < 9.65 && shards.length === 0) {
+          if (t >= 12.35 && t < 12.5 && shards.length === 0) {
             for (let i = 0; i < 24; i++) {
               shards.push({
                 x: coverX + Math.random() * coverW,
                 y: coverY + Math.random() * coverH,
-                vx: (Math.random() - 0.5) * 5.2,
-                vy: -2.4 - Math.random() * 2.8,
+                vx: (Math.random() - 0.5) * 4.6,
+                vy: -2.2 - Math.random() * 2.5,
                 rot: Math.random() * Math.PI,
-                vRot: (Math.random() - 0.5) * 0.28,
+                vRot: (Math.random() - 0.5) * 0.24,
                 s: 5 + Math.random() * 10,
                 a: 1
               });
             }
           }
 
-          // 2. Robot timeline
-          if (t < 2.8) {
-            const p = easeInOut(t / 2.8);
-            const x = -22 + p * (W + 44);
-            drawRobot(x, floorY, { facing: 1, walk: t * 13, blink });
-          } else if (t < 4.2) {
-            const k = easeOut((t - 2.8) / 0.55);
-            const x = W + 12 - k * 21;
-            drawRobot(x, floorY - 12, { facing: -1, peek: true, smile: true, blink });
+          // 2. Robot beats
+          if (t < 3.4) {
+            const x = -22 + easeInOut(t / 3.4) * (W + 44);
+            drawRobot(hCtx, x, floorY, { facing: 1, walk: t * 9.5, blink });
           } else if (t < 5.0) {
-            const k = easeInOut((t - 4.2) / 0.8);
-            const x = W - 9 + k * 26;
-            drawRobot(x, floorY - 12, { facing: -1, peek: true, smile: true });
-          } else if (t < 5.9) {
-            const k = easeOut((t - 5.0) / 0.9);
+            const k = easeOut((t - 3.4) / 0.65);
+            drawRobot(hCtx, W + 12 - k * 21, floorY - 12, { facing: -1, peek: true, smile: true, blink });
+          } else if (t < 5.8) {
+            const k = easeInOut((t - 5.0) / 0.8);
+            drawRobot(hCtx, W - 9 + k * 26, floorY - 12, { facing: -1, peek: true, smile: true });
+          } else if (t < 7.3) {
+            // Pre-gun beat: steps in & checks wrist diagnostics
+            const k = easeOut(Math.min(1, (t - 5.8) / 0.65));
             const x = W + 20 - k * 74;
-            drawRobot(x, floorY, { facing: -1, walk: t * 12, hasGun: true });
-          } else if (t < 9.0) {
+            drawRobot(hCtx, x, floorY, { facing: -1, walk: t < 6.45 ? t * 9 : 0, prepCheck: t >= 6.45, headTilt: t >= 6.45 ? -0.08 : 0 });
+          } else if (t < 8.2) {
+            const k = easeOut((t - 7.3) / 0.9);
+            drawRobot(hCtx, W - 54, floorY, { facing: -1, hasGun: true, gunAngle: (1 - k) * 0.45 });
+          } else if (t < 11.8) {
             const x = W - 54;
-            const recoil = Math.sin(t * 40) * 1.4;
-            drawRobot(x, floorY, { facing: -1, hasGun: true, firing: true, recoil, smile: true });
+            const recoil = Math.sin(t * 34) * 1.1;
+            drawRobot(hCtx, x, floorY, { facing: -1, hasGun: true, firing: true, recoil, smile: true });
 
-            // Emit glowing supersonic spray stream
             const gx = x - 29, gy = floorY - 18.5;
-            for (let i = 0; i < 5; i++) {
-              const speed = 4.6 + Math.random() * 3.0;
+            for (let i = 0; i < 4; i++) {
+              const speed = 4.2 + Math.random() * 2.5;
               particles.push({
                 x: gx, y: gy + (Math.random() - 0.5) * 4,
-                vx: -speed,
-                vy: (Math.random() - 0.5) * 1.6,
-                r: 1.1 + Math.random() * 1.8,
-                a: 0.95,
-                hot: Math.random() < 0.52
+                vx: -speed, vy: (Math.random() - 0.5) * 1.4,
+                r: 1.1 + Math.random() * 1.6, a: 0.95, hot: Math.random() < 0.5
               });
             }
-          } else if (t < 10.1) {
-            drawRobot(W - 54, floorY, { facing: -1, hasGun: true, panic: t >= 9.5, headTilt: t >= 9.5 ? -0.14 : 0 });
-          } else if (t < 12.3) {
-            const shake = Math.sin(t * 22) * 0.24;
-            drawRobot(W - 54, floorY, {
-              facing: -1, hasGun: true, inspect: true, gunAngle: shake,
-              headTilt: 0.16, showQuestion: true, blink
-            });
-            if (Math.random() < 0.18) {
-              particles.push({
-                x: W - 80, y: floorY - 23,
-                vx: -0.4 + (Math.random() - 0.5) * 0.4,
-                vy: -1.2 - Math.random() * 0.6,
-                r: 2.2 + Math.random() * 2.2,
-                a: 0.5, smoke: true
-              });
-            }
-          } else if (t < 14.0) {
-            if (!gunThrow) gunThrow = { x: W - 72, y: floorY - 22, vx: -2.9, vy: -4.1, rot: 0 };
-            const k = easeInOut((t - 12.3) / 1.7);
-            const x = (W - 54) + k * 96;
-            drawRobot(x, floorY, { facing: 1, walk: t * 25, panic: true });
 
-            if (Math.random() < 0.45) {
-              dust.push({ x: x - 6, y: floorY - 2, vx: -1.2 - Math.random() * 1.4, vy: -0.5 - Math.random(), r: 2 + Math.random() * 2.4, a: 0.42 });
+            // Nozzle fallout particles dropping down into the message box
+            if (Math.random() < 0.72) {
+              const fallX = (pRect.width - 78) + (Math.random() - 0.5) * 16;
+              fallout.push({
+                x: fallX,
+                y: H - 2,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: 1.6 + Math.random() * 1.9,
+                r: 1.1 + Math.random() * 1.6,
+                a: 0.85,
+                hot: Math.random() < 0.35
+              });
+            }
+          } else if (t < 13.0) {
+            drawRobot(hCtx, W - 54, floorY, { facing: -1, hasGun: true, panic: t >= 12.35, headTilt: t >= 12.35 ? -0.14 : 0 });
+          } else if (t < 15.3) {
+            const shake = Math.sin(t * 18) * 0.2;
+            drawRobot(hCtx, W - 54, floorY, { facing: -1, hasGun: true, inspect: true, gunAngle: shake, headTilt: 0.16, showQuestion: true, blink });
+            if (Math.random() < 0.16) {
+              particles.push({ x: W - 80, y: floorY - 23, vx: -0.35 + (Math.random() - 0.5) * 0.3, vy: -1.1 - Math.random() * 0.5, r: 2.2 + Math.random() * 2, a: 0.48, smoke: true });
+            }
+          } else if (t < 17.0) {
+            if (!gunThrow) gunThrow = { x: W - 72, y: floorY - 22, vx: -2.4, vy: -3.6, rot: 0 };
+            const k = easeInOut((t - 15.3) / 1.7);
+            const x = (W - 54) + k * 92; // Slower jog/escape pace
+            drawRobot(hCtx, x, floorY, { facing: 1, walk: t * 15, panic: true });
+            if (Math.random() < 0.32) {
+              dust.push({ x: x - 6, y: floorY - 2, vx: -0.9 - Math.random(), vy: -0.4 - Math.random() * 0.7, r: 1.9 + Math.random() * 2.1, a: 0.38 });
             }
           }
 
-          // 3. Thrown spinning gun
           if (gunThrow) {
-            gunThrow.x += gunThrow.vx;
-            gunThrow.y += gunThrow.vy;
-            gunThrow.vy += 0.24;
-            gunThrow.rot -= 0.26;
-            drawSprayGun(gunThrow.x, gunThrow.y, gunThrow.rot, false, 0);
+            gunThrow.x += gunThrow.vx; gunThrow.y += gunThrow.vy; gunThrow.vy += 0.22; gunThrow.rot -= 0.22;
+            drawSprayGun(hCtx, gunThrow.x, gunThrow.y, gunThrow.rot, false, 0);
           }
 
-          // 4. Spray & smoke particles
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
-            p.x += p.vx; p.y += p.vy;
-            p.a -= p.smoke ? 0.014 : 0.032;
-            if (p.smoke) p.r += 0.06;
+            p.x += p.vx; p.y += p.vy; p.a -= p.smoke ? 0.014 : 0.032;
+            if (p.smoke) p.r += 0.05;
             if (p.a <= 0 || p.x < 0) { particles.splice(i, 1); continue; }
-            ctx.fillStyle = p.smoke
-              ? `rgba(203, 213, 225, ${p.a.toFixed(2)})`
-              : p.hot ? `rgba(253, 186, 116, ${p.a.toFixed(2)})` : `rgba(184, 82, 32, ${p.a.toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
+            hCtx.fillStyle = p.smoke ? `rgba(203,213,225,${p.a.toFixed(2)})` : p.hot ? `rgba(253,186,116,${p.a.toFixed(2)})` : `rgba(184,82,32,${p.a.toFixed(2)})`;
+            hCtx.beginPath(); hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); hCtx.fill();
           }
 
-          // 5. Running dust puffs
           for (let i = dust.length - 1; i >= 0; i--) {
             const d = dust[i];
-            d.x += d.vx; d.y += d.vy; d.r += 0.08; d.a -= 0.02;
+            d.x += d.vx; d.y += d.vy; d.r += 0.07; d.a -= 0.02;
             if (d.a <= 0) { dust.splice(i, 1); continue; }
-            ctx.fillStyle = `rgba(203, 213, 225, ${d.a.toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-            ctx.fill();
+            hCtx.fillStyle = `rgba(203,213,225,${d.a.toFixed(2)})`;
+            hCtx.beginPath(); hCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); hCtx.fill();
           }
 
-          // 6. Rotating metallic shards
           for (let i = shards.length - 1; i >= 0; i--) {
             const s = shards[i];
-            s.x += s.vx; s.y += s.vy; s.vy += 0.24; s.rot += s.vRot; s.a -= 0.017;
+            s.x += s.vx; s.y += s.vy; s.vy += 0.22; s.rot += s.vRot; s.a -= 0.017;
             if (s.a <= 0 || s.y > H + 12) { shards.splice(i, 1); continue; }
-            ctx.save();
-            ctx.translate(s.x, s.y);
-            ctx.rotate(s.rot);
-            ctx.fillStyle = `rgba(184, 82, 32, ${s.a.toFixed(2)})`;
-            ctx.strokeStyle = `rgba(253, 186, 116, ${(s.a * 0.7).toFixed(2)})`;
-            ctx.lineWidth = 0.8;
-            ctx.fillRect(-s.s * 0.5, -s.s * 0.3, s.s, s.s * 0.6);
-            ctx.strokeRect(-s.s * 0.5, -s.s * 0.3, s.s, s.s * 0.6);
-            ctx.restore();
+            hCtx.save(); hCtx.translate(s.x, s.y); hCtx.rotate(s.rot);
+            hCtx.fillStyle = `rgba(184,82,32,${s.a.toFixed(2)})`;
+            hCtx.fillRect(-s.s * 0.5, -s.s * 0.3, s.s, s.s * 0.6);
+            hCtx.restore();
+          }
+
+          // Fallout particles inside the message box
+          for (let i = fallout.length - 1; i >= 0; i--) {
+            const f = fallout[i];
+            f.x += f.vx; f.y += f.vy; f.vy += 0.06; f.a -= 0.012;
+            if (f.a <= 0 || f.y > pRect.height - 56) { fallout.splice(i, 1); continue; }
+            fCtx.fillStyle = f.hot ? `rgba(253,186,116,${f.a.toFixed(2)})` : `rgba(184,82,32,${f.a.toFixed(2)})`;
+            fCtx.beginPath(); fCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); fCtx.fill();
           }
         }
         requestAnimationFrame(frame);
       }
 
-      resize();
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
       requestAnimationFrame(frame);
     })();
   </script>
