@@ -4370,27 +4370,168 @@ researchers: {
       }
     }
 
-    function appendSprayGPTMsg(role, text, action = null) {
-      const box = document.getElementById('spraygptMessages');
-      if (!box) return;
-      const div = document.createElement('div');
-      div.className = `spraygpt-msg ${role}`;
-      div.textContent = text;
-      if (action && typeof action.run === 'function') {
-        const aBtn = document.createElement('button');
-        aBtn.type = 'button';
-        aBtn.className = 'spraygpt-action-btn tactile';
-        aBtn.textContent = action.label;
-        aBtn.onclick = () => {
-          triggerHaptic(HAPTICS.select);
-          action.run();
-        };
-        div.appendChild(document.createElement('br'));
-        div.appendChild(aBtn);
-      }
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
+     const SPRAYGPT_CONFIG = {
+   hybridEnabled: false,
+   endpoint: '/api/spraygpt',
+   maxHistory: 6
+ };
+
+ const SPRAYGPT_KB_SCHEMA_EXAMPLE = {
+   version: '2026.1',
+   chunks: [
+     {
+       id: 'tsga-lvof-params',
+       source: 'TSGA Process Parameters (Flame Spray LVOF)',
+       license: 'TSGA Internal Reference',
+       tags: ['lvof', 'flame spray', 'acetylene', 'nitrogen', '3gf'],
+       text: 'Fuel: Acetylene (3GF, 1.0–1.2 Kg/cm², 20–25 NLPM); Oxygen: 3GF (2–3 Kg/cm², 40–50 NLPM); Carrier: Nitrogen (Rotameter, 4–6 bar, 10–15 SCFH); Powder Feed: Volumetric 20–25 gm/min.'
+     }
+   ]
+ };
+
+ const spraygptSession = { history: [], feedback: [] };
+
+ function tryUnitConversion(q) {
+   const m = q.match(/(-?\d+(?:\.\d+)?)\s*(bar|psi|mpa|um|µm|mil|mils|c|°c|f|°f)\s*(?:to|in|->|=)\s*(bar|psi|mpa|um|µm|mil|mils|c|°c|f|°f)/i);
+   if (!m) return null;
+   const val = parseFloat(m[1]);
+   const from = m[2].replace('µm', 'um').replace('°', '').toLowerCase();
+   const to = m[3].replace('µm', 'um').replace('°', '').toLowerCase();
+   if (Number.isNaN(val) || from === to) return null;
+
+   let out = null;
+   const bar = from === 'bar' ? val : from === 'psi' ? val * 0.0689476 : from === 'mpa' ? val * 10 : null;
+   if (bar !== null && ['bar', 'psi', 'mpa'].includes(to)) {
+     out = to === 'bar' ? bar : to === 'psi' ? bar / 0.0689476 : bar / 10;
+   }
+   const um = from === 'um' ? val : (from === 'mil' || from === 'mils') ? val * 25.4 : null;
+   if (um !== null && ['um', 'mil', 'mils'].includes(to)) {
+     out = to === 'um' ? um : um / 25.4;
+   }
+   if (from === 'c' && to === 'f') out = (val * 9) / 5 + 32;
+   if (from === 'f' && to === 'c') out = ((val - 32) * 5) / 9;
+
+   if (out === null) return null;
+   return `${val} ${m[2]} = ${out.toFixed(2)} ${m[3]} (deterministic conversion).`;
+ }
+
+ function checkBlankSheetQuery(q) {
+   const checks = [
+     { key: 'HVOF', terms: ['hvof'] },
+     { key: 'HVOLF', terms: ['hvolf', 'kerosene', 'liquid fuel'] },
+     { key: 'Plasma Spray', terms: ['plasma', 'aps'] },
+     { key: 'Cold Spray', terms: ['cold spray', 'cgds'] }
+   ];
+   if (!/(param|flow|pressure|standard|sheet|log|setting)/.test(q)) return null;
+   const hit = checks.find(c => c.terms.some(t => q.includes(t)));
+   if (!hit) return null;
+   const sheet = PROCESS_PARAMETER_SHEETS?.[hit.key];
+   if (sheet && sheet.hasValues === false) {
+     return {
+       text: `Note: TSGA's ${hit.key} parameter sheet is currently a blank template (${sheet.note}). Only Flame Spray (LVOF) has populated values in the Knowledge Hub right now.`,
+       action: { label: `Open ${hit.key} Sheet →`, run: () => { activeParamProcess = hit.key; filterAndGo('Process Parameters'); } }
+     };
+   }
+   return null;
+ }
+
+ function retrieveGroundedChunks(query) {
+   const tokens = query.toLowerCase().replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+   const corpus = [
+     ...(typeof TECHNOLOGIES !== 'undefined' ? TECHNOLOGIES.map(t => ({ source: `Tech: ${t.name}`, text: t.short })) : []),
+     ...(typeof FAQS !== 'undefined' ? FAQS.map(f => ({ source: 'TSGA FAQ', text: `${f.q} ${f.a}` })) : []),
+     ...(typeof POWDERS !== 'undefined' ? POWDERS.map(p => ({ source: `Powder #${p.no}`, text: `${p.name} (${p.comp}) [${p.procs.join(', ')}]` })) : [])
+   ];
+   return corpus
+     .map(item => {
+       const hay = item.text.toLowerCase();
+       const score = tokens.reduce((s, t) => s + (hay.includes(t) ? 1 : 0), 0);
+       return { ...item, score };
+     })
+     .filter(x => x.score > 0)
+     .sort((a, b) => b.score - a.score)
+     .slice(0, 4);
+ }
+
+ function appendSprayGPTMsg(role, text, action = null, sourceLabel = 'TSGA Local KB') {
+   const box = document.getElementById('spraygptMessages');
+   if (!box) return;
+   const div = document.createElement('div');
+   div.className = `spraygpt-msg ${role}`;
+   div.setAttribute('aria-live', 'polite');
+
+   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const bodySpan = document.createElement('span');
+   div.appendChild(bodySpan);
+
+   if (role === 'bot' && !prefersReduced && text.length > 24) {
+     let i = 0;
+     const step = Math.max(2, Math.ceil(text.length / 45));
+     const timer = setInterval(() => {
+       i = Math.min(text.length, i + step);
+       bodySpan.textContent = text.slice(0, i);
+       box.scrollTop = box.scrollHeight;
+       if (i >= text.length) clearInterval(timer);
+     }, 16);
+   } else {
+     bodySpan.textContent = text;
+   }
+
+   if (action && typeof action.run === 'function') {
+     const aBtn = document.createElement('button');
+     aBtn.type = 'button';
+     aBtn.className = 'spraygpt-action-btn tactile';
+     aBtn.textContent = action.label;
+     aBtn.onclick = () => { triggerHaptic(HAPTICS.select); action.run(); };
+     div.appendChild(document.createElement('br'));
+     div.appendChild(aBtn);
+   }
+
+   if (role === 'bot') {
+     const meta = document.createElement('div');
+     meta.className = 'spraygpt-meta';
+     meta.innerHTML = `<span>Source: ${sourceLabel}</span>`;
+
+     const actions = document.createElement('div');
+     actions.className = 'spraygpt-mini-actions';
+
+     const copyBtn = document.createElement('button');
+     copyBtn.type = 'button';
+     copyBtn.className = 'spraygpt-mini-btn';
+     copyBtn.textContent = 'Copy';
+     copyBtn.onclick = () => {
+       navigator.clipboard?.writeText(text).catch(() => {});
+       copyBtn.textContent = 'Copied';
+       setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
+     };
+
+     const upBtn = document.createElement('button');
+     upBtn.type = 'button';
+     upBtn.className = 'spraygpt-mini-btn';
+     upBtn.textContent = '👍';
+     upBtn.onclick = () => {
+       upBtn.classList.add('active');
+       spraygptSession.feedback.push({ ts: Date.now(), vote: 'up', text: text.slice(0, 120) });
+     };
+
+     const downBtn = document.createElement('button');
+     downBtn.type = 'button';
+     downBtn.className = 'spraygpt-mini-btn';
+     downBtn.textContent = '👎';
+     downBtn.onclick = () => {
+       downBtn.classList.add('active');
+       spraygptSession.feedback.push({ ts: Date.now(), vote: 'down', text: text.slice(0, 120) });
+     };
+
+     actions.append(copyBtn, upBtn, downBtn);
+     meta.appendChild(actions);
+     div.appendChild(meta);
+   }
+
+   box.appendChild(div);
+   box.scrollTop = box.scrollHeight;
+   spraygptSession.history.push({ role, content: text });
+ }
 
     function showTypingAndReply(replyFn) {
       const box = document.getElementById('spraygptMessages');
