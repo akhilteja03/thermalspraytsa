@@ -1175,6 +1175,14 @@
       100% { left: 130%; }
     }
     .spraygpt-head > * { position: relative; z-index: 2; }
+        #sgBannerCanvas {
+      position: absolute !important;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1 !important;
+    }
     .spraygpt-head small { display: block; font-family: var(--font-mono); color: #FDBA74; font-size: 0.67rem; }
     .spraygpt-messages {
       padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem;
