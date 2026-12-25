@@ -5185,9 +5185,11 @@ researchers: {
 
           if (mode === 'approaching') {
             robotFacing = 1;
-            const p = Math.min(1, modeTimer / 4.8);
-            robotX = -24 + easeInOut(p) * (targetSprayX + 24);
-            walkPhase += dt * 6.0;
+            const travelDist = targetSprayX + 24;
+            const walkDur = Math.max(1.2, travelDist / 135);
+            const p = Math.min(1, modeTimer / walkDur);
+            robotX = -24 + easeInOut(p) * travelDist;
+            walkPhase += dt * 15.0;
             drawOpts = { facing: 1, walk: walkPhase, hasGun: p > 0.72, blink };
             botBounds = { x: -999, y: -999, r: 30 };
             if (p >= 1) { mode = 'spraying'; modeTimer = 0; }
@@ -5214,27 +5216,35 @@ researchers: {
                 r: 1.0 + Math.random() * 1.4, a: 0.82, hot: Math.random() < 0.35
               });
             }
-          } else if (mode === 'fleeing') {
-            walkPhase += dt * 6.0;
-            robotX += robotFacing * dt * 36;
+                    } else if (mode === 'fleeing') {
+            walkPhase += dt * 15.0;
+            robotX += robotFacing * dt * 135;
             drawOpts = { facing: robotFacing, walk: walkPhase, panic: true, headTilt: -0.1, blink };
             botBounds = { x: -999, y: -999, r: 30 };
-            if (Math.random() < 0.22) {
-              dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * (0.4 + Math.random() * 0.5), vy: 0.15, r: 1.8 + Math.random() * 1.6, a: 0.3 });
+            if (Math.random() < 0.35) {
+              dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * (0.9 + Math.random() * 1.1), vy: 0.15, r: 1.9 + Math.random() * 1.8, a: 0.34 });
             }
-            if (robotX < -42 || robotX > W + 42 || modeTimer > 8.5) {
+            if (robotX < -42 || robotX > W + 42 || modeTimer > 4.0) {
               mode = 'returning';
               modeTimer = 0;
               robotFacing = 1;
               robotX = -24;
             }
-          } else if (mode === 'returning') {
+          }
+              mode = 'returning';
+              modeTimer = 0;
+              robotFacing = 1;
+              robotX = -24;
+            }
+                   } else if (mode === 'returning') {
             robotFacing = 1;
-            const wait = 1.6;
+            const wait = 1.2;
             if (modeTimer > wait) {
-              const p = Math.min(1, (modeTimer - wait) / 6.2); // Walks back slowly without gun
-              robotX = -24 + easeInOut(p) * (targetSprayX + 24);
-              walkPhase += dt * 5.2;
+              const travelDist = targetSprayX + 24;
+              const returnDur = Math.max(1.2, travelDist / 135);
+              const p = Math.min(1, (modeTimer - wait) / returnDur);
+              robotX = -24 + easeInOut(p) * travelDist;
+              walkPhase += dt * 15.0;
               drawOpts = { facing: 1, walk: walkPhase, hasGun: false, blink };
               if (p >= 1) { mode = 'spraying'; modeTimer = 0; }
             } else {
