@@ -4929,16 +4929,14 @@ researchers: {
       let dust = [];
       let gunThrow = null;
 
-      // Interactive flee state: 'normal' | 'fleeing' | 'gone'
-      let mode = 'normal';
-      let fleeTimer = 0;
+           // Touch-to-flee loop state: 'approaching' | 'spraying' | 'fleeing' | 'returning'
+      let mode = 'approaching';
+      let modeTimer = 0;
       let robotX = -24;
       let robotFacing = 1;
       let walkPhase = 0;
-      let botBounds = { x: -999, y: -999, r: 28 };
-      let pointer = { x: -999, y: -999, active: false };
+      let botBounds = { x: -999, y: -999, r: 30 };
 
-      const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
       const easeInOut = t => {
         t = Math.max(0, Math.min(1, t));
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -4965,44 +4963,58 @@ researchers: {
         const hRect = headCanvas.parentElement.getBoundingClientRect();
         const floorY = hRect.height - 3;
         mode = 'fleeing';
-        fleeTimer = 0;
-        // Toss the gun in the opposite direction of escape
+        modeTimer = 0;
         const escapeDir = robotX > hRect.width * 0.55 ? -1 : 1;
         gunThrow = {
           x: robotX + escapeDir * 14,
           y: floorY - 20,
-          vx: -escapeDir * 3.1,
-          vy: -3.6,
+          vx: -escapeDir * 2.4,
+          vy: -3.2,
           rot: 0,
-          vRot: -escapeDir * 0.26
+          vRot: -escapeDir * 0.22
         };
         robotFacing = escapeDir;
         triggerHaptic?.(HAPTICS?.detent);
       }
 
-      function checkProximity(clientX, clientY, isClick = false) {
+      function checkTouch(clientX, clientY, isClick = false) {
         const rect = headCanvas.getBoundingClientRect();
         const x = clientX - rect.left;
         const y = clientY - rect.top;
-        pointer.x = x;
-        pointer.y = y;
-        pointer.active = true;
-
         const dist = Math.hypot(x - botBounds.x, y - botBounds.y);
-        const hitRadius = isClick ? botBounds.r + 14 : botBounds.r + 8;
-        headCanvas.style.cursor = dist <= botBounds.r + 12 ? 'pointer' : 'default';
-
-        if (mode === 'normal' && dist <= hitRadius) {
+        headCanvas.style.cursor = (mode === 'spraying' && dist <= botBounds.r + 14) ? 'pointer' : 'default';
+        if (isClick && mode === 'spraying' && dist <= botBounds.r + 16) {
           triggerFlee();
         }
       }
 
-      headCanvas.addEventListener('pointermove', e => checkProximity(e.clientX, e.clientY, false), { passive: true });
-      headCanvas.addEventListener('pointerdown', e => checkProximity(e.clientX, e.clientY, true));
-      headCanvas.addEventListener('pointerleave', () => {
-        pointer.active = false;
-        headCanvas.style.cursor = 'default';
-      });
+      headCanvas.addEventListener('pointermove', e => checkTouch(e.clientX, e.clientY, false), { passive: true });
+      headCanvas.addEventListener('pointerdown', e => checkTouch(e.clientX, e.clientY, true));
+      headCanvas.addEventListener('pointerleave', () => { headCanvas.style.cursor = 'default'; });
+
+      function drawTouchWarning(ctx, x, topY, W) {
+        const label = "don't touch me";
+        ctx.save();
+        ctx.font = '600 8.5px "IBM Plex Mono", monospace';
+        const padX = 6;
+        const boxW = ctx.measureText(label).width + padX * 2;
+        const boxH = 14;
+        const bx = Math.max(4, Math.min(W - boxW - 4, x - boxW * 0.5));
+        const by = Math.max(2, topY - boxH - 4);
+
+        ctx.fillStyle = 'rgba(11, 18, 32, 0.92)';
+        ctx.strokeStyle = 'rgba(253, 186, 116, 0.78)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FDBA74';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, bx + padX, by + boxH * 0.5 + 0.4);
+        ctx.restore();
+      }
 
       function drawSprayGun(ctx, gx, gy, angle, firing, recoil = 0) {
         ctx.save();
@@ -5012,37 +5024,24 @@ researchers: {
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(-2, 4);
-        ctx.quadraticCurveTo(-8, 12, -14, 9);
+        ctx.moveTo(-2, 4); ctx.quadraticCurveTo(-8, 12, -14, 9);
         ctx.stroke();
 
         ctx.fillStyle = '#334155';
-        ctx.beginPath();
-        ctx.roundRect(-2, 1, 4.5, 7, 1.2);
-        ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-2, 1, 4.5, 7, 1.2); ctx.fill();
 
         const bodyGrad = ctx.createLinearGradient(0, -4, 0, 3);
-        bodyGrad.addColorStop(0, '#E2E8F0');
-        bodyGrad.addColorStop(0.5, '#64748B');
-        bodyGrad.addColorStop(1, '#1E293B');
+        bodyGrad.addColorStop(0, '#E2E8F0'); bodyGrad.addColorStop(0.5, '#64748B'); bodyGrad.addColorStop(1, '#1E293B');
         ctx.fillStyle = bodyGrad;
-        ctx.beginPath();
-        ctx.roundRect(-3, -3.5, 13, 6, 1.5);
-        ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-3, -3.5, 13, 6, 1.5); ctx.fill();
 
         ctx.fillStyle = '#94A3B8';
-        ctx.beginPath();
-        ctx.moveTo(1, -3.5); ctx.lineTo(-1, -8); ctx.lineTo(5, -8); ctx.lineTo(3, -3.5);
-        ctx.closePath();
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(1, -3.5); ctx.lineTo(-1, -8); ctx.lineTo(5, -8); ctx.lineTo(3, -3.5); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#B85220';
         ctx.fillRect(-1, -8.8, 6, 1.4);
 
         ctx.fillStyle = '#B85220';
-        ctx.beginPath();
-        ctx.moveTo(10, -2.6); ctx.lineTo(15, -1.5); ctx.lineTo(15, 1.5); ctx.lineTo(10, 2.6);
-        ctx.closePath();
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(10, -2.6); ctx.lineTo(15, -1.5); ctx.lineTo(15, 1.5); ctx.lineTo(10, 2.6); ctx.closePath(); ctx.fill();
 
         if (firing) {
           const glow = ctx.createRadialGradient(16, 0, 0.5, 16, 0, 12);
@@ -5050,167 +5049,96 @@ researchers: {
           glow.addColorStop(0.4, 'rgba(253, 186, 116, 0.72)');
           glow.addColorStop(1, 'rgba(184, 82, 32, 0)');
           ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(16, 0, 12, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(16, 0, 12, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
 
       function drawRobot(ctx, x, y, opts = {}) {
         const {
-          facing = 1, walk = 0, smile = false, peek = false,
-          hasGun = false, prepCheck = false, gunAngle = 0, firing = false,
-          recoil = 0, panic = false, blink = false, headTilt = 0
+          facing = 1, walk = 0, smile = false, hasGun = false,
+          gunAngle = 0, firing = false, recoil = 0, panic = false,
+          blink = false, headTilt = 0
         } = opts;
 
         ctx.save();
         ctx.translate(x, y);
 
-        if (!peek) {
-          ctx.fillStyle = 'rgba(2, 6, 23, 0.52)';
-          ctx.beginPath();
-          ctx.ellipse(0, 1, 11, 2.5, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.52)';
+        ctx.beginPath(); ctx.ellipse(0, 1, 11, 2.5, 0, 0, Math.PI * 2); ctx.fill();
 
         ctx.scale(facing, 1);
 
         const isWalking = walk !== 0;
-        const bob = !peek && isWalking
-          ? Math.abs(Math.sin(walk)) * -1.4
-          : Math.sin(performance.now() * 0.003) * -0.45;
+        const bob = isWalking ? Math.abs(Math.sin(walk)) * -1.4 : Math.sin(performance.now() * 0.003) * -0.45;
         ctx.translate(0, bob);
 
-        if (!peek) {
-          const hipY = -9;
-          const stride = isWalking ? Math.sin(walk) * 3.8 : 0;
-          const liftL = isWalking ? Math.max(0, Math.cos(walk)) * -1.6 : 0;
-          const liftR = isWalking ? Math.max(0, -Math.cos(walk)) * -1.6 : 0;
+        const hipY = -9;
+        const stride = isWalking ? Math.sin(walk) * 3.8 : 0;
+        const liftL = isWalking ? Math.max(0, Math.cos(walk)) * -1.6 : 0;
+        const liftR = isWalking ? Math.max(0, -Math.cos(walk)) * -1.6 : 0;
 
-          function drawLeg(ox, swing, lift, color) {
-            const footX = ox + swing;
-            const footY = lift;
-            const kneeX = ox + swing * 0.5 + 1.1;
-            const kneeY = hipY * 0.5 + lift * 0.4;
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 2.6;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.beginPath();
-            ctx.moveTo(ox, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(footX, footY);
-            ctx.stroke();
-
-            ctx.fillStyle = '#0F172A';
-            ctx.beginPath();
-            ctx.arc(kneeX, kneeY, 1.3, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#1E293B';
-            ctx.strokeStyle = '#94A3B8';
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.roundRect(footX - 2, footY - 1.8, 5.2, 2.4, 1);
-            ctx.fill();
-            ctx.stroke();
-          }
-
-          drawLeg(-2.5, -stride, liftR, '#94A3B8');
-          drawLeg(2.5, stride, liftL, '#E2E8F0');
-
-          const torsoGrad = ctx.createLinearGradient(-8, -24, 8, -8);
-          torsoGrad.addColorStop(0, '#3B5B82');
-          torsoGrad.addColorStop(0.5, '#1B4B7A');
-          torsoGrad.addColorStop(1, '#0F172A');
-          ctx.fillStyle = torsoGrad;
-          ctx.strokeStyle = '#93C5FD';
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.roundRect(-7.8, -24, 15.6, 16, 4.2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = '#475569';
-          ctx.beginPath();
-          ctx.roundRect(2.5, -24.5, 6.2, 5.5, 2);
-          ctx.fill();
-
-          ctx.fillStyle = panic ? '#EF4444' : '#B85220';
-          ctx.beginPath();
-          ctx.roundRect(-3.8, -17.5, 7.6, 4.4, 1.2);
-          ctx.fill();
-          ctx.fillStyle = panic ? '#FCA5A5' : '#4ADE80';
-          ctx.beginPath();
-          ctx.arc(0, -15.3, 1.25, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = '#CBD5E1';
-          ctx.lineWidth = 2.4;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          if (hasGun) {
-            ctx.moveTo(5, -20);
-            ctx.lineTo(10, -18);
-            ctx.lineTo(14 - recoil * 0.6, -18.5);
-          } else if (prepCheck) {
-            ctx.moveTo(5, -20); ctx.lineTo(11, -17); ctx.lineTo(9, -23);
-          } else if (panic) {
-            ctx.moveTo(5, -20); ctx.lineTo(10, -27); ctx.lineTo(12, -33);
-          } else {
-            ctx.moveTo(5, -20); ctx.lineTo(6.5 - stride * 0.35, -14); ctx.lineTo(8 - stride * 0.6, -9);
-          }
-          ctx.stroke();
-
-          if (prepCheck) {
-            ctx.fillStyle = '#38BDF8';
-            ctx.fillRect(7.5, -25, 4, 2.5);
-          }
+        function drawLeg(ox, swing, lift, color) {
+          const footX = ox + swing, footY = lift;
+          const kneeX = ox + swing * 0.5 + 1.1, kneeY = hipY * 0.5 + lift * 0.4;
+          ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(ox, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(footX, footY); ctx.stroke();
 
           ctx.fillStyle = '#0F172A';
-          ctx.strokeStyle = '#7DD3FC';
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.arc(5, -20, 2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(kneeX, kneeY, 1.3, 0, Math.PI * 2); ctx.fill();
 
-          if (hasGun) {
-            drawSprayGun(ctx, 14, -18.5, gunAngle, firing, recoil);
-          }
+          ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.roundRect(footX - 2, footY - 1.8, 5.2, 2.4, 1); ctx.fill(); ctx.stroke();
         }
 
-        const headY = peek ? -12 : -36;
-        ctx.save();
-        ctx.translate(0, headY + 7);
-        ctx.rotate(headTilt);
-        ctx.translate(0, -(headY + 7));
+        drawLeg(-2.5, -stride, liftR, '#94A3B8');
+        drawLeg(2.5, stride, liftL, '#E2E8F0');
 
-        ctx.strokeStyle = '#93C5FD';
-        ctx.lineWidth = 1.2;
+        const torsoGrad = ctx.createLinearGradient(-8, -24, 8, -8);
+        torsoGrad.addColorStop(0, '#3B5B82'); torsoGrad.addColorStop(0.5, '#1B4B7A'); torsoGrad.addColorStop(1, '#0F172A');
+        ctx.fillStyle = torsoGrad; ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 1.1;
+        ctx.beginPath(); ctx.roundRect(-7.8, -24, 15.6, 16, 4.2); ctx.fill(); ctx.stroke();
+
+        ctx.fillStyle = '#475569';
+        ctx.beginPath(); ctx.roundRect(2.5, -24.5, 6.2, 5.5, 2); ctx.fill();
+
+        ctx.fillStyle = panic ? '#EF4444' : '#B85220';
+        ctx.beginPath(); ctx.roundRect(-3.8, -17.5, 7.6, 4.4, 1.2); ctx.fill();
+        ctx.fillStyle = panic ? '#FCA5A5' : '#4ADE80';
+        ctx.beginPath(); ctx.arc(0, -15.3, 1.25, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(0, headY); ctx.lineTo(0, headY - 4.5);
+        if (hasGun) {
+          ctx.moveTo(5, -20); ctx.lineTo(10, -18); ctx.lineTo(14 - recoil * 0.6, -18.5);
+        } else if (panic) {
+          ctx.moveTo(5, -20); ctx.lineTo(10, -27); ctx.lineTo(12, -33);
+        } else {
+          ctx.moveTo(5, -20); ctx.lineTo(6.5 - stride * 0.35, -14); ctx.lineTo(8 - stride * 0.6, -9);
+        }
         ctx.stroke();
+
+        ctx.fillStyle = '#0F172A'; ctx.strokeStyle = '#7DD3FC'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.arc(5, -20, 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        if (hasGun) drawSprayGun(ctx, 14, -18.5, gunAngle, firing, recoil);
+
+        const headY = -36;
+        ctx.save();
+        ctx.translate(0, headY + 7); ctx.rotate(headTilt); ctx.translate(0, -(headY + 7));
+
+        ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(0, headY); ctx.lineTo(0, headY - 4.5); ctx.stroke();
         ctx.fillStyle = panic ? '#F87171' : '#FDBA74';
-        ctx.beginPath();
-        ctx.arc(0, headY - 5.5, panic ? 2.2 : 1.7, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, headY - 5.5, panic ? 2.2 : 1.7, 0, Math.PI * 2); ctx.fill();
 
         const headGrad = ctx.createLinearGradient(-9, headY, 9, headY + 13);
-        headGrad.addColorStop(0, '#1E293B');
-        headGrad.addColorStop(0.5, '#0F172A');
-        headGrad.addColorStop(1, '#020617');
-        ctx.fillStyle = headGrad;
-        ctx.strokeStyle = '#93C5FD';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(-9, headY, 18, 13, 4.5);
-        ctx.fill();
-        ctx.stroke();
+        headGrad.addColorStop(0, '#1E293B'); headGrad.addColorStop(0.5, '#0F172A'); headGrad.addColorStop(1, '#020617');
+        ctx.fillStyle = headGrad; ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(-9, headY, 18, 13, 4.5); ctx.fill(); ctx.stroke();
 
         ctx.fillStyle = '#071324';
-        ctx.beginPath();
-        ctx.roundRect(-6.8, headY + 2.4, 13.6, 8.2, 2.5);
-        ctx.fill();
+        ctx.beginPath(); ctx.roundRect(-6.8, headY + 2.4, 13.6, 8.2, 2.5); ctx.fill();
 
         ctx.fillStyle = panic ? '#FCA5A5' : '#38BDF8';
         if (blink && !panic) {
@@ -5223,19 +5151,13 @@ researchers: {
           ctx.fill();
         }
 
-        ctx.strokeStyle = panic ? '#FCA5A5' : '#FDBA74';
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = panic ? '#FCA5A5' : '#FDBA74'; ctx.lineWidth = 1.1;
         ctx.beginPath();
-        if (smile) {
-          ctx.arc(0, headY + 7.2, 2.9, 0.12 * Math.PI, 0.88 * Math.PI);
-        } else if (panic) {
-          ctx.ellipse(0, headY + 8.6, 2.0, 1.8, 0, 0, Math.PI * 2);
-        } else if (prepCheck) {
-          ctx.moveTo(-2.3, headY + 8.5); ctx.lineTo(2.3, headY + 8.5);
-        } else {
-          ctx.moveTo(-2, headY + 8.4); ctx.lineTo(2, headY + 8.4);
-        }
+        if (smile) ctx.arc(0, headY + 7.2, 2.9, 0.12 * Math.PI, 0.88 * Math.PI);
+        else if (panic) ctx.ellipse(0, headY + 8.6, 2.0, 1.8, 0, 0, Math.PI * 2);
+        else { ctx.moveTo(-2, headY + 8.4); ctx.lineTo(2, headY + 8.4); }
         ctx.stroke();
+
         ctx.restore();
         ctx.restore();
       }
@@ -5252,115 +5174,87 @@ researchers: {
             resizeCanvases();
           }
 
-          const W = hRect.width;
-          const H = hRect.height;
-          const floorY = H - 3;
+          const W = hRect.width, H = hRect.height, floorY = H - 3;
+          const targetSprayX = Math.max(120, W - 54);
           hCtx.clearRect(0, 0, W, H);
           fCtx.clearRect(0, 0, pRect.width, pRect.height);
 
-          const t = ((now - startTime) / 1000) % WALK_LOOP;
-          const blink = (t > 2.2 && t < 2.35) || (t > 5.4 && t < 5.55);
+          modeTimer += dt;
+          const blink = Math.sin(now * 0.0023) > 0.985;
+          let drawOpts = { facing: robotFacing, walk: 0, blink };
 
-          let firing = false;
-          let drawOpts = { facing: 1, walk: 0, blink };
-
-                    if (mode === 'fleeing') {
-            fleeTimer += dt;
+          if (mode === 'approaching') {
+            robotFacing = 1;
+            const p = Math.min(1, modeTimer / 4.8);
+            robotX = -24 + easeInOut(p) * (targetSprayX + 24);
             walkPhase += dt * 6.0;
-            robotX += robotFacing * dt * 36; // At or below unarmed patrol speed
-            drawOpts = { facing: robotFacing, walk: walkPhase, panic: true, headTilt: -0.1 };
+            drawOpts = { facing: 1, walk: walkPhase, hasGun: p > 0.72, blink };
+            botBounds = { x: -999, y: -999, r: 30 };
+            if (p >= 1) { mode = 'spraying'; modeTimer = 0; }
+          } else if (mode === 'spraying') {
+            robotFacing = -1;
+            robotX = targetSprayX;
+            const recoil = Math.sin(now * 0.03) * 1.0;
+            drawOpts = { facing: -1, hasGun: true, firing: true, recoil, smile: true, blink };
+            botBounds = { x: robotX, y: floorY - 22, r: 32 };
+
+            const gx = robotX - 29, gy = floorY - 18.5;
+            for (let i = 0; i < 3; i++) {
+              particles.push({
+                x: gx, y: gy + (Math.random() - 0.5) * 3,
+                vx: -(3.6 + Math.random() * 2.2), vy: Math.random() * 0.9,
+                r: 1.0 + Math.random() * 1.5, a: 0.9, hot: Math.random() < 0.45
+              });
+            }
+            if (Math.random() < 0.65) {
+              const fallX = (pRect.width - 82) + (Math.random() - 0.5) * 14;
+              fallout.push({
+                x: fallX, y: H - 2,
+                vx: (Math.random() - 0.5) * 0.55, vy: 1.4 + Math.random() * 1.6,
+                r: 1.0 + Math.random() * 1.4, a: 0.82, hot: Math.random() < 0.35
+              });
+            }
+          } else if (mode === 'fleeing') {
+            walkPhase += dt * 6.0;
+            robotX += robotFacing * dt * 36;
+            drawOpts = { facing: robotFacing, walk: walkPhase, panic: true, headTilt: -0.1, blink };
+            botBounds = { x: -999, y: -999, r: 30 };
             if (Math.random() < 0.22) {
               dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * (0.4 + Math.random() * 0.5), vy: 0.15, r: 1.8 + Math.random() * 1.6, a: 0.3 });
             }
-            if (robotX < -45 || robotX > W + 45 || fleeTimer > 8.5) {
-              mode = 'gone';
-              fleeTimer = 0;
-            }
-          } else if (mode === 'gone') {
-            fleeTimer += dt;
-            botBounds = { x: -999, y: -999, r: 28 };
-            if (fleeTimer > 3.2) {
-              // Reset cleanly back into patrol
-              mode = 'normal';
-              gunThrow = null;
+            if (robotX < -42 || robotX > W + 42 || modeTimer > 8.5) {
+              mode = 'returning';
+              modeTimer = 0;
+              robotFacing = 1;
               robotX = -24;
-              robotFacing = 1;
             }
-          } else {
-            // Normal slow patrol → peek → prep → spray (NO coating buildup)
-            if (t < 5.6) {
-              robotFacing = 1;
-              robotX = -24 + easeInOut(t / 5.6) * (W + 48);
-              walkPhase = t * 6.5;
-              drawOpts = { facing: 1, walk: walkPhase, blink };
-            } else if (t < 7.4) {
-              robotFacing = -1;
-              const k = easeOut((t - 5.6) / 0.8);
-              robotX = W + 12 - k * 21;
-              drawOpts = { facing: -1, peek: true, smile: true, blink };
-            } else if (t < 8.3) {
-              robotFacing = -1;
-              const k = easeInOut((t - 7.4) / 0.9);
-              robotX = W - 9 + k * 26;
-              drawOpts = { facing: -1, peek: true, smile: true };
-            } else if (t < 10.4) {
-              robotFacing = -1;
-              const k = easeOut(Math.min(1, (t - 8.3) / 0.9));
-              robotX = W + 20 - k * 74;
-              drawOpts = { facing: -1, walk: t < 9.2 ? t * 6.5 : 0, prepCheck: t >= 9.2, headTilt: t >= 9.2 ? -0.08 : 0 };
+          } else if (mode === 'returning') {
+            robotFacing = 1;
+            const wait = 1.6;
+            if (modeTimer > wait) {
+              const p = Math.min(1, (modeTimer - wait) / 6.2); // Walks back slowly without gun
+              robotX = -24 + easeInOut(p) * (targetSprayX + 24);
+              walkPhase += dt * 5.2;
+              drawOpts = { facing: 1, walk: walkPhase, hasGun: false, blink };
+              if (p >= 1) { mode = 'spraying'; modeTimer = 0; }
             } else {
-              robotFacing = -1;
-              robotX = W - 54;
-              firing = true;
-              const recoil = Math.sin(t * 30) * 1.0;
-              drawOpts = { facing: -1, hasGun: true, firing: true, recoil, smile: true };
-
-              const gx = robotX - 29;
-              const gy = floorY - 18.5;
-                            for (let i = 0; i < 3; i++) {
-                particles.push({
-                  x: gx,
-                  y: gy + (Math.random() - 0.5) * 3,
-                  vx: -(3.6 + Math.random() * 2.2),
-                  vy: Math.random() * 0.9,
-                  r: 1.0 + Math.random() * 1.5,
-                  a: 0.9,
-                  hot: Math.random() < 0.45
-                });
-              }
-
-              // Fallout drops right after nozzle into message box
-              if (Math.random() < 0.65) {
-                const fallX = (pRect.width - 82) + (Math.random() - 0.5) * 14;
-                fallout.push({
-                  x: fallX,
-                  y: H - 2,
-                  vx: (Math.random() - 0.5) * 0.55,
-                  vy: 1.4 + Math.random() * 1.6,
-                  r: 1.0 + Math.random() * 1.4,
-                  a: 0.82,
-                  hot: Math.random() < 0.35
-                });
-              }
+              robotX = -24;
+              drawOpts = { facing: 1, walk: 0, hasGun: false, blink };
             }
-            botBounds = { x: robotX, y: floorY - 18, r: 30 };
+            botBounds = { x: -999, y: -999, r: 30 };
           }
 
-          if (mode !== 'gone') {
-            drawRobot(hCtx, robotX, floorY, drawOpts);
+          drawRobot(hCtx, robotX, floorY, drawOpts);
+          if (mode === 'spraying') {
+            drawTouchWarning(hCtx, robotX, floorY - 43, W);
           }
 
-          // Thrown gun arc
           if (gunThrow) {
-            gunThrow.x += gunThrow.vx;
-            gunThrow.y += gunThrow.vy;
-            gunThrow.vy += 0.22;
-            gunThrow.rot += gunThrow.vRot;
+            gunThrow.x += gunThrow.vx; gunThrow.y += gunThrow.vy; gunThrow.vy += 0.22; gunThrow.rot += gunThrow.vRot;
             drawSprayGun(hCtx, gunThrow.x, gunThrow.y, gunThrow.rot, false, 0);
             if (gunThrow.y > H + 24 || gunThrow.x < -30 || gunThrow.x > W + 30) gunThrow = null;
           }
 
-          // Spray particles
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
             p.x += p.vx; p.y += p.vy; p.a -= 0.034;
@@ -5369,7 +5263,6 @@ researchers: {
             hCtx.beginPath(); hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); hCtx.fill();
           }
 
-          // Dust puffs
           for (let i = dust.length - 1; i >= 0; i--) {
             const d = dust[i];
             d.x += d.vx; d.y += d.vy; d.r += 0.06; d.a -= 0.02;
@@ -5378,7 +5271,6 @@ researchers: {
             hCtx.beginPath(); hCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); hCtx.fill();
           }
 
-          // Fallout into message box
           for (let i = fallout.length - 1; i >= 0; i--) {
             const f = fallout[i];
             f.x += f.vx; f.y += f.vy; f.vy += 0.05; f.a -= 0.013;
@@ -5389,6 +5281,11 @@ researchers: {
         }
         requestAnimationFrame(frame);
       }
+
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
+      requestAnimationFrame(frame);
+    })();
 
       resizeCanvases();
       window.addEventListener('resize', resizeCanvases);
