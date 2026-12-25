@@ -5264,14 +5264,19 @@ researchers: {
           let firing = false;
           let drawOpts = { facing: 1, walk: 0, blink };
 
-          if (mode === 'fleeing') {
+                    if (mode === 'fleeing') {
             fleeTimer += dt;
-            walkPhase += dt * 13;
-            robotX += robotFacing * dt * 88; // Controlled jog away (not a blur)
+            walkPhase += dt * 6.0;
+            robotX += robotFacing * dt * 36; // At or below unarmed patrol speed
             drawOpts = { facing: robotFacing, walk: walkPhase, panic: true, headTilt: -0.1 };
-            if (Math.random() < 0.35) {
-              dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * (0.7 + Math.random()), vy: -0.35 - Math.random() * 0.5, r: 2 + Math.random() * 2, a: 0.35 });
+            if (Math.random() < 0.22) {
+              dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * (0.4 + Math.random() * 0.5), vy: 0.15, r: 1.8 + Math.random() * 1.6, a: 0.3 });
             }
+            if (robotX < -45 || robotX > W + 45 || fleeTimer > 8.5) {
+              mode = 'gone';
+              fleeTimer = 0;
+            }
+          }
             if (robotX < -45 || robotX > W + 45 || fleeTimer > 4.5) {
               mode = 'gone';
               fleeTimer = 0;
