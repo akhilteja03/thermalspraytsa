@@ -5317,12 +5317,12 @@ researchers: {
 
               const gx = robotX - 29;
               const gy = floorY - 18.5;
-              for (let i = 0; i < 3; i++) {
+                            for (let i = 0; i < 3; i++) {
                 particles.push({
                   x: gx,
-                  y: gy + (Math.random() - 0.5) * 4,
+                  y: gy + (Math.random() - 0.5) * 3,
                   vx: -(3.6 + Math.random() * 2.2),
-                  vy: (Math.random() - 0.5) * 1.3,
+                  vy: Math.random() * 0.9,
                   r: 1.0 + Math.random() * 1.5,
                   a: 0.9,
                   hot: Math.random() < 0.45
