@@ -3297,7 +3297,13 @@ researchers: {
     const HUB_CATEGORIES = ['Coating Materials','Surface Preparation','Thermal Spray Fundamentals','Process Technologies','Process Parameters','Coating Characterization','Testing Standards','Failure Analysis'];
     function renderHubFilters() { document.getElementById('hubFilters').innerHTML = HUB_CATEGORIES.map((cat, idx) => `<button class="pill tactile ${idx<2?'featured-pill':''} ${activeHubCat===cat?'active':''}" onclick="setHubCategory('${cat}')">${cat}</button>`).join(''); }
     function setHubCategory(cat) { triggerHaptic(HAPTICS.select); activeHubCat = cat; document.getElementById('hubSearch').value = ''; renderHubFilters(); renderKnowledgeHub(); }
-   const PROCESS_PARAMETER_SHEETS = {
+       let activeParamProcess = 'Flame Spray (LVOF)';
+    function setParamProcess(proc) {
+      triggerHaptic(HAPTICS.detent);
+      activeParamProcess = proc;
+      renderKnowledgeHub();
+    }
+    const PROCESS_PARAMETER_SHEETS = {
       'Flame Spray (LVOF)': {
         hasValues: true,
         note: 'Reference sheet from TSGA Flame Spray (LVOF) parameter record (02. Spray Parameters).',
