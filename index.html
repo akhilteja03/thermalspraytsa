@@ -5194,27 +5194,40 @@ researchers: {
             drawOpts = { facing: 1, walk: walkPhase, hasGun: p > 0.72, blink };
             botBounds = { x: -999, y: -999, r: 30 };
             if (p >= 1) { mode = 'spraying'; modeTimer = 0; }
-          } else if (mode === 'spraying') {
+                    } else if (mode === 'spraying') {
             robotFacing = -1;
             robotX = targetSprayX;
             const recoil = Math.sin(now * 0.03) * 1.0;
             drawOpts = { facing: -1, hasGun: true, firing: true, recoil, smile: true, blink };
             botBounds = { x: robotX, y: floorY - 22, r: 32 };
 
-            const gx = robotX - 29, gy = floorY - 18.5;
+            // Exact nozzle tip in headCanvas coordinates (facing = -1 flips +14/+16 to -14/-16)
+            const gx = robotX - (30 - recoil * 0.6);
+            const gy = floorY - 18.5;
+
             for (let i = 0; i < 3; i++) {
               particles.push({
-                x: gx, y: gy + (Math.random() - 0.5) * 3,
-                vx: -(3.6 + Math.random() * 2.2), vy: Math.random() * 0.9,
-                r: 1.0 + Math.random() * 1.5, a: 0.9, hot: Math.random() < 0.45
+                x: gx,
+                y: gy + (Math.random() - 0.5) * 2.5,
+                vx: -(3.6 + Math.random() * 2.2),
+                vy: (Math.random() - 0.35) * 0.9,
+                r: 1.0 + Math.random() * 1.5,
+                a: 0.9,
+                hot: Math.random() < 0.45
               });
             }
-            if (Math.random() < 0.65) {
-              const fallX = (pRect.width - 82) + (Math.random() - 0.5) * 14;
+
+            // Spawn fallout directly under the gun nozzle in falloutCanvas coordinates
+            const headOffsetTop = headCanvas.offsetTop || 0;
+            if (Math.random() < 0.55) {
               fallout.push({
-                x: fallX, y: H - 2,
-                vx: (Math.random() - 0.5) * 0.55, vy: 1.4 + Math.random() * 1.6,
-                r: 1.0 + Math.random() * 1.4, a: 0.82, hot: Math.random() < 0.35
+                x: gx - 4 + (Math.random() - 0.5) * 8,
+                y: headOffsetTop + gy + 2,
+                vx: -(0.6 + Math.random() * 1.1),
+                vy: 1.4 + Math.random() * 1.6,
+                r: 1.0 + Math.random() * 1.3,
+                a: 0.82,
+                hot: Math.random() < 0.35
               });
             }
                     } else if (mode === 'fleeing') {
