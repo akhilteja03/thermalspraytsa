@@ -1101,64 +1101,112 @@
     .pp-proc-btn { padding: 0.48rem 0.95rem; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border-strong); background: #FFFFFF; color: var(--text-primary); transition: var(--transition); }
     .pp-proc-btn:hover { border-color: var(--steel-blue); color: var(--steel-blue); }
     .pp-proc-btn.active { background: var(--steel-blue); color: #FFFFFF; border-color: var(--steel-blue); }
-    .pp-sheet-note { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-bottom: 1rem; }
-      /* SprayGPT Widget */
+    .pp-sheet-note { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); margin-bottom:     /* SprayGPT Widget — Enhanced Haptics & Rightward Spray Plume */
     .spraygpt-fab {
       position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 3500;
       display: inline-flex; align-items: center; gap: 0.55rem;
-      padding: 0.8rem 1.15rem; border-radius: 999px;
+      padding: 0.85rem 1.25rem; border-radius: 999px;
       background: linear-gradient(135deg, var(--slate-950), var(--steel-blue));
-      color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.22);
       border-bottom: 3px solid var(--copper); box-shadow: var(--shadow-lg);
-      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600;
+      overflow: visible; cursor: pointer;
+      transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease, border-color 0.22s ease;
+    }
+    .spraygpt-fab:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 18px 38px rgba(11, 18, 32, 0.34), 0 0 0 4px rgba(184, 82, 32, 0.18);
+      border-color: rgba(253, 186, 116, 0.6);
+    }
+    .spraygpt-fab:active { transform: translateY(0) scale(0.96); }
+    .spraygpt-fab-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #4ADE80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    /* Right-side spray plume canvas attached to the FAB */
+    .spraygpt-plume-canvas {
+      position: fixed; right: 0; bottom: 0; width: 220px; height: 140px;
+      pointer-events: none; z-index: 3490;
     }
     .spraygpt-panel {
-      position: fixed; right: 1.5rem; bottom: 5.25rem; z-index: 3500;
-      width: min(390px, calc(100vw - 2rem)); max-height: 72vh;
-      display: none; flex-direction: column; overflow: hidden;
+      position: fixed; right: 1.5rem; bottom: 5.4rem; z-index: 3500;
+      width: min(410px, calc(100vw - 2rem)); height: min(560px, calc(100dvh - 7rem));
+      display: flex; flex-direction: column; overflow: hidden;
       background: #FFFFFF; border: 1px solid var(--border-strong);
       border-top: 3.5px solid var(--steel-blue); border-radius: var(--radius-lg);
       box-shadow: var(--shadow-lg);
+      opacity: 0; visibility: hidden; transform: translateY(18px) scale(0.96);
+      transform-origin: bottom right;
+      transition: opacity 0.24s var(--ease-spring), transform 0.28s var(--ease-spring), visibility 0.24s;
     }
-    .spraygpt-panel.open { display: flex; }
+    .spraygpt-panel.open {
+      opacity: 1; visibility: visible; transform: translateY(0) scale(1);
+    }
     .spraygpt-head {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0.9rem 1.1rem; background: var(--slate-950); color: #FFFFFF;
+      padding: 0.9rem 1.1rem; background: linear-gradient(110deg, var(--slate-950), #142B48); color: #FFFFFF;
+      border-bottom: 2px solid var(--copper);
     }
-    .spraygpt-head small { display: block; font-family: var(--font-mono); color: #FDBA74; font-size: 0.68rem; }
+    .spraygpt-head small { display: block; font-family: var(--font-mono); color: #FDBA74; font-size: 0.67rem; }
     .spraygpt-messages {
-      padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.7rem;
-      background: var(--bg-canvas); flex: 1;
+      padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem;
+      background: var(--bg-canvas); flex: 1; scroll-behavior: smooth;
     }
     .spraygpt-msg {
-      padding: 0.72rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.86rem; line-height: 1.55;
-      max-width: 90%;
+      padding: 0.72rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.85rem; line-height: 1.55;
+      max-width: 92%; animation: fadeIn 0.22s var(--ease-spring);
     }
-    .spraygpt-msg.bot { background: #FFFFFF; border: 1px solid var(--border); color: var(--text-primary); align-self: flex-start; }
-    .spraygpt-msg.user { background: var(--steel-blue); color: #FFFFFF; align-self: flex-end; }
-    .spraygpt-form { display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--border); background: #FFFFFF; }
+    .spraygpt-msg.bot {
+      background: #FFFFFF; border: 1px solid var(--border); color: var(--text-primary);
+      align-self: flex-start; border-left: 3px solid var(--steel-blue);
+    }
+    .spraygpt-msg.user {
+      background: var(--steel-blue); color: #FFFFFF; align-self: flex-end;
+    }
+    .spraygpt-typing {
+      display: inline-flex; gap: 4px; padding: 0.65rem 0.85rem; align-self: flex-start;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    }
+    .spraygpt-typing span {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--steel-blue);
+      animation: sgBounce 1.1s infinite ease-in-out;
+    }
+    .spraygpt-typing span:nth-child(2) { animation-delay: 0.16s; }
+    .spraygpt-typing span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes sgBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .spraygpt-form {
+      display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--border); background: #FFFFFF;
+    }
     .spraygpt-form input {
       flex: 1; padding: 0.62rem 0.78rem; border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm); font-size: 0.86rem;
+      border-radius: var(--radius-sm); font-size: 0.86rem; outline: none; transition: var(--transition);
     }
-       .spraygpt-chips {
-      display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.15rem;
-    }
+    .spraygpt-form input:focus { border-color: var(--steel-blue); box-shadow: 0 0 0 3px var(--steel-blue-soft); }
+    .spraygpt-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; }
     .spraygpt-chip {
-      padding: 0.34rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
+      padding: 0.36rem 0.68rem; border-radius: 999px; font-size: 0.74rem; font-weight: 600;
       background: #FFFFFF; color: var(--steel-blue); border: 1px solid var(--border-strong);
       transition: var(--transition); cursor: pointer;
     }
     .spraygpt-chip:hover {
       background: var(--steel-blue); color: #FFFFFF; border-color: var(--steel-blue);
+      transform: translateY(-1px);
     }
     .spraygpt-action-btn {
-      margin-top: 0.45rem; display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.38rem 0.72rem; border-radius: var(--radius-sm); font-size: 0.76rem; font-weight: 600;
+      margin-top: 0.5rem; display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.38rem 0.75rem; border-radius: var(--radius-sm); font-size: 0.76rem; font-weight: 600;
       background: var(--copper-soft); color: var(--copper); border: 1px solid rgba(184, 82, 32, 0.35);
       cursor: pointer; transition: var(--transition);
     }
-    .spraygpt-action-btn:hover { background: var(--copper); color: #FFFFFF; }  
+    .spraygpt-action-btn:hover { background: var(--copper); color: #FFFFFF; transform: translateX(2px); }
+    @media (max-width: 580px) {
+      .spraygpt-fab { right: 1rem; bottom: 1rem; padding: 0.75rem 1.05rem; }
+      .spraygpt-panel { right: 1rem; left: 1rem; bottom: 4.75rem; width: auto; height: min(520px, calc(100dvh - 6rem)); }
+    }
   </style>
 </head>
 <body>
