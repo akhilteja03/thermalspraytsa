@@ -5276,11 +5276,6 @@ researchers: {
               mode = 'gone';
               fleeTimer = 0;
             }
-          }
-            if (robotX < -45 || robotX > W + 45 || fleeTimer > 4.5) {
-              mode = 'gone';
-              fleeTimer = 0;
-            }
           } else if (mode === 'gone') {
             fleeTimer += dt;
             botBounds = { x: -999, y: -999, r: 28 };
