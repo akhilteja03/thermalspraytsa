@@ -4814,7 +4814,8 @@ researchers: {
       }
 
       // M. FAQ keyword match
-      const words = q.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !stopWords.has(w));
+            const faqStopWords = new Set(['who', 'is', 'are', 'was', 'the', 'what', 'where', 'tell', 'me', 'about', 'from', 'in', 'of', 'at', 'please']);
+      const words = q.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !faqStopWords.has(w));
       let bestFaq = null, bestScore = 0;
       FAQS.forEach(f => {
         const hay = (f.q + ' ' + f.a).toLowerCase();
