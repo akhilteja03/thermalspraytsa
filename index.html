@@ -2349,7 +2349,10 @@
   </footer>
 
   <div class="toast" id="toast"></div>
-    <button type="button" class="spraygpt-fab tactile" onclick="toggleSprayGPT()" aria-expanded="false" aria-controls="spraygptPanel">
+  <canvas class="spraygpt-plume-canvas" id="spraygptPlume" aria-hidden="true"></canvas>
+
+  <button type="button" class="spraygpt-fab tactile" id="spraygptFab" onclick="toggleSprayGPT()" aria-expanded="false" aria-controls="spraygptPanel">
+    <span class="spraygpt-fab-dot" aria-hidden="true"></span>
     <span>SprayGPT</span>
   </button>
 
@@ -2357,15 +2360,16 @@
     <div class="spraygpt-head">
       <div>
         <strong>SprayGPT</strong>
-        <small>TSGA Site &amp; Technical Assistant</small>
+        <small>● TSGA Interactive Assistant</small>
       </div>
-      <button type="button" style="color:#CBD5E1; font-size:1.2rem;" onclick="toggleSprayGPT()" aria-label="Close SprayGPT">×</button>
+      <div style="display:flex; gap:0.4rem; align-items:center;">
+        <button type="button" style="color:#CBD5E1; font-size:0.78rem; font-family:var(--font-mono);" onclick="resetSprayGPT()" title="Reset Chat">Reset</button>
+        <button type="button" style="color:#CBD5E1; font-size:1.25rem; line-height:1;" onclick="toggleSprayGPT()" aria-label="Close SprayGPT">×</button>
+      </div>
     </div>
-    <div class="spraygpt-messages" id="spraygptMessages">
-      <div class="spraygpt-msg bot">Ask me about TSGA processes (HVOF, HVOLF, APS, Cold Spray), powders/wires, Flame Spray parameters, or ITSS 2027.</div>
-    </div>
+    <div class="spraygpt-messages" id="spraygptMessages"></div>
     <form class="spraygpt-form" onsubmit="sendSprayGPT(event)">
-      <input type="text" id="spraygptInput" placeholder="Ask about this website..." required />
+      <input type="text" id="spraygptInput" placeholder="Type your question (e.g. HVOF, WC-10Co, ITSS 2027)..." required />
       <button type="submit" class="btn btn-copper btn-sm tactile">Send</button>
     </form>
   </aside>
