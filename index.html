@@ -4992,15 +4992,16 @@ researchers: {
       headCanvas.addEventListener('pointerdown', e => checkTouch(e.clientX, e.clientY, true));
       headCanvas.addEventListener('pointerleave', () => { headCanvas.style.cursor = 'default'; });
 
-      function drawTouchWarning(ctx, x, topY, W) {
+            function drawTouchWarning(ctx, x, topY, W) {
         const label = "don't touch me";
         ctx.save();
         ctx.font = '600 8.5px "IBM Plex Mono", monospace';
         const padX = 6;
         const boxW = ctx.measureText(label).width + padX * 2;
         const boxH = 14;
-        const bx = Math.max(4, Math.min(W - boxW - 4, x - boxW * 0.5));
-        const by = Math.max(2, topY - boxH - 4);
+        const rightLimit = W - 118;
+        const bx = Math.max(4, Math.min(rightLimit - boxW, x - boxW * 0.5));
+        const by = Math.max(18, topY - boxH - 4);
 
         ctx.fillStyle = 'rgba(11, 18, 32, 0.92)';
         ctx.strokeStyle = 'rgba(253, 186, 116, 0.78)';
