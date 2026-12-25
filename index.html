@@ -4470,34 +4470,32 @@ researchers: {
         return;
       }
 
-      // Directory search (people / organizations)
-      for (const [key, cat] of Object.entries(DIRECTORY_DATA)) {
-        const hit = cat.members.find(m =>
-          m.name.toLowerCase().includes(q) || m.org.toLowerCase().includes(q)
-        );
-        if (hit && q.length >= 3) {
+      // Directory search (handles "who is harpreet singh", "tell me about...", etc.)
+      const stopWords = new Set(['who', 'is', 'are', 'was', 'the', 'what', 'where', 'tell', 'me', 'about', 'from', 'in', 'of', 'at', 'prof', 'dr', 'mr', 'ms', 'pls', 'please']);
+      const dirTokens = q.replace(/[^\w\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !stopWords.has(w));
+      if (dirTokens.length > 0) {
+        let bestMember = null, bestKey = null, bestCat = null, bestScore = 0;
+        for (const [key, cat] of Object.entries(DIRECTORY_DATA)) {
+          for (const m of cat.members) {
+            const hay = `${m.name} ${m.role} ${m.org} ${m.country}`.toLowerCase();
+            const score = dirTokens.reduce((acc, w) => acc + (hay.includes(w) ? 1 : 0), 0);
+            if (score > bestScore) {
+              bestScore = score;
+              bestMember = m;
+              bestKey = key;
+              bestCat = cat;
+            }
+          }
+        }
+        if (bestMember && (bestScore === dirTokens.length || bestScore >= 2)) {
           appendSprayGPTMsg(
             'bot',
-            `${hit.name} — ${hit.role}, ${hit.org} (${hit.country}) [listed under ${cat.title}].`,
-            { label: `Open ${cat.title} →`, run: () => openDirectory(key) }
+            `${bestMember.name} — ${bestMember.role}, ${bestMember.org} (${bestMember.country}) [listed under ${bestCat.title}].`,
+            { label: `Open ${bestCat.title} →`, run: () => openDirectory(bestKey) }
           );
           renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
           return;
         }
-      }
-
-      // Direct Technology match
-      const techHit = TECHNOLOGIES.find(t =>
-        q.includes(t.id) || t.name.toLowerCase().includes(q) || (q.includes('cold spray') && t.id === 'cold-spray') || (q.includes('plasma') && t.id === 'aps')
-      );
-      if (techHit) {
-        appendSprayGPTMsg(
-          'bot',
-          `${techHit.name}: ${techHit.short}`,
-          { label: `Open ${techHit.name} →`, run: () => openTechDetail(techHit.id) }
-        );
-        renderSprayGPTChips(SPRAYGPT_FLOW.tech.chips);
-        return;
       }
 
       // Powder / Wire search
