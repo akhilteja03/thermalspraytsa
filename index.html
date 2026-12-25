@@ -89,7 +89,32 @@
     .brand-name { font-weight: 700; font-size: 0.93rem; letter-spacing: -0.01em; white-space: nowrap; color: #FFFFFF; }
     .brand-tag { font-family: var(--font-mono); font-size: 0.62rem; color: #94A3B8; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
     .footer-brand .brand-tag { text-transform: lowercase; letter-spacing: 0.02em; font-size: 0.72rem; }
+    .footer-brand .brand-tag { text-transform: lowercase; letter-spacing: 0.02em; font-size: 0.72rem; }
 
+    /* TSGA Image Logo */
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      display: block;
+      border-radius: 3px;
+      mix-blend-mode: lighten;
+      transition: var(--transition);
+    }
+    .brand:hover .brand-logo-img {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+    .footer-brand .brand-logo-img {
+      height: 52px;
+      max-width: 260px;
+    }
+    @media (max-width: 580px) {
+      .brand-logo-img { height: 34px; max-width: 175px; }
+    }
+
+    .nav-menu { display: flex; align-items: center; gap: 0.12rem; flex-wrap: nowrap; }
     .nav-menu { display: flex; align-items: center; gap: 0.12rem; flex-wrap: nowrap; }
     .nav-item { position: relative; }
     .mobile-only-nav { display: none; }
