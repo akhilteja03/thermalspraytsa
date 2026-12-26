@@ -4749,15 +4749,20 @@ async function loadSprayGPTPdfIndex() {
 
   return SPRAYGPT_PDF_CHUNKS
     .map(chunk => {
-      const hay = chunk.text.toLowerCase();
+      const hay = `${chunk.source} ${chunk.text}`.toLowerCase();
       let score = 0;
+      let matchedTerms = 0;
       for (const term of terms) {
-        if (hay.includes(term)) score += hay.split(term).length - 1;
+        const count = hay.split(term).length - 1;
+        if (count > 0) {
+          matchedTerms++;
+          score += count * (term.length >= 5 ? 2 : 1);
+        }
       }
-      return { chunk, score };
+      return { chunk, score, matchedTerms };
     })
     .filter(x => x.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => (b.matchedTerms - a.matchedTerms) || (b.score - a.score))
     .slice(0, 2);
 }
 
@@ -4865,7 +4870,7 @@ async function loadSprayGPTPdfIndex() {
        // O1. Prefer PDF chunks when query asks about specific paper/research details
 const isResearchLookup = /\b(max phase|anneal|intermetallic|cryomill|seahawk|pgds|vcs|mwcnt|tgo|decarburiz|bow shock|adiabatic|slerp|table \d|fig\.?\s*\d|ref\.?\s*\d)\b/.test(q);
 const earlyPdfHits = searchSprayGPTPdfs(rawPrompt);
-if (earlyPdfHits.length && (isResearchLookup || earlyPdfHits[0].score >= 4)) {
+if (earlyPdfHits.length && (isResearchLookup || earlyPdfHits[0].matchedTerms >= 2 || earlyPdfHits[0].score >= 3)) {
   const formatted = earlyPdfHits
     .map(({ chunk }) => `[${chunk.source}, p.${chunk.page}] ${chunk.text}`)
     .join('\n\n');
