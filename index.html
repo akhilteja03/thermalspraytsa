@@ -4432,7 +4432,7 @@ researchers: {
       if (!box) return;
       box.innerHTML = '';
       appendSprayGPTMsg('bot', 'Hi! Hello and welcome to Thermal Spray Global Association (TSGA). How may I help you today?');
-      renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+      renderSprayGPTChips(SPRAYGPT_MENU_CHIPS); 
     }
 
     function resetSprayGPT() {
@@ -4475,12 +4475,15 @@ function loadSprayGPTMemory() {
     const raw = localStorage.getItem(SPRAYGPT_MEMORY_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
     return {
-      profile: { preferredProcess: parsed?.profile?.preferredProcess || null },
+      profile: {
+        preferredProcess: parsed?.profile?.preferredProcess || null,
+        userName: parsed?.profile?.userName || null
+      },
       history: Array.isArray(parsed?.history) ? parsed.history.slice(-12) : [],
       feedback: Array.isArray(parsed?.feedback) ? parsed.feedback.slice(-50) : []
     };
   } catch (_) {
-    return { profile: { preferredProcess: null }, history: [], feedback: [] };
+    return { profile: { preferredProcess: null, userName: null }, history: [], feedback: [] };
   }
 }
 
@@ -4796,9 +4799,28 @@ async function loadSprayGPTPdfIndex() {
     function respondSprayGPT(rawPrompt) {
       const q = rawPrompt.toLowerCase().trim();
 
-      // A. Greetings
+      // A. Name Introduction & Personalized Greetings
+      const nameMatch = rawPrompt.match(/\b(?:i am|i'm|im|my name is|this is|call me)\s+([a-zA-Z]{2,20})\b/i);
+      if (nameMatch) {
+        const picked = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1).toLowerCase();
+        spraygptSession.profile.userName = picked;
+        saveSprayGPTMemory();
+        appendSprayGPTMsg(
+          'bot',
+          `Hello ${picked}! How may I help you today?`,
+          null,
+          'SprayGPT'
+        );
+        renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+        return;
+      }
+
       if (/^(hi|hello|hey|hii+|namaste|good morning|good afternoon|good evening)\b/.test(q)) {
-        appendSprayGPTMsg('bot', "Hi! I'm SprayGPT, your TSGA assistant. How may I help you today?", null, 'SprayGPT');
+        const uname = spraygptSession.profile.userName;
+        const greeting = uname
+          ? `Hello ${uname}! How may I help you today?`
+          : "Hi! I'm SprayGPT, your TSGA assistant. How may I help you today?";
+        appendSprayGPTMsg('bot', greeting, null, 'SprayGPT');
         renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
         return;
       }
@@ -5061,7 +5083,12 @@ if (pdfHits.length) {
       if (!prompt) return;
       input.value = '';
       appendSprayGPTMsg('user', prompt);
-      showTypingAndReply(() => respondSprayGPT(prompt));
+      showTypingAndReply(async () => {
+        if (SPRAYGPT_PDF_STATUS === 'idle' || SPRAYGPT_PDF_STATUS === 'loading') {
+          await loadSprayGPTPdfIndex();
+        }
+        respondSprayGPT(prompt);
+      });
     }
                   /* ========================================================================
        SPRAYGPT BANNER ANIMATION v4 — Slow Walk, No Coating, Hover/Click Flee
