@@ -4862,7 +4862,22 @@ async function loadSprayGPTPdfIndex() {
         renderSprayGPTChips(SPRAYGPT_FLOW.contact.chips);
         return;
       }
-
+       // O1. Prefer PDF chunks when query asks about specific paper/research details
+const isResearchLookup = /\b(max phase|anneal|intermetallic|cryomill|seahawk|pgds|vcs|mwcnt|tgo|decarburiz|bow shock|adiabatic|slerp|table \d|fig\.?\s*\d|ref\.?\s*\d)\b/.test(q);
+const earlyPdfHits = searchSprayGPTPdfs(rawPrompt);
+if (earlyPdfHits.length && (isResearchLookup || earlyPdfHits[0].score >= 4)) {
+  const formatted = earlyPdfHits
+    .map(({ chunk }) => `[${chunk.source}, p.${chunk.page}] ${chunk.text}`)
+    .join('\n\n');
+  appendSprayGPTMsg(
+    'bot',
+    `From your uploaded PDFs:\n\n${formatted}`,
+    null,
+    earlyPdfHits[0].chunk.source
+  );
+  renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+  return;
+}
       // J. Direct Technology match
       const techHits = findMentionedTechs(q);
       if (techHits.length === 1) {
