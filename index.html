@@ -9,14 +9,11 @@
   <meta property="og:description" content="Connecting Researchers with the Industry in thermal spray technology." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.thermalsprayglobal.com" />
-  <link rel="icon" type="image/svg+xml" href="./domain-logo.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="./domain-logo.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./domain-logo.png" />
-  <link rel="apple-touch-icon" href="./domain-logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script defer src="/_vercel/insights/script.js"></script>
 
   <style>
     :root {
@@ -93,6 +90,7 @@
     .brand-name { font-weight: 700; font-size: 0.93rem; letter-spacing: -0.01em; white-space: nowrap; color: #FFFFFF; }
     .brand-tag { font-family: var(--font-mono); font-size: 0.62rem; color: #94A3B8; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
     .footer-brand .brand-tag { text-transform: lowercase; letter-spacing: 0.02em; font-size: 0.72rem; }
+    .footer-brand .brand-tag { text-transform: lowercase; letter-spacing: 0.02em; font-size: 0.72rem; }
 
     /* TSGA Image Logo */
     .brand-logo-img {
@@ -116,6 +114,8 @@
     @media (max-width: 580px) {
       .brand-logo-img { height: 34px; max-width: 175px; }
     }
+
+    .nav-menu { display: flex; align-items: center; gap: 0.12rem; flex-wrap: nowrap; }
     .nav-menu { display: flex; align-items: center; gap: 0.12rem; flex-wrap: nowrap; }
     .nav-item { position: relative; }
     .mobile-only-nav { display: none; }
@@ -424,55 +424,29 @@
       .newsletter-form { flex-direction: column; }
     }
     @media (max-width: 580px) {
-      .container { padding: 0 1rem; }
-      .section { padding: 2.65rem 0; }
-      .page-banner { padding: 2.35rem 0 2rem; }
-      .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 1rem; }
-
-      /* Mobile Header: crisp logo + hamburger button with zero overflow */
-      .site-header { min-height: 62px; padding: 0.5rem 0; }
-      .nav-wrapper { gap: 0.5rem; min-height: 44px; }
-      .brand { gap: 0.45rem; min-width: 0; flex: 1; overflow: hidden; }
-      .brand-logo-img { height: 28px; max-width: 104px; width: auto; flex-shrink: 0; }
-      .site-header .brand-text { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
-      .site-header .brand-name {
-        font-size: 0.72rem;
-        line-height: 1.15;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .site-header .brand-tag { display: none; }
-      .nav-actions { gap: 0.35rem; flex-shrink: 0; }
+      .container { padding: 0 1.05rem; }
+      .section { padding: 2.85rem 0; }
+      .page-banner { padding: 2.5rem 0 2.15rem; }
+      .grid-3, .grid-4 { grid-template-columns: 1fr; gap: 1.1rem; }
+      .site-header { min-height: 64px; padding: 0.5rem 0; }
+      .brand { gap: 0.55rem; min-width: 0; }
+      .brand-mark { width: 36px; height: 34px; font-size: 0.72rem; }
+      .brand-name { font-size: 0.8rem; white-space: normal; line-height: 1.15; }
+      .brand-tag { font-size: 0.54rem; }
       .nav-actions .btn { display: none; }
-      .mobile-toggle { display: block; font-size: 1.25rem; padding: 0.3rem 0.45rem; flex-shrink: 0; }
       .mobile-only-nav { display: block; margin-top: 0.5rem; }
-
-      /* Hero & ITSS 2027 Card */
-      .hero { min-height: auto; padding: 2rem 0 6.5rem; }
-      .hero-badge { font-size: 0.62rem; letter-spacing: 0.07em; margin-bottom: 0.9rem; }
-      .hero h1 { font-size: 1.38rem; white-space: normal; line-height: 1.2; margin-bottom: 0.55rem; }
-      .hero-tagline { font-size: 0.92rem; margin-bottom: 0.7rem; }
-      .hero-desc { font-size: 0.84rem; line-height: 1.55; margin-bottom: 1.15rem; }
-      .hero-workshop-title { font-size: 0.88rem; }
-      .hero-workshop-sub { font-size: 0.74rem; }
+      .hero { min-height: auto; padding: 2.75rem 0 14.5rem; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero-tagline { font-size: 1.02rem; }
+      .hero-desc { font-size: 0.93rem; margin-bottom: 1.5rem; }
       .hero-cta { flex-direction: column; gap: 0.65rem; }
       .hero-cta .btn { width: 100%; }
-      .hero-workshop-card {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.85rem;
-        padding: 1rem;
-        margin-bottom: 1.5rem;
-      }
-      .hero-workshop-card .btn { width: 100%; }
-      .hero-pillars { gap: 0.5rem 0.85rem; font-size: 0.66rem; padding-top: 1.1rem; }
-
-      /* Cards, Stats, Tabs & Forms */
+      .hero-workshop-card { padding: 0.85rem 1rem; margin-bottom: 1.5rem; }
+      .hero-pillars { gap: 0.65rem 0.9rem; font-size: 0.68rem; padding-top: 1.15rem; }
       .materials-stats { grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
-      .stat-tile { padding: 0.75rem 0.55rem; text-align: center; }
-      .stat-tile .stat-num { font-size: 1.2rem; }
-      .stat-tile .stat-label { font-size: 0.56rem; letter-spacing: 0.04em; }
+      .stat-tile { padding: 0.75rem 0.65rem; text-align: center; }
+      .stat-tile .stat-num { font-size: 1.25rem; }
+      .stat-tile .stat-label { font-size: 0.58rem; letter-spacing: 0.04em; }
       .spec-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
       .spec-card { padding: 0.7rem 0.75rem; }
       .spec-val { font-size: 0.8rem; }
@@ -480,17 +454,17 @@
       .mat-tab { flex: 1; justify-content: center; padding: 0.55rem 0.4rem; font-size: 0.78rem; gap: 0.3rem; }
       .filter-pills { gap: 0.38rem; }
       .pill { padding: 0.42rem 0.75rem; font-size: 0.76rem; }
-      .kb-reference-panel { padding: 1.1rem; }
-      .kb-list-box { padding: 1rem; }
-      .info-callout { padding: 1.15rem 1.1rem; }
-      .contact-form { padding: 1.25rem; }
-      .faq-question { padding: 0.95rem 1.05rem; font-size: 0.91rem; }
-      .faq-item.open .faq-answer { padding: 0 1.05rem 1.05rem; }
-      .tech-schematic-box { height: 215px; margin-bottom: 1.35rem; }
-      .tech-schematic-caption { font-size: 0.58rem; top: 0.55rem; left: 0.6rem; padding: 0.2rem 0.45rem; }
-      .coming-soon-card { padding: 2.1rem 1.15rem; }
-      .modal-overlay { padding: 0.8rem; }
-      .modal-card { padding: 1.25rem; }
+      .kb-reference-panel { padding: 1.15rem; }
+      .kb-list-box { padding: 1.1rem; }
+      .info-callout { padding: 1.2rem 1.15rem; }
+      .contact-form { padding: 1.35rem; }
+      .faq-question { padding: 1rem 1.1rem; font-size: 0.92rem; }
+      .faq-item.open .faq-answer { padding: 0 1.1rem 1.1rem; }
+      .tech-schematic-box { height: 220px; margin-bottom: 1.5rem; }
+      .tech-schematic-caption { font-size: 0.6rem; top: 0.6rem; left: 0.65rem; padding: 0.2rem 0.5rem; }
+      .coming-soon-card { padding: 2.25rem 1.25rem; }
+      .modal-overlay { padding: 0.85rem; }
+      .modal-card { padding: 1.35rem; }
       .toast { left: 1rem; right: 1rem; bottom: 1rem; text-align: center; }
     }
     /* FEATURED DROPDOWN LINK */
@@ -1236,6 +1210,14 @@
       cursor: default;
       z-index: 1 !important;
     }
+        #sgFalloutCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
     .spraygpt-head small { display: block; font-family: var(--font-mono); color: #FDBA74; font-size: 0.67rem; }
     .spraygpt-messages {
       padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.65rem;
@@ -1372,7 +1354,7 @@
         </div>
 
         <div class="nav-item"><a href="#research" class="nav-link tactile" data-page="research" onclick="navigate('research')">Research & Publications</a></div>
-        <div class="nav-item"><a href="#workshops" class="nav-link tactile" data-page="workshops" onclick="navigate('workshops')">ITSS 2027</a></div>
+        <div class="nav-item"><a href="#workshops" class="nav-link tactile" data-page="workshops" onclick="navigate('workshops')">Workshops & Events</a></div>
         <div class="nav-item"><a href="#about" class="nav-link tactile" data-page="about" onclick="navigate('about')">About</a></div>
         <div class="nav-item"><a href="#profile" class="nav-link tactile" data-page="profile" onclick="navigate('profile')">My Profile</a></div>
         <div class="nav-item mobile-only-nav"><a href="#contact" class="btn btn-copper btn-sm tactile" style="width:100%;" onclick="navigate('contact')">Contact Us</a></div>
@@ -2472,13 +2454,14 @@
       <canvas id="sgBannerCanvas" aria-hidden="true"></canvas>
       <div>
         <strong>SprayGPT</strong>
-        <small id="spraygptPdfStatus">● TSGA Interactive Assistant · PDFs: checking</small>
+        <small>● TSGA Interactive Assistant</small>
       </div>
       <div style="display:flex; gap:0.4rem; align-items:center; align-self:flex-start; margin-top:-0.25rem;">
         <button type="button" style="color:#CBD5E1; font-size:0.78rem; font-family:var(--font-mono);" onclick="resetSprayGPT()" title="Reset Chat">Reset</button>
         <button type="button" style="color:#CBD5E1; font-size:1.25rem; line-height:1;" onclick="toggleSprayGPT()" aria-label="Close SprayGPT">×</button>
       </div>
     </div>
+    <canvas id="sgFalloutCanvas" aria-hidden="true"></canvas>
     <div class="spraygpt-messages" id="spraygptMessages"></div>
     <form class="spraygpt-form" onsubmit="sendSprayGPT(event)">
       <input type="text" id="spraygptInput" placeholder="Type your question (e.g. HVOF, WC-10Co, ITSS 2027)..." required />
@@ -3302,39 +3285,17 @@ researchers: {
     ];
 
     /* TECHNOLOGIES */
-    const TECH_CARD_META = {
-      hvof: { tag: 'Supersonic Gas Flame', accent: '#EA580C', glow: 'rgba(234,88,12,0.35)', metric: '500–1200 m/s · <1% Porosity' },
-      hvolf: { tag: 'Kerosene + Barrel', accent: '#7C3AED', glow: 'rgba(124,58,237,0.35)', metric: '620–827 kPa · 133+ dBA' },
-      aps: { tag: 'Plasma Jet · Ceramics', accent: '#0284C7', glow: 'rgba(2,132,199,0.38)', metric: '6000–15,000 °C · Radial Feed' },
-      flame: { tag: 'LVOF · Powder / Wire / Rod', accent: '#DC2626', glow: 'rgba(220,38,38,0.32)', metric: '50–100 m/s · Field Ready' },
-      arc: { tag: 'Twin-Wire DC Arc', accent: '#0891B2', glow: 'rgba(8,145,178,0.35)', metric: '5–30 kg/h · Solid & Cored' },
-      'cold-spray': { tag: 'de Laval Solid-State', accent: '#38BDF8', glow: 'rgba(56,189,248,0.35)', metric: '300–1400 m/s · No Melting' }
-    };
-
     function renderTechnologies() {
       document.getElementById('techDropdown').innerHTML =
         `<a href="#thermal-spray-overview" class="dropdown-featured" onclick="navigate('thermal-spray-overview')">Thermal Spray (Flowchart & Guns)</a>` +
         TECHNOLOGIES.map(t => `<a href="#tech-${t.id}" onclick="openTechDetail('${t.id}')">${t.name}</a>`).join('');
 
-      document.getElementById('allTechGrid').innerHTML = TECHNOLOGIES.map(t => {
-        const m = TECH_CARD_META[t.id] || { tag: 'Thermal Spray', accent: '#B85220', glow: 'rgba(184,82,32,0.3)', metric: 'Process Reference' };
-        return `
-          <article class="card haptic-surface tactile" style="cursor:pointer;" onclick="openTechDetail('${t.id}')">
-            <div class="card-img" style="background:radial-gradient(circle at 72% 50%, ${m.glow}, transparent 60%), linear-gradient(125deg, #070D17 0%, #111F36 100%); display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.2rem;">
-              <span class="card-badge">${t.id.toUpperCase()}</span>
-              <svg viewBox="0 0 220 90" width="100%" height="100%" style="max-width:230px; opacity:0.92;" aria-hidden="true">
-                <rect x="8" y="34" width="54" height="22" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
-                <polygon points="62,38 86,42 86,48 62,52" fill="#334155" stroke="#CBD5E1" stroke-width="1.2"/>
-                <polygon points="86,43 186,20 186,70 86,47" fill="${m.accent}" fill-opacity="0.28"/>
-                <line x1="88" y1="45" x2="188" y2="45" stroke="${m.accent}" stroke-width="2.5" stroke-dasharray="10 6"/>
-                <rect x="196" y="14" width="12" height="62" rx="2" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
-              </svg>
-              <span style="position:absolute; bottom:0.65rem; left:0.75rem; font-family:var(--font-mono); font-size:0.68rem; color:#E2E8F0; background:rgba(7,13,23,0.78); padding:0.18rem 0.5rem; border-radius:3px;">${m.metric}</span>
-            </div>
-            <div class="card-body"><h3 class="card-title">${t.name}</h3><p class="card-text">${t.short}</p><span class="card-link">Read Technical Reference →</span></div>
-          </article>
-        `;
-      }).join('');
+      document.getElementById('allTechGrid').innerHTML = TECHNOLOGIES.map(t => `
+        <article class="card haptic-surface tactile" style="cursor:pointer;" onclick="openTechDetail('${t.id}')">
+          <div class="card-img"><img src="${t.img}" alt="${t.name}" loading="lazy" /><span class="card-badge">${t.id.toUpperCase()}</span></div>
+          <div class="card-body"><h3 class="card-title">${t.name}</h3><p class="card-text">${t.short}</p><span class="card-link">Read Technical Reference →</span></div>
+        </article>
+      `).join('');
     }
 
     function renderProcessGuns() {
@@ -3493,58 +3454,87 @@ researchers: {
     const PROCESS_PARAMETER_SHEETS = {
       'Flame Spray (LVOF)': {
         hasValues: true,
-        note: 'Standard values are populated for Flame Spray (LVOF) only.',
+        note: 'Reference sheet from TSGA Flame Spray (LVOF) parameter record (02. Spray Parameters).',
         rows: [
-          { sno: '1.', section: 'Fuel', type: 'Acetylene', pressure: '1.0–1.2 Kg/cm²', flow: '20–25 NLPM' },
-          { sno: '2.', section: 'Oxygen', type: 'O₂', pressure: '2–3 Kg/cm²', flow: '40–50 NLPM' },
-          { sno: '3.', section: 'Carrier Gas', type: 'Nitrogen', pressure: '4–6 bar', flow: '10–15 SCFH' },
-          { sno: '4.', section: 'Air', type: '—', pressure: 'NA', flow: 'NA' },
-          { sno: '5.', section: 'Powder Feeder', type: 'Volumetric Feed', pressure: '—', flow: '20–25 gm/min' }
+          { sno: '1.', group: 'Fuel', param: 'Flowmeter Type', standard: '3GF' },
+          { sno: '1.', group: 'Fuel', param: 'Type', standard: 'Acetylene' },
+          { sno: '1.', group: 'Fuel', param: 'Pressure', standard: '1.0–1.2 Kg/cm²' },
+          { sno: '1.', group: 'Fuel', param: 'Flow', standard: '20–25 NLPM' },
+          { sno: '2.', group: 'Oxygen', param: 'Flowmeter Type', standard: '3GF' },
+          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '2–3 Kg/cm²' },
+          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '40–50 NLPM' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flowmeter Type', standard: 'Rotameter' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type', standard: 'Nitrogen' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Pressure', standard: '4–6 bar' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flow', standard: '10–15 SCFH' },
+          { sno: '4.', group: 'Air', param: 'Flowmeter Type / Pressure / Flow', standard: 'NA' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Type', standard: 'Volumetric Feed' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Feed Rate', standard: '20–25 gm/min' }
         ]
       },
       'HVOF': {
         hasValues: false,
-        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
+        note: 'Format template only — standard values to be added.',
         rows: [
-          { sno: '1.', section: 'Fuel', type: '', pressure: '', flow: '' },
-          { sno: '2.', section: 'Oxygen', type: '', pressure: '', flow: '' },
-          { sno: '3.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
-          { sno: '4.', section: 'Air / Cooling', type: '', pressure: '', flow: '' },
-          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
+          { sno: '1.', group: 'Fuel', param: 'Flowmeter / Regulator Type', standard: '' },
+          { sno: '1.', group: 'Fuel', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Fuel', param: 'Pressure', standard: '' },
+          { sno: '1.', group: 'Fuel', param: 'Flow', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flowmeter / Regulator Type', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flowmeter Type', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Pressure', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Flow', standard: '' },
+          { sno: '4.', group: 'Cooling / Air', param: 'Pressure / Flow', standard: '' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '6.', group: 'Spray Geometry', param: 'Barrel Length / Stand-Off Distance', standard: '' }
         ]
       },
       'HVOLF': {
         hasValues: false,
-        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
+        note: 'Format template only — standard values to be added.',
         rows: [
-          { sno: '1.', section: 'Liquid Fuel', type: '', pressure: '', flow: '' },
-          { sno: '2.', section: 'Oxygen', type: '', pressure: '', flow: '' },
-          { sno: '3.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
-          { sno: '4.', section: 'Chamber / Cooling', type: '', pressure: '', flow: '' },
-          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
+          { sno: '1.', group: 'Liquid Fuel', param: 'Pump / Metering Type', standard: '' },
+          { sno: '1.', group: 'Liquid Fuel', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Liquid Fuel', param: 'Pressure', standard: '' },
+          { sno: '1.', group: 'Liquid Fuel', param: 'Flow', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flowmeter Type', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '' },
+          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
+          { sno: '4.', group: 'Chamber / Cooling', param: 'Chamber Pressure / Water Flow', standard: '' },
+          { sno: '5.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '6.', group: 'Spray Geometry', param: 'Barrel Length / Stand-Off Distance', standard: '' }
         ]
       },
       'Plasma Spray': {
         hasValues: false,
-        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
+        note: 'Format template only — standard values to be added.',
         rows: [
-          { sno: '1.', section: 'Primary Gas', type: '', pressure: '', flow: '' },
-          { sno: '2.', section: 'Secondary Gas', type: '', pressure: '', flow: '' },
-          { sno: '3.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
-          { sno: '4.', section: 'Cooling Water', type: '', pressure: '', flow: '' },
-          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
+          { sno: '1.', group: 'Primary Gas', param: 'Flowmeter / MFC Type', standard: '' },
+          { sno: '1.', group: 'Primary Gas', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Primary Gas', param: 'Pressure / Flow', standard: '' },
+          { sno: '2.', group: 'Secondary Gas', param: 'Type / Flow', standard: '' },
+          { sno: '3.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
+          { sno: '4.', group: 'Electrical', param: 'Current / Voltage / Power', standard: '' },
+          { sno: '5.', group: 'Cooling', param: 'Water Pressure / Flow', standard: '' },
+          { sno: '6.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '7.', group: 'Spray Geometry', param: 'Injector Type / Stand-Off Distance', standard: '' }
         ]
       },
       'Cold Spray': {
         hasValues: false,
-        aboveTableNote: 'Parameters depend on material critical velocity, powder to be sprayed, substrate material, and gas used.',
-        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
+        note: 'Format template only — standard values to be added.',
         rows: [
-          { sno: '1.', section: 'Propellant Gas', type: '', pressure: '', flow: '' },
-          { sno: '2.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
-          { sno: '3.', section: 'Pre-Heat', type: '', pressure: '', flow: '' },
-          { sno: '4.', section: 'Nozzle', type: '', pressure: '', flow: '' },
-          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
+          { sno: '1.', group: 'Propellant Gas', param: 'Type', standard: '' },
+          { sno: '1.', group: 'Propellant Gas', param: 'Pressure', standard: '' },
+          { sno: '1.', group: 'Propellant Gas', param: 'Pre-Heat Temperature', standard: '' },
+          { sno: '2.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
+          { sno: '3.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
+          { sno: '4.', group: 'Nozzle', param: 'Type / Material / Throat', standard: '' },
+          { sno: '5.', group: 'Spray Geometry', param: 'Stand-Off Distance / Angle / Traverse', standard: '' }
         ]
       }
     };
@@ -3565,25 +3555,21 @@ researchers: {
         const procNames = Object.keys(PROCESS_PARAMETER_SHEETS);
         const sheet = PROCESS_PARAMETER_SHEETS[activeParamProcess] || PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'];
         const rows = sheet.rows.filter(r =>
-          !q ||
-          r.section.toLowerCase().includes(q) ||
-          r.type.toLowerCase().includes(q) ||
-          r.pressure.toLowerCase().includes(q) ||
-          r.flow.toLowerCase().includes(q)
+          !q || r.group.toLowerCase().includes(q) || r.param.toLowerCase().includes(q) ||
+          r.standard.toLowerCase().includes(q)
         );
         panel.innerHTML = `
           <div class="kb-reference-panel">
             <div class="kb-ref-header">
               <div>
-                <span class="eyebrow">Spray Parameters · Process Selector</span>
+                <span class="eyebrow">Spray Parameters Log · Process Selector</span>
                 <h2>Process Parameters</h2>
-                <p>Values are populated for Flame Spray (LVOF) only; all other processes use the same table format.</p>
+                <p>Select a thermal spray process below to view its standard parameter sheet. Values are currently populated for Flame Spray (LVOF); other processes show the blank format.</p>
               </div>
             </div>
             <div class="pp-proc-bar" role="tablist">
               ${procNames.map(p => `<button type="button" class="pp-proc-btn tactile ${activeParamProcess === p ? 'active' : ''}" onclick="setParamProcess('${p}')">${p}</button>`).join('')}
             </div>
-            ${sheet.aboveTableNote ? `<div class="info-callout" style="margin-bottom:1rem; padding:0.95rem 1.15rem;"><p style="margin:0;">${sheet.aboveTableNote}</p></div>` : ''}
             <div class="pp-sheet-note">${sheet.note}</div>
             <div class="kb-table-wrap" style="margin-top:0;">
               <table class="kb-table">
@@ -3591,19 +3577,17 @@ researchers: {
                   <tr>
                     <th style="width:10%;">S.No.</th>
                     <th style="width:22%;">Section</th>
-                    <th style="width:22%;">Type / Feed</th>
-                    <th style="width:23%;">Pressure</th>
-                    <th style="width:23%;">Flow / Rate</th>
+                    <th style="width:38%;">Parameters</th>
+                    <th style="width:30%;">Standard Values</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${rows.map(r => `
                     <tr>
                       <td>${r.sno}</td>
-                      <td><strong>${r.section}</strong></td>
-                      <td>${r.type || '—'}</td>
-                      <td style="font-family:var(--font-mono); font-size:0.82rem;">${r.pressure || '—'}</td>
-                      <td style="font-family:var(--font-mono); font-size:0.82rem;">${r.flow || '—'}</td>
+                      <td><strong>${r.group}</strong></td>
+                      <td>${r.param}</td>
+                      <td style="font-family:var(--font-mono); font-size:0.82rem;">${r.standard || '<span style="color:var(--text-muted);">—</span>'}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -4436,14 +4420,11 @@ researchers: {
       if (!box) return;
       box.innerHTML = '';
       appendSprayGPTMsg('bot', 'Hi! Hello and welcome to Thermal Spray Global Association (TSGA). How may I help you today?');
-      renderSprayGPTChips(SPRAYGPT_MENU_CHIPS); 
+      renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
     }
 
     function resetSprayGPT() {
       triggerHaptic(HAPTICS.detent);
-      spraygptSession.history = [];
-      spraygptSession.profile.preferredProcess = null;
-      saveSprayGPTMemory();
       greetSprayGPT();
     }
 
@@ -4458,10 +4439,6 @@ researchers: {
           spraygptInitialized = true;
           greetSprayGPT();
         }
-        if (SPRAYGPT_PDF_STATUS === 'idle' || SPRAYGPT_PDF_STATUS === 'error') {
-          SPRAYGPT_PDF_STATUS = 'idle';
-          loadSprayGPTPdfIndex();
-        }
         setTimeout(() => document.getElementById('spraygptInput')?.focus(), 120);
       }
     }
@@ -4472,61 +4449,7 @@ researchers: {
       maxHistory: 6
     };
 
-    const SPRAYGPT_MEMORY_KEY = 'tsga_spraygpt_memory_v1';
-
-function loadSprayGPTMemory() {
-  try {
-    const raw = localStorage.getItem(SPRAYGPT_MEMORY_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
-    return {
-      profile: {
-        preferredProcess: parsed?.profile?.preferredProcess || null,
-        userName: parsed?.profile?.userName || null
-      },
-      history: Array.isArray(parsed?.history) ? parsed.history.slice(-12) : [],
-      feedback: Array.isArray(parsed?.feedback) ? parsed.feedback.slice(-50) : []
-    };
-  } catch (_) {
-    return { profile: { preferredProcess: null, userName: null }, history: [], feedback: [] };
-  }
-}
-
-function saveSprayGPTMemory() {
-  try {
-    localStorage.setItem(SPRAYGPT_MEMORY_KEY, JSON.stringify({
-      profile: spraygptSession.profile,
-      history: spraygptSession.history.slice(-12),
-      feedback: spraygptSession.feedback.slice(-50)
-    }));
-  } catch (_) {}
-}
-
-const spraygptSession = loadSprayGPTMemory();
-let SPRAYGPT_PDF_CHUNKS = [];
-let SPRAYGPT_PDF_STATUS = 'idle'; // 'idle' | 'loading' | 'loaded' | 'error'
-
-async function loadSprayGPTPdfIndex() {
-  if (SPRAYGPT_PDF_STATUS === 'loaded' || SPRAYGPT_PDF_STATUS === 'loading') return;
-  SPRAYGPT_PDF_STATUS = 'loading';
-  const statusEl = document.getElementById('spraygptPdfStatus');
-  if (statusEl) statusEl.textContent = '● TSGA Interactive Assistant · PDFs: checking';
-
-  try {
-    const res = await fetch('./data/spraygpt-pdfs.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    if (Array.isArray(data) && data.length) {
-      SPRAYGPT_PDF_CHUNKS = data;
-      SPRAYGPT_PDF_STATUS = 'loaded';
-      if (statusEl) statusEl.textContent = `● TSGA Interactive Assistant · PDFs: ready (${data.length.toLocaleString()} chunks)`;
-      return;
-    }
-    throw new Error('Empty PDF index');
-  } catch (_) {
-    SPRAYGPT_PDF_STATUS = 'error';
-    if (statusEl) statusEl.textContent = '● TSGA Interactive Assistant · PDFs: not found';
-  }
-}
+    const spraygptSession = { history: [], feedback: [] };
 
     /* 1. Conversational & Identity Rules */
     const SPRAYGPT_SMALLTALK = [
@@ -4715,7 +4638,6 @@ async function loadSprayGPTPdfIndex() {
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
       spraygptSession.history.push({ role, content: text });
-      saveSprayGPTMemory();
     }
 
     function showTypingAndReply(replyFn) {
@@ -4770,61 +4692,14 @@ async function loadSprayGPTPdfIndex() {
       box.appendChild(wrap);
       box.scrollTop = box.scrollHeight;
     }
-    function searchSprayGPTPdfs(rawQuery) {
-      if (!SPRAYGPT_PDF_CHUNKS.length) return [];
-      const stop = new Set(['the','and','for','with','what','how','why','is','are','of','in','to','on','a','an']);
-      const terms = rawQuery
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, ' ')
-        .split(/\s+/)
-        .filter(t => t.length > 2 && !stop.has(t));
-      if (!terms.length) return [];
-
-      return SPRAYGPT_PDF_CHUNKS
-        .map(chunk => {
-          const hay = `${chunk.source} ${chunk.text}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
-          let score = 0;
-          let matchedTerms = 0;
-          for (const term of terms) {
-            const count = hay.split(term).length - 1;
-            if (count > 0) {
-              matchedTerms++;
-              score += count * (term.length >= 5 ? 2 : 1);
-            }
-          }
-          return { chunk, score, matchedTerms };
-        })
-        .filter(x => x.score > 0)
-        .sort((a, b) => (b.matchedTerms - a.matchedTerms) || (b.score - a.score))
-        .slice(0, 2);
-    }
 
     /* 5. Main Offline Logical Engine */
     function respondSprayGPT(rawPrompt) {
       const q = rawPrompt.toLowerCase().trim();
 
-      // A. Name Introduction & Personalized Greetings
-      const nameMatch = rawPrompt.match(/\b(?:i am|i'm|im|my name is|this is|call me)\s+([a-zA-Z]{2,20})\b/i);
-      if (nameMatch) {
-        const picked = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1).toLowerCase();
-        spraygptSession.profile.userName = picked;
-        saveSprayGPTMemory();
-        appendSprayGPTMsg(
-          'bot',
-          `Hello ${picked}! How may I help you today?`,
-          null,
-          'SprayGPT'
-        );
-        renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
-        return;
-      }
-
+      // A. Greetings
       if (/^(hi|hello|hey|hii+|namaste|good morning|good afternoon|good evening)\b/.test(q)) {
-        const uname = spraygptSession.profile.userName;
-        const greeting = uname
-          ? `Hello ${uname}! How may I help you today?`
-          : "Hi! I'm SprayGPT, your TSGA assistant. How may I help you today?";
-        appendSprayGPTMsg('bot', greeting, null, 'SprayGPT');
+        appendSprayGPTMsg('bot', "Hi! I'm SprayGPT, your TSGA assistant. How may I help you today?", null, 'SprayGPT');
         renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
         return;
       }
@@ -4882,9 +4757,7 @@ async function loadSprayGPTPdfIndex() {
       // G. Flame Spray (LVOF) Process Parameters
       if (q.includes('flame') && (q.includes('param') || q.includes('lvof') || q.includes('pressure') || q.includes('flow') || q.includes('sheet'))) {
         const sheet = PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'];
-        const summary = sheet.rows
-          .map(r => `${r.section} (${r.type || '—'}): Pressure ${r.pressure || '—'}, Flow ${r.flow || '—'}`)
-          .join(' | ');
+        const summary = sheet.rows.map(r => `${r.group} – ${r.param}: ${r.standard}`).join(' | ');
         appendSprayGPTMsg(
           'bot',
           `Flame Spray (LVOF) standard parameters:\n${summary}`,
@@ -4919,28 +4792,9 @@ async function loadSprayGPTPdfIndex() {
         renderSprayGPTChips(SPRAYGPT_FLOW.contact.chips);
         return;
       }
-       // O1. Prefer PDF chunks when query asks about specific paper/research details
-const isResearchLookup = /\b(max phase|anneal|intermetallic|cryomill|seahawk|pgds|vcs|mwcnt|tgo|decarburiz|bow shock|adiabatic|slerp|table \d|fig\.?\s*\d|ref\.?\s*\d)\b/.test(q);
-const earlyPdfHits = searchSprayGPTPdfs(rawPrompt);
-if (earlyPdfHits.length && (isResearchLookup || earlyPdfHits[0].matchedTerms >= 2 || earlyPdfHits[0].score >= 3)) {
-  const formatted = earlyPdfHits
-    .map(({ chunk }) => `[${chunk.source}, p.${chunk.page}] ${chunk.text}`)
-    .join('\n\n');
-  appendSprayGPTMsg(
-    'bot',
-    `From your uploaded PDFs:\n\n${formatted}`,
-    null,
-    earlyPdfHits[0].chunk.source
-  );
-  renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
-  return;
-}
+
       // J. Direct Technology match
       const techHits = findMentionedTechs(q);
-      if (techHits.length === 1) {
-  spraygptSession.profile.preferredProcess = techHits[0].id;
-  saveSprayGPTMemory();
-}
       if (techHits.length === 1) {
         const t = techHits[0];
         const specs = Object.entries(t.specs).slice(0, 4).map(([k, v]) => `• ${k}: ${v}`).join('\n');
@@ -5055,21 +4909,7 @@ if (earlyPdfHits.length && (isResearchLookup || earlyPdfHits[0].matchedTerms >= 
           return;
         }
       }
-// O2. PDF Knowledge Chunks fallback (grounded with file + page)
-const pdfHits = searchSprayGPTPdfs(rawPrompt);
-if (pdfHits.length) {
-  const formatted = pdfHits
-    .map(({ chunk }) => `[${chunk.source}, p.${chunk.page}] ${chunk.text}`)
-    .join('\n\n');
-  appendSprayGPTMsg(
-    'bot',
-    `From your uploaded PDFs:\n\n${formatted}`,
-    null,
-    pdfHits[0].chunk.source
-  );
-  renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
-  return;
-}
+
       // P. Fallback
       appendSprayGPTMsg(
         'bot',
@@ -5087,12 +4927,7 @@ if (pdfHits.length) {
       if (!prompt) return;
       input.value = '';
       appendSprayGPTMsg('user', prompt);
-      showTypingAndReply(async () => {
-        if (SPRAYGPT_PDF_STATUS === 'idle' || SPRAYGPT_PDF_STATUS === 'loading') {
-          await loadSprayGPTPdfIndex();
-        }
-        respondSprayGPT(prompt);
-      });
+      showTypingAndReply(() => respondSprayGPT(prompt));
     }
                   /* ========================================================================
        SPRAYGPT BANNER ANIMATION v4 — Slow Walk, No Coating, Hover/Click Flee
@@ -5104,77 +4939,85 @@ if (pdfHits.length) {
       const headCanvas = document.getElementById('sgBannerCanvas');
       const panel = document.getElementById('spraygptPanel');
       const falloutCanvas = document.getElementById('sgFalloutCanvas');
-      if (!headCanvas || !panel) return;
+      if (!headCanvas || !panel || !falloutCanvas) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      if (falloutCanvas) falloutCanvas.style.display = 'none';
       const hCtx = headCanvas.getContext('2d');
+      const fCtx = falloutCanvas.getContext('2d');
 
-      let lastNow = performance.now();
+      const WALK_LOOP = 16.0;
+      const startTime = performance.now();
+      let lastNow = startTime;
+
       let particles = [];
+      let fallout = [];
       let dust = [];
       let gunThrow = null;
 
-      // States: 'walking' | 'peeking' | 'spraying' | 'jammed' | 'hitting' | 'fleeing' | 'cooldown'
-      let mode = 'walking';
+           // Touch-to-flee loop state: 'approaching' | 'spraying' | 'fleeing' | 'returning'
+      let mode = 'approaching';
       let modeTimer = 0;
-      let hitCount = 0;
-      let robotX = -26;
+      let robotX = -24;
       let robotFacing = 1;
       let walkPhase = 0;
-      let botBounds = { x: -999, y: -999, r: 34 };
+      let botBounds = { x: -999, y: -999, r: 30 };
 
       const easeInOut = t => {
         t = Math.max(0, Math.min(1, t));
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       };
 
-      function resizeCanvas() {
+      function resizeCanvases() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const rect = headCanvas.parentElement.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          headCanvas.width = rect.width * dpr;
-          headCanvas.height = rect.height * dpr;
+        const hRect = headCanvas.parentElement.getBoundingClientRect();
+        if (hRect.width > 0 && hRect.height > 0) {
+          headCanvas.width = hRect.width * dpr;
+          headCanvas.height = hRect.height * dpr;
           hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        const pRect = panel.getBoundingClientRect();
+        if (pRect.width > 0 && pRect.height > 0) {
+          falloutCanvas.width = pRect.width * dpr;
+          falloutCanvas.height = pRect.height * dpr;
+          fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
       }
 
-      function throwGunAndFlee() {
+      function triggerFlee() {
         if (mode === 'fleeing') return;
-        const rect = headCanvas.parentElement.getBoundingClientRect();
-        const floorY = rect.height - 3;
-        const escapeDir = robotX > rect.width * 0.55 ? -1 : 1;
+        const hRect = headCanvas.parentElement.getBoundingClientRect();
+        const floorY = hRect.height - 3;
+        mode = 'fleeing';
+        modeTimer = 0;
+        const escapeDir = robotX > hRect.width * 0.55 ? -1 : 1;
         gunThrow = {
           x: robotX + escapeDir * 14,
           y: floorY - 20,
-          vx: -escapeDir * 2.8,
-          vy: -3.6,
+          vx: -escapeDir * 2.4,
+          vy: -3.2,
           rot: 0,
-          vRot: -escapeDir * 0.28
+          vRot: -escapeDir * 0.22
         };
         robotFacing = escapeDir;
-        mode = 'fleeing';
-        modeTimer = 0;
         triggerHaptic?.(HAPTICS?.detent);
       }
 
-      function handlePointer(e, isClick) {
+      function checkTouch(clientX, clientY, isClick = false) {
         const rect = headCanvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const nearBot = Math.hypot(x - botBounds.x, y - botBounds.y) <= botBounds.r + 14;
-        const activeSketches = mode === 'spraying' || mode === 'jammed' || mode === 'hitting';
-        headCanvas.style.cursor = activeSketches && nearBot ? 'pointer' : 'default';
-        if (activeSketches && nearBot && (isClick || e.pointerType === 'mouse')) {
-          throwGunAndFlee();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const dist = Math.hypot(x - botBounds.x, y - botBounds.y);
+        headCanvas.style.cursor = (mode === 'spraying' && dist <= botBounds.r + 14) ? 'pointer' : 'default';
+        if (isClick && mode === 'spraying' && dist <= botBounds.r + 16) {
+          triggerFlee();
         }
       }
 
-      headCanvas.addEventListener('pointermove', e => handlePointer(e, false), { passive: true });
-      headCanvas.addEventListener('pointerdown', e => handlePointer(e, true));
+      headCanvas.addEventListener('pointermove', e => checkTouch(e.clientX, e.clientY, false), { passive: true });
+      headCanvas.addEventListener('pointerdown', e => checkTouch(e.clientX, e.clientY, true));
       headCanvas.addEventListener('pointerleave', () => { headCanvas.style.cursor = 'default'; });
 
-      function drawTouchWarning(ctx, x, topY, W) {
+            function drawTouchWarning(ctx, x, topY, W) {
         const label = "don't touch me";
         ctx.save();
         ctx.font = '600 8.5px "IBM Plex Mono", monospace';
@@ -5203,21 +5046,36 @@ if (pdfHits.length) {
         ctx.save();
         ctx.translate(gx - recoil, gy);
         ctx.rotate(angle);
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-2, 4); ctx.quadraticCurveTo(-8, 12, -14, 9);
+        ctx.stroke();
+
         ctx.fillStyle = '#334155';
         ctx.beginPath(); ctx.roundRect(-2, 1, 4.5, 7, 1.2); ctx.fill();
+
         const bodyGrad = ctx.createLinearGradient(0, -4, 0, 3);
         bodyGrad.addColorStop(0, '#E2E8F0'); bodyGrad.addColorStop(0.5, '#64748B'); bodyGrad.addColorStop(1, '#1E293B');
         ctx.fillStyle = bodyGrad;
         ctx.beginPath(); ctx.roundRect(-3, -3.5, 13, 6, 1.5); ctx.fill();
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.beginPath(); ctx.moveTo(1, -3.5); ctx.lineTo(-1, -8); ctx.lineTo(5, -8); ctx.lineTo(3, -3.5); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#B85220';
+        ctx.fillRect(-1, -8.8, 6, 1.4);
+
         ctx.fillStyle = '#B85220';
         ctx.beginPath(); ctx.moveTo(10, -2.6); ctx.lineTo(15, -1.5); ctx.lineTo(15, 1.5); ctx.lineTo(10, 2.6); ctx.closePath(); ctx.fill();
+
         if (firing) {
-          const glow = ctx.createRadialGradient(16, 0, 0.5, 16, 0, 11);
-          glow.addColorStop(0, 'rgba(255,255,255,0.95)');
-          glow.addColorStop(0.4, 'rgba(253,186,116,0.72)');
-          glow.addColorStop(1, 'rgba(184,82,32,0)');
+          const glow = ctx.createRadialGradient(16, 0, 0.5, 16, 0, 12);
+          glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+          glow.addColorStop(0.4, 'rgba(253, 186, 116, 0.72)');
+          glow.addColorStop(1, 'rgba(184, 82, 32, 0)');
           ctx.fillStyle = glow;
-          ctx.beginPath(); ctx.arc(16, 0, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(16, 0, 12, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       }
@@ -5225,64 +5083,107 @@ if (pdfHits.length) {
       function drawRobot(ctx, x, y, opts = {}) {
         const {
           facing = 1, walk = 0, smile = false, hasGun = false,
-          firing = false, recoil = 0, panic = false, hitting = false,
-          headTilt = 0, lookAtGun = false
+          gunAngle = 0, firing = false, recoil = 0, panic = false,
+          blink = false, headTilt = 0
         } = opts;
 
         ctx.save();
         ctx.translate(x, y);
+
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.52)';
+        ctx.beginPath(); ctx.ellipse(0, 1, 11, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+
         ctx.scale(facing, 1);
 
-        const bob = walk !== 0 ? Math.abs(Math.sin(walk)) * -1.3 : 0;
+        const isWalking = walk !== 0;
+        const bob = isWalking ? Math.abs(Math.sin(walk)) * -1.4 : Math.sin(performance.now() * 0.003) * -0.45;
         ctx.translate(0, bob);
 
-        const stride = walk !== 0 ? Math.sin(walk) * 3.5 : 0;
-        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-2.5, -9); ctx.lineTo(-2.5 - stride, 0); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(2.5, -9); ctx.lineTo(2.5 + stride, 0); ctx.stroke();
+        const hipY = -9;
+        const stride = isWalking ? Math.sin(walk) * 3.8 : 0;
+        const liftL = isWalking ? Math.max(0, Math.cos(walk)) * -1.6 : 0;
+        const liftR = isWalking ? Math.max(0, -Math.cos(walk)) * -1.6 : 0;
+
+        function drawLeg(ox, swing, lift, color) {
+          const footX = ox + swing, footY = lift;
+          const kneeX = ox + swing * 0.5 + 1.1, kneeY = hipY * 0.5 + lift * 0.4;
+          ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(ox, hipY); ctx.lineTo(kneeX, kneeY); ctx.lineTo(footX, footY); ctx.stroke();
+
+          ctx.fillStyle = '#0F172A';
+          ctx.beginPath(); ctx.arc(kneeX, kneeY, 1.3, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = '#1E293B'; ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.roundRect(footX - 2, footY - 1.8, 5.2, 2.4, 1); ctx.fill(); ctx.stroke();
+        }
+
+        drawLeg(-2.5, -stride, liftR, '#94A3B8');
+        drawLeg(2.5, stride, liftL, '#E2E8F0');
 
         const torsoGrad = ctx.createLinearGradient(-8, -24, 8, -8);
-        torsoGrad.addColorStop(0, '#3B5B82'); torsoGrad.addColorStop(1, '#0F172A');
+        torsoGrad.addColorStop(0, '#3B5B82'); torsoGrad.addColorStop(0.5, '#1B4B7A'); torsoGrad.addColorStop(1, '#0F172A');
         ctx.fillStyle = torsoGrad; ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 1.1;
         ctx.beginPath(); ctx.roundRect(-7.8, -24, 15.6, 16, 4.2); ctx.fill(); ctx.stroke();
 
-        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2.4;
+        ctx.fillStyle = '#475569';
+        ctx.beginPath(); ctx.roundRect(2.5, -24.5, 6.2, 5.5, 2); ctx.fill();
+
+        ctx.fillStyle = panic ? '#EF4444' : '#B85220';
+        ctx.beginPath(); ctx.roundRect(-3.8, -17.5, 7.6, 4.4, 1.2); ctx.fill();
+        ctx.fillStyle = panic ? '#FCA5A5' : '#4ADE80';
+        ctx.beginPath(); ctx.arc(0, -15.3, 1.25, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
         ctx.beginPath();
-        if (hitting) {
-          ctx.moveTo(5, -20); ctx.lineTo(13, -24); ctx.lineTo(16, -19);
-        } else if (hasGun) {
-          ctx.moveTo(5, -20); ctx.lineTo(14 - recoil * 0.6, -18.5);
+        if (hasGun) {
+          ctx.moveTo(5, -20); ctx.lineTo(10, -18); ctx.lineTo(14 - recoil * 0.6, -18.5);
         } else if (panic) {
-          ctx.moveTo(5, -20); ctx.lineTo(12, -32);
+          ctx.moveTo(5, -20); ctx.lineTo(10, -27); ctx.lineTo(12, -33);
         } else {
-          ctx.moveTo(5, -20); ctx.lineTo(7, -11);
+          ctx.moveTo(5, -20); ctx.lineTo(6.5 - stride * 0.35, -14); ctx.lineTo(8 - stride * 0.6, -9);
         }
         ctx.stroke();
 
-        if (hasGun) drawSprayGun(ctx, 14, -18.5, hitting ? 0.35 : 0, firing, recoil);
+        ctx.fillStyle = '#0F172A'; ctx.strokeStyle = '#7DD3FC'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.arc(5, -20, 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        if (hasGun) drawSprayGun(ctx, 14, -18.5, gunAngle, firing, recoil);
 
         const headY = -36;
         ctx.save();
         ctx.translate(0, headY + 7); ctx.rotate(headTilt); ctx.translate(0, -(headY + 7));
+
+        ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(0, headY); ctx.lineTo(0, headY - 4.5); ctx.stroke();
+        ctx.fillStyle = panic ? '#F87171' : '#FDBA74';
+        ctx.beginPath(); ctx.arc(0, headY - 5.5, panic ? 2.2 : 1.7, 0, Math.PI * 2); ctx.fill();
+
         const headGrad = ctx.createLinearGradient(-9, headY, 9, headY + 13);
-        headGrad.addColorStop(0, '#1E293B'); headGrad.addColorStop(1, '#020617');
+        headGrad.addColorStop(0, '#1E293B'); headGrad.addColorStop(0.5, '#0F172A'); headGrad.addColorStop(1, '#020617');
         ctx.fillStyle = headGrad; ctx.strokeStyle = '#93C5FD'; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.roundRect(-9, headY, 18, 13, 4.5); ctx.fill(); ctx.stroke();
 
-        const eyeShiftX = lookAtGun ? 2.2 : 0;
-        const eyeShiftY = lookAtGun ? 1.4 : 0;
+        ctx.fillStyle = '#071324';
+        ctx.beginPath(); ctx.roundRect(-6.8, headY + 2.4, 13.6, 8.2, 2.5); ctx.fill();
+
         ctx.fillStyle = panic ? '#FCA5A5' : '#38BDF8';
-        ctx.beginPath();
-        ctx.arc(-3.2 + eyeShiftX, headY + 5.3 + eyeShiftY, 1.4, 0, Math.PI * 2);
-        ctx.arc(3.2 + eyeShiftX, headY + 5.3 + eyeShiftY, 1.4, 0, Math.PI * 2);
-        ctx.fill();
+        if (blink && !panic) {
+          ctx.fillRect(-4.6, headY + 5.2, 3.2, 1.0);
+          ctx.fillRect(1.4, headY + 5.2, 3.2, 1.0);
+        } else {
+          ctx.beginPath();
+          ctx.arc(-3.2, headY + 5.3, panic ? 1.8 : 1.35, 0, Math.PI * 2);
+          ctx.arc(3.2,  headY + 5.3, panic ? 1.8 : 1.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         ctx.strokeStyle = panic ? '#FCA5A5' : '#FDBA74'; ctx.lineWidth = 1.1;
         ctx.beginPath();
         if (smile) ctx.arc(0, headY + 7.2, 2.9, 0.12 * Math.PI, 0.88 * Math.PI);
-        else if (panic || lookAtGun) ctx.ellipse(0, headY + 8.6, 2.0, 1.6, 0, 0, Math.PI * 2);
+        else if (panic) ctx.ellipse(0, headY + 8.6, 2.0, 1.8, 0, 0, Math.PI * 2);
         else { ctx.moveTo(-2, headY + 8.4); ctx.lineTo(2, headY + 8.4); }
         ctx.stroke();
+
         ctx.restore();
         ctx.restore();
       }
@@ -5290,95 +5191,116 @@ if (pdfHits.length) {
       function frame(now) {
         const dt = Math.min(0.05, (now - lastNow) / 1000);
         lastNow = now;
-        const rect = headCanvas.parentElement.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
+
+        const hRect = headCanvas.parentElement.getBoundingClientRect();
+        const pRect = panel.getBoundingClientRect();
+        if (hRect.width > 0 && hRect.height > 0 && pRect.width > 0 && pRect.height > 0) {
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          if (Math.abs(rect.width - headCanvas.width / dpr) > 2) resizeCanvas();
-
-          const W = rect.width, H = rect.height, floorY = H - 3;
-          const targetX = Math.max(120, W - 82);
-          hCtx.clearRect(0, 0, W, H);
-          modeTimer += dt;
-
-          let opts = { facing: robotFacing, walk: 0 };
-          botBounds = { x: -999, y: -999, r: 34 };
-
-          if (mode === 'walking') {
-            robotFacing = 1;
-            const dur = 4.6; // slow walk left -> right
-            const p = Math.min(1, modeTimer / dur);
-            robotX = -26 + easeInOut(p) * (targetX + 26);
-            walkPhase += dt * 7.5;
-            opts = { facing: 1, walk: walkPhase };
-            if (p >= 1) { mode = 'peeking'; modeTimer = 0; }
-          } else if (mode === 'peeking') {
-            robotFacing = -1;
-            robotX = targetX;
-            opts = { facing: -1, smile: true, headTilt: 0.14 };
-            if (modeTimer >= 1.2) { mode = 'spraying'; modeTimer = 0; hitCount = 0; }
-          } else if (mode === 'spraying') {
-            robotFacing = -1;
-            robotX = targetX;
-            const recoil = Math.sin(now * 0.03) * 0.9;
-            opts = { facing: -1, hasGun: true, firing: true, recoil, smile: true };
-            botBounds = { x: robotX, y: floorY - 22, r: 34 };
-
-            const gx = robotX - (30 - recoil * 0.6);
-            const gy = floorY - 18.5;
-            for (let i = 0; i < 3; i++) {
-              particles.push({
-                x: gx, y: gy + (Math.random() - 0.5) * 2.5,
-                vx: -(3.6 + Math.random() * 2.2), vy: (Math.random() - 0.5) * 0.5,
-                r: 1.0 + Math.random() * 1.4, a: 0.9, hot: Math.random() < 0.45
-              });
-            }
-            if (modeTimer >= 3.6) { mode = 'jammed'; modeTimer = 0; }
-          } else if (mode === 'jammed') {
-            robotFacing = -1;
-            robotX = targetX;
-            opts = { facing: -1, hasGun: true, firing: false, lookAtGun: true, headTilt: 0.18 };
-            botBounds = { x: robotX, y: floorY - 22, r: 34 };
-            if (modeTimer >= 1.1) { mode = 'hitting'; modeTimer = 0; hitCount++; }
-          } else if (mode === 'hitting') {
-            robotFacing = -1;
-            robotX = targetX;
-            const whack = Math.sin(modeTimer * 26) > 0;
-            opts = { facing: -1, hasGun: true, firing: false, hitting: whack, lookAtGun: true };
-            botBounds = { x: robotX, y: floorY - 22, r: 34 };
-            if (modeTimer >= 1.1) {
-              if (hitCount < 2) { mode = 'jammed'; modeTimer = 0; }
-              else { throwGunAndFlee(); }
-            }
-          } else if (mode === 'fleeing') {
-            walkPhase += dt * 15.0;
-            robotX += robotFacing * dt * 145;
-            opts = { facing: robotFacing, walk: walkPhase, panic: true, headTilt: -0.1 };
-            if (Math.random() < 0.35) {
-              dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * 1.2, vy: 0.1, r: 2.2, a: 0.35 });
-            }
-            if (robotX < -44 || robotX > W + 44 || modeTimer > 3.5) {
-              mode = 'cooldown'; modeTimer = 0; robotX = -26; robotFacing = 1;
-            }
-          } else if (mode === 'cooldown') {
-            robotX = -26; robotFacing = 1;
-            if (modeTimer >= 1.5) { mode = 'walking'; modeTimer = 0; }
+          if (Math.abs(hRect.width - (headCanvas.width / dpr)) > 2 || Math.abs(pRect.height - (falloutCanvas.height / dpr)) > 2) {
+            resizeCanvases();
           }
 
-          drawRobot(hCtx, robotX, floorY, opts);
-          if (mode === 'spraying' || mode === 'jammed' || mode === 'hitting') {
+          const W = hRect.width, H = hRect.height, floorY = H - 3;
+          const targetSprayX = Math.max(120, W - 82);
+          hCtx.clearRect(0, 0, W, H);
+          fCtx.clearRect(0, 0, pRect.width, pRect.height);
+
+          modeTimer += dt;
+          const blink = Math.sin(now * 0.0023) > 0.985;
+          let drawOpts = { facing: robotFacing, walk: 0, blink };
+
+          if (mode === 'approaching') {
+            robotFacing = 1;
+            const travelDist = targetSprayX + 24;
+            const walkDur = Math.max(1.2, travelDist / 135);
+            const p = Math.min(1, modeTimer / walkDur);
+            robotX = -24 + easeInOut(p) * travelDist;
+            walkPhase += dt * 15.0;
+            drawOpts = { facing: 1, walk: walkPhase, hasGun: p > 0.72, blink };
+            botBounds = { x: -999, y: -999, r: 30 };
+            if (p >= 1) { mode = 'spraying'; modeTimer = 0; }
+                    } else if (mode === 'spraying') {
+            robotFacing = -1;
+            robotX = targetSprayX;
+            const recoil = Math.sin(now * 0.03) * 1.0;
+            drawOpts = { facing: -1, hasGun: true, firing: true, recoil, smile: true, blink };
+            botBounds = { x: robotX, y: floorY - 22, r: 32 };
+
+            // Exact nozzle tip in headCanvas coordinates (facing = -1 flips +14/+16 to -14/-16)
+            const gx = robotX - (30 - recoil * 0.6);
+            const gy = floorY - 18.5;
+
+            for (let i = 0; i < 3; i++) {
+              particles.push({
+                x: gx,
+                y: gy + (Math.random() - 0.5) * 2.5,
+                vx: -(3.6 + Math.random() * 2.2),
+                vy: (Math.random() - 0.35) * 0.9,
+                r: 1.0 + Math.random() * 1.5,
+                a: 0.9,
+                hot: Math.random() < 0.45
+              });
+            }
+
+            // Spawn fallout directly under the gun nozzle in falloutCanvas coordinates
+            const headOffsetTop = headCanvas.offsetTop || 0;
+            if (Math.random() < 0.55) {
+              fallout.push({
+                x: gx - 4 + (Math.random() - 0.5) * 8,
+                y: headOffsetTop + gy + 2,
+                vx: -(0.6 + Math.random() * 1.1),
+                vy: 1.4 + Math.random() * 1.6,
+                r: 1.0 + Math.random() * 1.3,
+                a: 0.82,
+                hot: Math.random() < 0.35
+              });
+            }
+                    } else if (mode === 'fleeing') {
+            walkPhase += dt * 15.0;
+            robotX += robotFacing * dt * 135;
+            drawOpts = { facing: robotFacing, walk: walkPhase, panic: true, headTilt: -0.1, blink };
+            botBounds = { x: -999, y: -999, r: 30 };
+            if (Math.random() < 0.35) {
+              dust.push({ x: robotX - robotFacing * 8, y: floorY - 2, vx: -robotFacing * (0.9 + Math.random() * 1.1), vy: 0.15, r: 1.9 + Math.random() * 1.8, a: 0.34 });
+            }
+            if (robotX < -42 || robotX > W + 42 || modeTimer > 4.0) {
+              mode = 'returning';
+              modeTimer = 0;
+              robotFacing = 1;
+              robotX = -24;
+            }
+                   } else if (mode === 'returning') {
+            robotFacing = 1;
+            const wait = 1.2;
+            if (modeTimer > wait) {
+              const travelDist = targetSprayX + 24;
+              const returnDur = Math.max(1.2, travelDist / 135);
+              const p = Math.min(1, (modeTimer - wait) / returnDur);
+              robotX = -24 + easeInOut(p) * travelDist;
+              walkPhase += dt * 15.0;
+              drawOpts = { facing: 1, walk: walkPhase, hasGun: false, blink };
+              if (p >= 1) { mode = 'spraying'; modeTimer = 0; }
+            } else {
+              robotX = -24;
+              drawOpts = { facing: 1, walk: 0, hasGun: false, blink };
+            }
+            botBounds = { x: -999, y: -999, r: 30 };
+          }
+
+          drawRobot(hCtx, robotX, floorY, drawOpts);
+          if (mode === 'spraying') {
             drawTouchWarning(hCtx, robotX, floorY - 43, W);
           }
 
           if (gunThrow) {
-            gunThrow.x += gunThrow.vx; gunThrow.y += gunThrow.vy;
-            gunThrow.vy += 0.24; gunThrow.rot += gunThrow.vRot;
+            gunThrow.x += gunThrow.vx; gunThrow.y += gunThrow.vy; gunThrow.vy += 0.22; gunThrow.rot += gunThrow.vRot;
             drawSprayGun(hCtx, gunThrow.x, gunThrow.y, gunThrow.rot, false, 0);
-            if (gunThrow.y > H + 26 || gunThrow.x < -35 || gunThrow.x > W + 35) gunThrow = null;
+            if (gunThrow.y > H + 24 || gunThrow.x < -30 || gunThrow.x > W + 30) gunThrow = null;
           }
 
           for (let i = particles.length - 1; i >= 0; i--) {
             const p = particles[i];
-            p.x += p.vx; p.y += p.vy; p.a -= 0.036;
+            p.x += p.vx; p.y += p.vy; p.a -= 0.034;
             if (p.a <= 0 || p.x < 0) { particles.splice(i, 1); continue; }
             hCtx.fillStyle = p.hot ? `rgba(253,186,116,${p.a.toFixed(2)})` : `rgba(184,82,32,${p.a.toFixed(2)})`;
             hCtx.beginPath(); hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); hCtx.fill();
@@ -5386,17 +5308,25 @@ if (pdfHits.length) {
 
           for (let i = dust.length - 1; i >= 0; i--) {
             const d = dust[i];
-            d.x += d.vx; d.y += d.vy; d.r += 0.06; d.a -= 0.022;
+            d.x += d.vx; d.y += d.vy; d.r += 0.06; d.a -= 0.02;
             if (d.a <= 0) { dust.splice(i, 1); continue; }
             hCtx.fillStyle = `rgba(203,213,225,${d.a.toFixed(2)})`;
             hCtx.beginPath(); hCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); hCtx.fill();
+          }
+
+          for (let i = fallout.length - 1; i >= 0; i--) {
+            const f = fallout[i];
+            f.x += f.vx; f.y += f.vy; f.vy += 0.05; f.a -= 0.013;
+            if (f.a <= 0 || f.y > pRect.height - 56) { fallout.splice(i, 1); continue; }
+            fCtx.fillStyle = f.hot ? `rgba(253,186,116,${f.a.toFixed(2)})` : `rgba(184,82,32,${f.a.toFixed(2)})`;
+            fCtx.beginPath(); fCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); fCtx.fill();
           }
         }
         requestAnimationFrame(frame);
       }
 
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
       requestAnimationFrame(frame);
     })();
   </script>
