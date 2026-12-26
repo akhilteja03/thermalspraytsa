@@ -3287,17 +3287,39 @@ researchers: {
     ];
 
     /* TECHNOLOGIES */
+    const TECH_CARD_META = {
+      hvof: { tag: 'Supersonic Gas Flame', accent: '#EA580C', glow: 'rgba(234,88,12,0.35)', metric: '500–1200 m/s · <1% Porosity' },
+      hvolf: { tag: 'Kerosene + Barrel', accent: '#7C3AED', glow: 'rgba(124,58,237,0.35)', metric: '620–827 kPa · 133+ dBA' },
+      aps: { tag: 'Plasma Jet · Ceramics', accent: '#0284C7', glow: 'rgba(2,132,199,0.38)', metric: '6000–15,000 °C · Radial Feed' },
+      flame: { tag: 'LVOF · Powder / Wire / Rod', accent: '#DC2626', glow: 'rgba(220,38,38,0.32)', metric: '50–100 m/s · Field Ready' },
+      arc: { tag: 'Twin-Wire DC Arc', accent: '#0891B2', glow: 'rgba(8,145,178,0.35)', metric: '5–30 kg/h · Solid & Cored' },
+      'cold-spray': { tag: 'de Laval Solid-State', accent: '#38BDF8', glow: 'rgba(56,189,248,0.35)', metric: '300–1400 m/s · No Melting' }
+    };
+
     function renderTechnologies() {
       document.getElementById('techDropdown').innerHTML =
         `<a href="#thermal-spray-overview" class="dropdown-featured" onclick="navigate('thermal-spray-overview')">Thermal Spray (Flowchart & Guns)</a>` +
         TECHNOLOGIES.map(t => `<a href="#tech-${t.id}" onclick="openTechDetail('${t.id}')">${t.name}</a>`).join('');
 
-      document.getElementById('allTechGrid').innerHTML = TECHNOLOGIES.map(t => `
-        <article class="card haptic-surface tactile" style="cursor:pointer;" onclick="openTechDetail('${t.id}')">
-          <div class="card-img"><img src="${t.img}" alt="${t.name}" loading="lazy" /><span class="card-badge">${t.id.toUpperCase()}</span></div>
-          <div class="card-body"><h3 class="card-title">${t.name}</h3><p class="card-text">${t.short}</p><span class="card-link">Read Technical Reference →</span></div>
-        </article>
-      `).join('');
+      document.getElementById('allTechGrid').innerHTML = TECHNOLOGIES.map(t => {
+        const m = TECH_CARD_META[t.id] || { tag: 'Thermal Spray', accent: '#B85220', glow: 'rgba(184,82,32,0.3)', metric: 'Process Reference' };
+        return `
+          <article class="card haptic-surface tactile" style="cursor:pointer;" onclick="openTechDetail('${t.id}')">
+            <div class="card-img" style="background:radial-gradient(circle at 72% 50%, ${m.glow}, transparent 60%), linear-gradient(125deg, #070D17 0%, #111F36 100%); display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.2rem;">
+              <span class="card-badge">${t.id.toUpperCase()}</span>
+              <svg viewBox="0 0 220 90" width="100%" height="100%" style="max-width:230px; opacity:0.92;" aria-hidden="true">
+                <rect x="8" y="34" width="54" height="22" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+                <polygon points="62,38 86,42 86,48 62,52" fill="#334155" stroke="#CBD5E1" stroke-width="1.2"/>
+                <polygon points="86,43 186,20 186,70 86,47" fill="${m.accent}" fill-opacity="0.28"/>
+                <line x1="88" y1="45" x2="188" y2="45" stroke="${m.accent}" stroke-width="2.5" stroke-dasharray="10 6"/>
+                <rect x="196" y="14" width="12" height="62" rx="2" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
+              </svg>
+              <span style="position:absolute; bottom:0.65rem; left:0.75rem; font-family:var(--font-mono); font-size:0.68rem; color:#E2E8F0; background:rgba(7,13,23,0.78); padding:0.18rem 0.5rem; border-radius:3px;">${m.metric}</span>
+            </div>
+            <div class="card-body"><h3 class="card-title">${t.name}</h3><p class="card-text">${t.short}</p><span class="card-link">Read Technical Reference →</span></div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderProcessGuns() {
