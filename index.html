@@ -4442,6 +4442,7 @@ researchers: {
         if (!spraygptInitialized) {
           spraygptInitialized = true;
           greetSprayGPT();
+          loadSprayGPTPdfIndex();
         }
         setTimeout(() => document.getElementById('spraygptInput')?.focus(), 120);
       }
@@ -4480,6 +4481,19 @@ function saveSprayGPTMemory() {
 }
 
 const spraygptSession = loadSprayGPTMemory();
+let SPRAYGPT_PDF_CHUNKS = [];
+let spraygptPdfLoaded = false;
+
+async function loadSprayGPTPdfIndex() {
+  if (spraygptPdfLoaded) return;
+  spraygptPdfLoaded = true;
+  try {
+    const res = await fetch('./data/spraygpt-pdfs.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data)) SPRAYGPT_PDF_CHUNKS = data;
+  } catch (_) {}
+}
 
     /* 1. Conversational & Identity Rules */
     const SPRAYGPT_SMALLTALK = [
@@ -4723,6 +4737,29 @@ const spraygptSession = loadSprayGPTMemory();
       box.appendChild(wrap);
       box.scrollTop = box.scrollHeight;
     }
+    function searchSprayGPTPdfs(rawQuery) {
+  if (!SPRAYGPT_PDF_CHUNKS.length) return [];
+  const stop = new Set(['the','and','for','with','what','how','why','is','are','of','in','to','on','a','an']);
+  const terms = rawQuery
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, ' ')
+    .split(/\s+/)
+    .filter(t => t.length > 2 && !stop.has(t));
+  if (!terms.length) return [];
+
+  return SPRAYGPT_PDF_CHUNKS
+    .map(chunk => {
+      const hay = chunk.text.toLowerCase();
+      let score = 0;
+      for (const term of terms) {
+        if (hay.includes(term)) score += hay.split(term).length - 1;
+      }
+      return { chunk, score };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2);
+}
 
     /* 5. Main Offline Logical Engine */
     function respondSprayGPT(rawPrompt) {
@@ -4946,7 +4983,21 @@ const spraygptSession = loadSprayGPTMemory();
           return;
         }
       }
-
+// O2. PDF Knowledge Chunks fallback (grounded with file + page)
+const pdfHits = searchSprayGPTPdfs(rawPrompt);
+if (pdfHits.length) {
+  const formatted = pdfHits
+    .map(({ chunk }) => `[${chunk.source}, p.${chunk.page}] ${chunk.text}`)
+    .join('\n\n');
+  appendSprayGPTMsg(
+    'bot',
+    `From your uploaded PDFs:\n\n${formatted}`,
+    null,
+    pdfHits[0].chunk.source
+  );
+  renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
+  return;
+}
       // P. Fallback
       appendSprayGPTMsg(
         'bot',
