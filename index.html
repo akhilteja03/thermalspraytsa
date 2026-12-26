@@ -260,6 +260,8 @@
     .card-img { height: 185px; width: 100%; background-color: var(--slate-800); position: relative; overflow: hidden; }
     .card-img img { width: 100%; height: 100%; transition: transform 0.55s var(--ease-spring); }
     .card:hover .card-img img { transform: scale(1.05); }
+    .card-img-schematic svg { transition: transform 0.55s var(--ease-spring); }
+    .card:hover .card-img-schematic svg { transform: scale(1.04); }
     .card-badge { position: absolute; top: 0.75rem; left: 0.75rem; background: rgba(15, 23, 42, 0.9); color: #FFFFFF; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.24rem 0.55rem; border-radius: 3px; }
     .card-body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
     .card-title { font-size: 1.06rem; margin-bottom: 0.55rem; color: var(--text-primary); font-weight: 600; transition: color 0.2s ease; }
@@ -1334,6 +1336,18 @@
     @media (prefers-reduced-motion: reduce) {
       .spraygpt-plume-canvas { display: none !important; }
       .spraygpt-panel, .spraygpt-msg, .spraygpt-fab { transition: none !important; animation: none !important; }
+    }
+    .card-img-schematic {
+      background: linear-gradient(115deg, #070D17 0%, #0E1B2F 65%, #152C4A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+    }
+    .card-img-schematic svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
   </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
@@ -3323,7 +3337,68 @@ researchers: {
       { process: 'Cold Spray (CGDS)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }], spec: 'Powder: 5–45 µm (ductile metals & MMC blends)', materials: 'Cu, Al, Ti, Ni, Ta, Ag, 316L SS, Inconel 718, Cu-Al₂O₃ / Al-SiC composites' },
       { process: 'HVAF & Detonation (D-Gun)', feedstocks: [{ label: 'Powder', cls: 'fs-powder' }], spec: 'Powder: 5–30 µm (HVAF) · 15–45 µm (D-Gun)', materials: 'WC-CoCr, Cr₃C₂-NiCr, amorphous Fe-alloys, superalloys' }
     ];
+      /* TECHNOLOGIES */
+    function getTechSchematicSvg(id) {
+      const base = (body) => `
+        <svg viewBox="0 0 360 150" role="img" aria-label="${id} schematic">
+          <defs>
+            <pattern id="g-${id}" width="18" height="18" patternUnits="userSpaceOnUse">
+              <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="0.7"/>
+            </pattern>
+          </defs>
+          <rect width="360" height="150" fill="url(#g-${id})"/>
+          <line x1="22" y1="78" x2="314" y2="78" stroke="rgba(148,163,184,0.25)" stroke-dasharray="4 4"/>
+          ${body}
+          <rect x="316" y="24" width="14" height="108" rx="2" fill="#1E293B" stroke="#94A3B8"/>
+        </svg>`;
 
+      if (id === 'hvof' || id === 'hvolf') {
+        const barrelW = id === 'hvolf' ? 145 : 92;
+        return base(`
+          <rect x="38" y="56" width="54" height="44" rx="4" fill="#1E293B" stroke="#CBD5E1"/>
+          <rect x="92" y="64" width="${barrelW}" height="28" fill="#0F172A" stroke="#FDBA74"/>
+          <line x1="126" y1="22" x2="126" y2="64" stroke="#FDBA74" stroke-width="2"/>
+          <polygon points="${92 + barrelW},78 ${116 + barrelW},69 ${140 + barrelW},78 ${116 + barrelW},87" fill="#FB923C" opacity="0.85"/>
+          <polygon points="${140 + barrelW},78 ${160 + barrelW},72 ${180 + barrelW},78 ${160 + barrelW},84" fill="#FDBA74" opacity="0.6"/>
+          <text x="44" y="48" fill="#94A3B8" font-size="9" font-family="monospace">${id.toUpperCase()} CHAMBER</text>
+        `);
+      }
+      if (id === 'aps') {
+        return base(`
+          <rect x="38" y="54" width="76" height="48" rx="4" fill="#1E293B" stroke="#93C5FD"/>
+          <polygon points="114,58 154,68 154,88 114,98" fill="#0F172A" stroke="#FDBA74"/>
+          <line x1="168" y1="20" x2="168" y2="74" stroke="#FDBA74" stroke-width="2.2"/>
+          <path d="M154,78 Q225,52 314,72 L314,88 Q225,104 154,78 Z" fill="rgba(56,189,248,0.32)" stroke="#7DD3FC"/>
+          <text x="142" y="34" fill="#FDBA74" font-size="9" font-family="monospace">RADIAL INJECT</text>
+        `);
+      }
+      if (id === 'flame') {
+        return base(`
+          <rect x="42" y="60" width="84" height="36" rx="4" fill="#1E293B" stroke="#CBD5E1"/>
+          <polygon points="126,64 156,72 156,84 126,92" fill="#334155" stroke="#FDBA74"/>
+          <path d="M156,78 Q230,44 314,78 Q230,112 156,78 Z" fill="rgba(184,82,32,0.45)" stroke="#FDBA74"/>
+          <text x="46" y="50" fill="#94A3B8" font-size="9" font-family="monospace">LVOF FLAME</text>
+        `);
+      }
+      if (id === 'arc') {
+        return base(`
+          <line x1="28" y1="52" x2="176" y2="78" stroke="#FDBA74" stroke-width="3"/>
+          <line x1="28" y1="104" x2="176" y2="78" stroke="#7DD3FC" stroke-width="3"/>
+          <circle cx="84" cy="62" r="9" fill="#0F172A" stroke="#CBD5E1"/>
+          <circle cx="84" cy="94" r="9" fill="#0F172A" stroke="#CBD5E1"/>
+          <circle cx="176" cy="78" r="14" fill="rgba(251,146,60,0.45)" stroke="#FFF"/>
+          <path d="M182,78 L314,48 L314,108 Z" fill="rgba(125,211,252,0.18)"/>
+          <text x="150" y="42" fill="#7DD3FC" font-size="9" font-family="monospace">TWIN-WIRE ARC</text>
+        `);
+      }
+      return base(`
+        <rect x="34" y="54" width="66" height="48" rx="4" fill="#1E293B" stroke="#FDBA74"/>
+        <polygon points="100,58 144,72 198,56 198,100 144,84 100,98" fill="#0F172A" stroke="#7DD3FC" stroke-width="1.5"/>
+        <line x1="122" y1="22" x2="122" y2="66" stroke="#7DD3FC" stroke-width="2"/>
+        <path d="M198,74 L314,66 L314,90 L198,82 Z" fill="rgba(56,189,248,0.28)"/>
+        <text x="112" y="36" fill="#7DD3FC" font-size="9" font-family="monospace">DE LAVAL (CGDS)</text>
+      `);
+    }
     /* TECHNOLOGIES */
     function renderTechnologies() {
       document.getElementById('techDropdown').innerHTML =
@@ -3332,7 +3407,10 @@ researchers: {
 
       document.getElementById('allTechGrid').innerHTML = TECHNOLOGIES.map(t => `
         <article class="card haptic-surface tactile" style="cursor:pointer;" onclick="openTechDetail('${t.id}')">
-          <div class="card-img"><img src="${t.img}" alt="${t.name}" loading="lazy" /><span class="card-badge">${t.id.toUpperCase()}</span></div>
+          <div class="card-img card-img-schematic">
+            ${getTechSchematicSvg(t.id)}
+            <span class="card-badge">${t.id.toUpperCase()}</span>
+          </div>
           <div class="card-body"><h3 class="card-title">${t.name}</h3><p class="card-text">${t.short}</p><span class="card-link">Read Technical Reference →</span></div>
         </article>
       `).join('');
@@ -3494,87 +3572,58 @@ researchers: {
     const PROCESS_PARAMETER_SHEETS = {
       'Flame Spray (LVOF)': {
         hasValues: true,
-        note: 'Reference sheet from TSGA Flame Spray (LVOF) parameter record (02. Spray Parameters).',
+        note: 'Standard values are populated for Flame Spray (LVOF) only.',
         rows: [
-          { sno: '1.', group: 'Fuel', param: 'Flowmeter Type', standard: '3GF' },
-          { sno: '1.', group: 'Fuel', param: 'Type', standard: 'Acetylene' },
-          { sno: '1.', group: 'Fuel', param: 'Pressure', standard: '1.0–1.2 Kg/cm²' },
-          { sno: '1.', group: 'Fuel', param: 'Flow', standard: '20–25 NLPM' },
-          { sno: '2.', group: 'Oxygen', param: 'Flowmeter Type', standard: '3GF' },
-          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '2–3 Kg/cm²' },
-          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '40–50 NLPM' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Flowmeter Type', standard: 'Rotameter' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Type', standard: 'Nitrogen' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Pressure', standard: '4–6 bar' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Flow', standard: '10–15 SCFH' },
-          { sno: '4.', group: 'Air', param: 'Flowmeter Type / Pressure / Flow', standard: 'NA' },
-          { sno: '5.', group: 'Powder Feeder', param: 'Type', standard: 'Volumetric Feed' },
-          { sno: '5.', group: 'Powder Feeder', param: 'Feed Rate', standard: '20–25 gm/min' }
+          { sno: '1.', section: 'Fuel', type: 'Acetylene', pressure: '1.0–1.2 Kg/cm²', flow: '20–25 NLPM' },
+          { sno: '2.', section: 'Oxygen', type: 'O₂', pressure: '2–3 Kg/cm²', flow: '40–50 NLPM' },
+          { sno: '3.', section: 'Carrier Gas', type: 'Nitrogen', pressure: '4–6 bar', flow: '10–15 SCFH' },
+          { sno: '4.', section: 'Air', type: '—', pressure: 'NA', flow: 'NA' },
+          { sno: '5.', section: 'Powder Feeder', type: 'Volumetric Feed', pressure: '—', flow: '20–25 gm/min' }
         ]
       },
       'HVOF': {
         hasValues: false,
-        note: 'Format template only — standard values to be added.',
+        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
         rows: [
-          { sno: '1.', group: 'Fuel', param: 'Flowmeter / Regulator Type', standard: '' },
-          { sno: '1.', group: 'Fuel', param: 'Type', standard: '' },
-          { sno: '1.', group: 'Fuel', param: 'Pressure', standard: '' },
-          { sno: '1.', group: 'Fuel', param: 'Flow', standard: '' },
-          { sno: '2.', group: 'Oxygen', param: 'Flowmeter / Regulator Type', standard: '' },
-          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '' },
-          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Flowmeter Type', standard: '' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Type', standard: '' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Pressure', standard: '' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Flow', standard: '' },
-          { sno: '4.', group: 'Cooling / Air', param: 'Pressure / Flow', standard: '' },
-          { sno: '5.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
-          { sno: '6.', group: 'Spray Geometry', param: 'Barrel Length / Stand-Off Distance', standard: '' }
+          { sno: '1.', section: 'Fuel', type: '', pressure: '', flow: '' },
+          { sno: '2.', section: 'Oxygen', type: '', pressure: '', flow: '' },
+          { sno: '3.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
+          { sno: '4.', section: 'Air / Cooling', type: '', pressure: '', flow: '' },
+          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
         ]
       },
       'HVOLF': {
         hasValues: false,
-        note: 'Format template only — standard values to be added.',
+        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
         rows: [
-          { sno: '1.', group: 'Liquid Fuel', param: 'Pump / Metering Type', standard: '' },
-          { sno: '1.', group: 'Liquid Fuel', param: 'Type', standard: '' },
-          { sno: '1.', group: 'Liquid Fuel', param: 'Pressure', standard: '' },
-          { sno: '1.', group: 'Liquid Fuel', param: 'Flow', standard: '' },
-          { sno: '2.', group: 'Oxygen', param: 'Flowmeter Type', standard: '' },
-          { sno: '2.', group: 'Oxygen', param: 'Pressure', standard: '' },
-          { sno: '2.', group: 'Oxygen', param: 'Flow', standard: '' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
-          { sno: '4.', group: 'Chamber / Cooling', param: 'Chamber Pressure / Water Flow', standard: '' },
-          { sno: '5.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
-          { sno: '6.', group: 'Spray Geometry', param: 'Barrel Length / Stand-Off Distance', standard: '' }
+          { sno: '1.', section: 'Liquid Fuel', type: '', pressure: '', flow: '' },
+          { sno: '2.', section: 'Oxygen', type: '', pressure: '', flow: '' },
+          { sno: '3.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
+          { sno: '4.', section: 'Chamber / Cooling', type: '', pressure: '', flow: '' },
+          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
         ]
       },
       'Plasma Spray': {
         hasValues: false,
-        note: 'Format template only — standard values to be added.',
+        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
         rows: [
-          { sno: '1.', group: 'Primary Gas', param: 'Flowmeter / MFC Type', standard: '' },
-          { sno: '1.', group: 'Primary Gas', param: 'Type', standard: '' },
-          { sno: '1.', group: 'Primary Gas', param: 'Pressure / Flow', standard: '' },
-          { sno: '2.', group: 'Secondary Gas', param: 'Type / Flow', standard: '' },
-          { sno: '3.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
-          { sno: '4.', group: 'Electrical', param: 'Current / Voltage / Power', standard: '' },
-          { sno: '5.', group: 'Cooling', param: 'Water Pressure / Flow', standard: '' },
-          { sno: '6.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
-          { sno: '7.', group: 'Spray Geometry', param: 'Injector Type / Stand-Off Distance', standard: '' }
+          { sno: '1.', section: 'Primary Gas', type: '', pressure: '', flow: '' },
+          { sno: '2.', section: 'Secondary Gas', type: '', pressure: '', flow: '' },
+          { sno: '3.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
+          { sno: '4.', section: 'Cooling Water', type: '', pressure: '', flow: '' },
+          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
         ]
       },
       'Cold Spray': {
         hasValues: false,
-        note: 'Format template only — standard values to be added.',
+        aboveTableNote: 'Parameters depend on material critical velocity, powder to be sprayed, substrate material, and gas used.',
+        note: 'Template only — values are populated for Flame Spray (LVOF) only.',
         rows: [
-          { sno: '1.', group: 'Propellant Gas', param: 'Type', standard: '' },
-          { sno: '1.', group: 'Propellant Gas', param: 'Pressure', standard: '' },
-          { sno: '1.', group: 'Propellant Gas', param: 'Pre-Heat Temperature', standard: '' },
-          { sno: '2.', group: 'Carrier Gas', param: 'Type / Pressure / Flow', standard: '' },
-          { sno: '3.', group: 'Powder Feeder', param: 'Type / Feed Rate', standard: '' },
-          { sno: '4.', group: 'Nozzle', param: 'Type / Material / Throat', standard: '' },
-          { sno: '5.', group: 'Spray Geometry', param: 'Stand-Off Distance / Angle / Traverse', standard: '' }
+          { sno: '1.', section: 'Propellant Gas', type: '', pressure: '', flow: '' },
+          { sno: '2.', section: 'Carrier Gas', type: '', pressure: '', flow: '' },
+          { sno: '3.', section: 'Pre-Heat', type: '', pressure: '', flow: '' },
+          { sno: '4.', section: 'Nozzle', type: '', pressure: '', flow: '' },
+          { sno: '5.', section: 'Powder Feeder', type: '', pressure: '', flow: '' }
         ]
       }
     };
@@ -3595,21 +3644,25 @@ researchers: {
         const procNames = Object.keys(PROCESS_PARAMETER_SHEETS);
         const sheet = PROCESS_PARAMETER_SHEETS[activeParamProcess] || PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'];
         const rows = sheet.rows.filter(r =>
-          !q || r.group.toLowerCase().includes(q) || r.param.toLowerCase().includes(q) ||
-          r.standard.toLowerCase().includes(q)
+          !q ||
+          r.section.toLowerCase().includes(q) ||
+          r.type.toLowerCase().includes(q) ||
+          r.pressure.toLowerCase().includes(q) ||
+          r.flow.toLowerCase().includes(q)
         );
         panel.innerHTML = `
           <div class="kb-reference-panel">
             <div class="kb-ref-header">
               <div>
-                <span class="eyebrow">Spray Parameters Log · Process Selector</span>
+                <span class="eyebrow">Spray Parameters · Process Selector</span>
                 <h2>Process Parameters</h2>
-                <p>Select a thermal spray process below to view its standard parameter sheet. Values are currently populated for Flame Spray (LVOF); other processes show the blank format.</p>
+                <p>Values are populated for Flame Spray (LVOF) only; all other processes use the same table format.</p>
               </div>
             </div>
             <div class="pp-proc-bar" role="tablist">
               ${procNames.map(p => `<button type="button" class="pp-proc-btn tactile ${activeParamProcess === p ? 'active' : ''}" onclick="setParamProcess('${p}')">${p}</button>`).join('')}
             </div>
+            ${sheet.aboveTableNote ? `<div class="info-callout" style="margin-bottom:1rem; padding:0.95rem 1.15rem;"><p style="margin:0;">${sheet.aboveTableNote}</p></div>` : ''}
             <div class="pp-sheet-note">${sheet.note}</div>
             <div class="kb-table-wrap" style="margin-top:0;">
               <table class="kb-table">
@@ -3617,17 +3670,19 @@ researchers: {
                   <tr>
                     <th style="width:10%;">S.No.</th>
                     <th style="width:22%;">Section</th>
-                    <th style="width:38%;">Parameters</th>
-                    <th style="width:30%;">Standard Values</th>
+                    <th style="width:22%;">Type / Feed</th>
+                    <th style="width:23%;">Pressure</th>
+                    <th style="width:23%;">Flow / Rate</th>
                   </tr>
                 </thead>
                 <tbody>
                   ${rows.map(r => `
                     <tr>
                       <td>${r.sno}</td>
-                      <td><strong>${r.group}</strong></td>
-                      <td>${r.param}</td>
-                      <td style="font-family:var(--font-mono); font-size:0.82rem;">${r.standard || '<span style="color:var(--text-muted);">—</span>'}</td>
+                      <td><strong>${r.section}</strong></td>
+                      <td>${r.type || '—'}</td>
+                      <td style="font-family:var(--font-mono); font-size:0.82rem;">${r.pressure || '—'}</td>
+                      <td style="font-family:var(--font-mono); font-size:0.82rem;">${r.flow || '—'}</td>
                     </tr>
                   `).join('')}
                 </tbody>
@@ -5027,7 +5082,9 @@ researchers: {
       // G. Flame Spray (LVOF) Process Parameters
       if (q.includes('flame') && (q.includes('param') || q.includes('lvof') || q.includes('pressure') || q.includes('flow') || q.includes('sheet'))) {
         const sheet = PROCESS_PARAMETER_SHEETS['Flame Spray (LVOF)'];
-        const summary = sheet.rows.map(r => `${r.group} – ${r.param}: ${r.standard}`).join(' | ');
+        const summary = sheet.rows
+          .map(r => `${r.section} (${r.type || '—'}): Pressure ${r.pressure || '—'}, Flow ${r.flow || '—'}`)
+          .join(' | ');
         appendSprayGPTMsg(
           'bot',
           `Flame Spray (LVOF) standard parameters:\n${summary}`,
