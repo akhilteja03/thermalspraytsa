@@ -4426,6 +4426,9 @@ researchers: {
 
     function resetSprayGPT() {
       triggerHaptic(HAPTICS.detent);
+      spraygptSession.history = [];
+      spraygptSession.profile.preferredProcess = null;
+      saveSprayGPTMemory();
       greetSprayGPT();
     }
 
@@ -4450,7 +4453,33 @@ researchers: {
       maxHistory: 6
     };
 
-    const spraygptSession = { history: [], feedback: [] };
+    const SPRAYGPT_MEMORY_KEY = 'tsga_spraygpt_memory_v1';
+
+function loadSprayGPTMemory() {
+  try {
+    const raw = localStorage.getItem(SPRAYGPT_MEMORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return {
+      profile: { preferredProcess: parsed?.profile?.preferredProcess || null },
+      history: Array.isArray(parsed?.history) ? parsed.history.slice(-12) : [],
+      feedback: Array.isArray(parsed?.feedback) ? parsed.feedback.slice(-50) : []
+    };
+  } catch (_) {
+    return { profile: { preferredProcess: null }, history: [], feedback: [] };
+  }
+}
+
+function saveSprayGPTMemory() {
+  try {
+    localStorage.setItem(SPRAYGPT_MEMORY_KEY, JSON.stringify({
+      profile: spraygptSession.profile,
+      history: spraygptSession.history.slice(-12),
+      feedback: spraygptSession.feedback.slice(-50)
+    }));
+  } catch (_) {}
+}
+
+const spraygptSession = loadSprayGPTMemory();
 
     /* 1. Conversational & Identity Rules */
     const SPRAYGPT_SMALLTALK = [
@@ -4639,6 +4668,7 @@ researchers: {
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
       spraygptSession.history.push({ role, content: text });
+      saveSprayGPTMemory();
     }
 
     function showTypingAndReply(replyFn) {
@@ -4798,6 +4828,10 @@ researchers: {
 
       // J. Direct Technology match
       const techHits = findMentionedTechs(q);
+      if (techHits.length === 1) {
+  spraygptSession.profile.preferredProcess = techHits[0].id;
+  saveSprayGPTMemory();
+}
       if (techHits.length === 1) {
         const t = techHits[0];
         const specs = Object.entries(t.specs).slice(0, 4).map(([k, v]) => `• ${k}: ${v}`).join('\n');
