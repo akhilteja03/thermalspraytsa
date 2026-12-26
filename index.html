@@ -1299,44 +1299,12 @@
     .spraygpt-mini-btn:hover, .spraygpt-mini-btn.active {
       background: var(--steel-blue); color: #FFFFFF; border-color: var(--steel-blue);
     }
-    .spraygpt-msg.bot { white-space: normal; }
-    .sg-rich { display: flex; flex-direction: column; gap: 0.35rem; line-height: 1.5; }
-    .sg-rich p { margin: 0; }
-    .sg-rich-row { display: flex; align-items: flex-start; gap: 0.42rem; }
-    .sg-bullet-dot {
-      width: 5px; height: 5px; border-radius: 50%; margin-top: 0.48rem;
-      background: var(--copper, #C26A2D); flex-shrink: 0;
-    }
-    .sg-num {
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      color: var(--steel-blue); min-width: 1.15rem; margin-top: 0.08rem; flex-shrink: 0;
-    }
-    .sg-inline-code {
-      font-family: var(--font-mono); font-size: 0.76rem; color: var(--steel-blue);
-      background: var(--slate-100); padding: 0.05rem 0.3rem; border-radius: 4px;
-    }
-    .sg-sources-wrap { margin-top: 0.55rem; padding-top: 0.45rem; border-top: 1px solid var(--border); }
-    .sg-sources-toggle {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      background: transparent; border: none; padding: 0; cursor: pointer;
-      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
-      color: var(--steel-blue); letter-spacing: 0.02em;
-    }
-    .sg-sources-toggle:hover { text-decoration: underline; }
-    .sg-sources-box { display: none; flex-direction: column; gap: 0.35rem; margin-top: 0.4rem; }
-    .sg-sources-box.open { display: flex; }
-    .sg-source-item {
-      background: var(--slate-100); border: 1px solid var(--border); border-radius: 6px;
-      padding: 0.38rem 0.5rem; font-size: 0.7rem; line-height: 1.38; color: var(--text-muted);
-    }
-    .sg-source-title { display: block; font-weight: 700; color: var(--text-primary); margin-bottom: 0.12rem; }
-    .sg-source-snippet { display: block; }
     @media (prefers-reduced-motion: reduce) {
       .spraygpt-plume-canvas { display: none !important; }
       .spraygpt-panel, .spraygpt-msg, .spraygpt-fab { transition: none !important; animation: none !important; }
     }
   </style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+</head>
 <body>
 
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -2488,7 +2456,7 @@
       <canvas id="sgBannerCanvas" aria-hidden="true"></canvas>
       <div>
         <strong>SprayGPT</strong>
-        <small>● TSGA Technical Assistant</small>
+        <small>● TSGA Interactive Assistant</small>
       </div>
       <div style="display:flex; gap:0.4rem; align-items:center; align-self:flex-start; margin-top:-0.25rem;">
         <button type="button" style="color:#CBD5E1; font-size:0.78rem; font-family:var(--font-mono);" onclick="resetSprayGPT()" title="Reset Chat">Reset</button>
@@ -2537,14 +2505,8 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        document.getElementById('materialModal')?.classList.remove('open');
-        document.getElementById('wireModal')?.classList.remove('open');
-        document.getElementById('eventDetailModal')?.classList.remove('open');
-        const sgPanel = document.getElementById('spraygptPanel');
-        if (sgPanel?.classList.contains('open')) {
-          sgPanel.classList.remove('open');
-          document.getElementById('spraygptFab')?.setAttribute('aria-expanded', 'false');
-        }
+        document.getElementById('materialModal').classList.remove('open');
+        document.getElementById('wireModal').classList.remove('open');
       }
     });
 
@@ -4455,27 +4417,16 @@ researchers: {
       }
     };
 
-    let spraygptAbortCtrl = null;
-    let spraygptTypingTimer = null;
-
     function greetSprayGPT() {
       const box = document.getElementById('spraygptMessages');
       if (!box) return;
       box.innerHTML = '';
-      spraygptSession.history = [];
-      appendSprayGPTMsg(
-        'bot',
-        "Hello! I'm **SprayGPT**, the technical assistant for the **Thermal Spray Global Association (TSGA)**.\n\nI can help you explore thermal spray processes, powders and wires, process parameters, standards, coating defects, industry applications, and TSGA events—grounded in the TSGA website and peer-reviewed thermal spray literature and handbooks.\n\nWhat would you like to know?",
-        null,
-        'SprayGPT'
-      );
+      appendSprayGPTMsg('bot', 'Hi! Hello and welcome to Thermal Spray Global Association (TSGA). How may I help you today?');
       renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
     }
 
     function resetSprayGPT() {
       triggerHaptic(HAPTICS.detent);
-      if (spraygptAbortCtrl) { spraygptAbortCtrl.abort(); spraygptAbortCtrl = null; }
-      if (spraygptTypingTimer) { clearInterval(spraygptTypingTimer); spraygptTypingTimer = null; }
       greetSprayGPT();
     }
 
@@ -4494,10 +4445,10 @@ researchers: {
       }
     }
 
-    const SPRAYGPT_CONFIG = {
-      hybridEnabled: true,
+         const SPRAYGPT_CONFIG = {
+      hybridEnabled: false,
       endpoint: '/api/spraygpt',
-      maxHistory: 4
+      maxHistory: 6
     };
 
     const spraygptSession = { history: [], feedback: [] };
@@ -4611,303 +4562,84 @@ researchers: {
         .filter(Boolean);
     }
 
-    const SG_SUB_MAP = {
-      '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄',
-      '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉',
-      '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎',
-      'a': 'ₐ', 'e': 'ₑ', 'h': 'ₕ', 'i': 'ᵢ', 'k': 'ₖ',
-      'l': 'ₗ', 'm': 'ₘ', 'n': 'ₙ', 'o': 'ₒ', 'p': 'ₚ',
-      'r': 'ᵣ', 's': 'ₛ', 't': 'ₜ', 'u': 'ᵤ', 'v': 'ᵥ', 'x': 'ₓ'
-    };
-    const SG_SUP_MAP = {
-      '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
-      '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
-      '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾',
-      'n': 'ⁿ', 'i': 'ⁱ'
-    };
-    function sgToScript(str, map) {
-      return String(str).split('').map(ch => map[ch] || ch).join('');
-    }
-    function formatScientificText(input) {
-      return String(input || '')
-        .replace(/\$([^$]+)\$/g, (_m, expr) => expr)
-        .replace(/\\(?:text|mathrm|mathbf|mathit)\{([^{}]*)\}/g, '$1')
-        .replace(/\^\{?\\circ\}?/g, '°')
-        .replace(/\\circ/g, '°')
-        .replace(/\\mu\b/g, 'µ')
-        .replace(/\\pm\b/g, '±')
-        .replace(/\\(?:geq|ge)\b/g, '≥')
-        .replace(/\\(?:leq|le)\b/g, '≤')
-        .replace(/\\times\b/g, '×')
-        .replace(/\\approx\b/g, '≈')
-        .replace(/\\rightarrow\b|\\to\b/g, '→')
-        .replace(/\\alpha\b/g, 'α')
-        .replace(/\\beta\b/g, 'β')
-        .replace(/\\gamma\b/g, 'γ')
-        .replace(/\\delta\b/g, 'δ')
-        .replace(/\\Delta\b/g, 'Δ')
-        .replace(/\\Omega\b/g, 'Ω')
-        .replace(/\\cdot\b/g, '·')
-        .replace(/\\degree\b/g, '°')
-        .replace(/_\{([^{}]+)\}/g, (_m, s) => sgToScript(s, SG_SUB_MAP))
-        .replace(/_([0-9+\-])/g, (_m, s) => sgToScript(s, SG_SUB_MAP))
-        .replace(/\^\{([^{}]+)\}/g, (_m, s) => sgToScript(s, SG_SUP_MAP))
-        .replace(/\^([0-9+\-])/g, (_m, s) => sgToScript(s, SG_SUP_MAP))
-        .replace(/\\([%&#_{}])/g, '$1');
-    }
-
-    /* Pure-DOM safe inline bold/italic/code renderer (zero innerHTML) */
-    function sgAppendInline(parent, text) {
-      const formatted = formatScientificText(text);
-      const tokens = formatted.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
-      tokens.forEach(tok => {
-        if (!tok) return;
-        if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
-          const el = document.createElement('strong');
-          el.textContent = tok.slice(2, -2);
-          parent.appendChild(el);
-        } else if (tok.startsWith('*') && tok.endsWith('*') && tok.length > 2) {
-          const el = document.createElement('em');
-          el.textContent = tok.slice(1, -1);
-          parent.appendChild(el);
-        } else if (tok.startsWith('`') && tok.endsWith('`') && tok.length > 2) {
-          const el = document.createElement('code');
-          el.className = 'sg-inline-code';
-          el.textContent = tok.slice(1, -1);
-          parent.appendChild(el);
-        } else {
-          parent.appendChild(document.createTextNode(tok));
-        }
-      });
-    }
-
-    function sgRenderRichInto(container, text) {
-      container.textContent = '';
-      const lines = formatScientificText(text).split(/\r?\n/);
-      lines.forEach(line => {
-        const t = line.trim();
-        if (!t) return;
-        if (t.startsWith('• ') || t.startsWith('- ') || t.startsWith('* ')) {
-          const row = document.createElement('div');
-          row.className = 'sg-rich-row';
-          const dot = document.createElement('span');
-          dot.className = 'sg-bullet-dot';
-          const body = document.createElement('span');
-          sgAppendInline(body, t.slice(2));
-          row.append(dot, body);
-          container.appendChild(row);
-        } else {
-          const numMatch = t.match(/^(\d+[.)])\s+(.+)$/);
-          if (numMatch) {
-            const row = document.createElement('div');
-            row.className = 'sg-rich-row';
-            const num = document.createElement('span');
-            num.className = 'sg-num';
-            num.textContent = numMatch[1];
-            const body = document.createElement('span');
-            sgAppendInline(body, numMatch[2]);
-            row.append(num, body);
-            container.appendChild(row);
-          } else {
-            const p = document.createElement('p');
-            sgAppendInline(p, t);
-            container.appendChild(p);
-          }
-        }
-      });
-    }
-
-    function sgResolveAction(action) {
-      if (!action) return null;
-      if (typeof action.run === 'function') return action;
-      if (!action.label || !action.type) return null;
-      const run = () => {
-        if (action.type === 'navigate') navigate(action.page || 'home');
-        else if (action.type === 'tech' && action.id) openTechDetail(action.id);
-        else if (action.type === 'powder') {
-          openMaterialsTab('powder');
-          if (action.id !== undefined) openMaterialModal(action.id);
-        } else if (action.type === 'wire') {
-          openMaterialsTab('wire');
-          if (action.id !== undefined) openWireModal(action.id);
-        } else if (action.type === 'hub') {
-          if (action.hubCategory && typeof filterAndGo === 'function') {
-            filterAndGo(action.hubCategory);
-            if (action.paramProcess && typeof activeParamProcess !== 'undefined') {
-              activeParamProcess = action.paramProcess;
-              if (typeof renderKnowledgeHub === 'function') renderKnowledgeHub();
-            }
-          } else {
-            navigate('knowledge-hub');
-          }
-        } else if (action.type === 'directory' && action.dirKey) openDirectory(action.dirKey);
-        else if (action.type === 'event' && action.id) openEventModal(action.id);
-        else if (action.type === 'application') navigate('applications');
-      };
-      return { label: action.label, run };
-    }
-
-    function sgAttachAction(slot, action) {
-      const resolved = sgResolveAction(action);
-      if (!resolved) return;
-      slot.textContent = '';
-      const aBtn = document.createElement('button');
-      aBtn.type = 'button';
-      aBtn.className = 'spraygpt-action-btn tactile';
-      aBtn.textContent = resolved.label;
-      aBtn.onclick = () => { triggerHaptic(HAPTICS.select); resolved.run(); };
-      slot.appendChild(aBtn);
-    }
-
-    function sgAttachSources(slot, sources) {
-      slot.textContent = '';
-      if (!Array.isArray(sources) || !sources.length) return;
-      const wrap = document.createElement('div');
-      wrap.className = 'sg-sources-wrap';
-
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'sg-sources-toggle';
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = `▸ Cited sources (${sources.length})`;
-
-      const list = document.createElement('div');
-      list.className = 'sg-sources-box';
-
-      sources.forEach(src => {
-        const item = document.createElement('div');
-        item.className = 'sg-source-item';
-        const title = document.createElement('span');
-        title.className = 'sg-source-title';
-        const detail = src.detail || (src.page ? `p. ${src.page}` : '');
-        title.textContent = detail ? `${src.label || 'Reference'} · ${detail}` : (src.label || 'Reference');
-        const snippet = document.createElement('span');
-        snippet.className = 'sg-source-snippet';
-        snippet.textContent = formatScientificText(src.snippet || '');
-        item.append(title, snippet);
-        list.appendChild(item);
-      });
-
-      toggle.onclick = () => {
-        const open = list.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.textContent = `${open ? '▾' : '▸'} Cited sources (${sources.length})`;
-      };
-
-      wrap.append(toggle, list);
-      slot.appendChild(wrap);
-    }
-
-    function createSprayGPTBotBubble(initialText = '', sourceLabel = 'TSGA Knowledge Base') {
-      const div = document.createElement('div');
-      div.className = 'spraygpt-msg bot';
-      div.setAttribute('aria-live', 'polite');
-
-      const bodyEl = document.createElement('div');
-      bodyEl.className = 'sg-rich';
-      if (initialText) sgRenderRichInto(bodyEl, initialText);
-
-      const actionSlot = document.createElement('div');
-      const sourcesSlot = document.createElement('div');
-
-      const meta = document.createElement('div');
-      meta.className = 'spraygpt-meta';
-      const sourceSpan = document.createElement('span');
-      sourceSpan.textContent = `Source: ${sourceLabel}`;
-
-      const actions = document.createElement('div');
-      actions.className = 'spraygpt-mini-actions';
-
-      let currentText = initialText;
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'spraygpt-mini-btn';
-      copyBtn.textContent = 'Copy';
-      copyBtn.onclick = () => {
-        navigator.clipboard?.writeText(formatScientificText(currentText)).catch(() => {});
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
-      };
-
-      const upBtn = document.createElement('button');
-      upBtn.type = 'button';
-      upBtn.className = 'spraygpt-mini-btn';
-      upBtn.textContent = '👍';
-      upBtn.onclick = () => {
-        upBtn.classList.add('active');
-        spraygptSession.feedback.push({ ts: Date.now(), vote: 'up', text: currentText.slice(0, 120) });
-      };
-
-      const downBtn = document.createElement('button');
-      downBtn.type = 'button';
-      downBtn.className = 'spraygpt-mini-btn';
-      downBtn.textContent = '👎';
-      downBtn.onclick = () => {
-        downBtn.classList.add('active');
-        spraygptSession.feedback.push({ ts: Date.now(), vote: 'down', text: currentText.slice(0, 120) });
-      };
-
-      actions.append(copyBtn, upBtn, downBtn);
-      meta.append(sourceSpan, actions);
-      div.append(bodyEl, actionSlot, sourcesSlot, meta);
-
-      return {
-        div,
-        bodyEl,
-        actionSlot,
-        sourcesSlot,
-        sourceSpan,
-        setText(t) {
-          currentText = t;
-          sgRenderRichInto(bodyEl, t);
-        },
-        getText() {
-          return currentText;
-        }
-      };
-    }
-
-    function appendSprayGPTMsg(role, text, action = null, sourceLabel = 'TSGA Knowledge Base', sources = []) {
+    function appendSprayGPTMsg(role, text, action = null, sourceLabel = 'TSGA Local KB') {
       const box = document.getElementById('spraygptMessages');
       if (!box) return;
-      const safeText = formatScientificText(text);
-
-      if (role !== 'bot') {
-        const div = document.createElement('div');
-        div.className = `spraygpt-msg ${role}`;
-        div.setAttribute('aria-live', 'polite');
-        div.textContent = safeText;
-        box.appendChild(div);
-        box.scrollTop = box.scrollHeight;
-        spraygptSession.history.push({ role: 'user', content: safeText });
-        return;
-      }
-
-      const bubble = createSprayGPTBotBubble('', sourceLabel);
-      sgAttachAction(bubble.actionSlot, action);
-      sgAttachSources(bubble.sourcesSlot, sources);
-      box.appendChild(bubble.div);
+      const div = document.createElement('div');
+      div.className = `spraygpt-msg ${role}`;
+      div.setAttribute('aria-live', 'polite');
 
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReduced && safeText.length > 24) {
+      const bodySpan = document.createElement('span');
+      div.appendChild(bodySpan);
+
+      if (role === 'bot' && !prefersReduced && text.length > 24) {
         let i = 0;
-        const step = Math.max(4, Math.ceil(safeText.length / 32));
-        if (spraygptTypingTimer) clearInterval(spraygptTypingTimer);
-        spraygptTypingTimer = setInterval(() => {
-          i = Math.min(safeText.length, i + step);
-          bubble.setText(safeText.slice(0, i));
+        const step = Math.max(2, Math.ceil(text.length / 45));
+        const timer = setInterval(() => {
+          i = Math.min(text.length, i + step);
+          bodySpan.textContent = text.slice(0, i);
           box.scrollTop = box.scrollHeight;
-          if (i >= safeText.length) {
-            clearInterval(spraygptTypingTimer);
-            spraygptTypingTimer = null;
-          }
+          if (i >= text.length) clearInterval(timer);
         }, 16);
       } else {
-        bubble.setText(safeText);
+        bodySpan.textContent = text;
       }
 
+      if (action && typeof action.run === 'function') {
+        const aBtn = document.createElement('button');
+        aBtn.type = 'button';
+        aBtn.className = 'spraygpt-action-btn tactile';
+        aBtn.textContent = action.label;
+        aBtn.onclick = () => { triggerHaptic(HAPTICS.select); action.run(); };
+        div.appendChild(document.createElement('br'));
+        div.appendChild(aBtn);
+      }
+
+      if (role === 'bot') {
+        const meta = document.createElement('div');
+        meta.className = 'spraygpt-meta';
+        meta.innerHTML = `<span>Source: ${sourceLabel}</span>`;
+
+        const actions = document.createElement('div');
+        actions.className = 'spraygpt-mini-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'spraygpt-mini-btn';
+        copyBtn.textContent = 'Copy';
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(text).catch(() => {});
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
+        };
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'spraygpt-mini-btn';
+        upBtn.textContent = '👍';
+        upBtn.onclick = () => {
+          upBtn.classList.add('active');
+          spraygptSession.feedback.push({ ts: Date.now(), vote: 'up', text: text.slice(0, 120) });
+        };
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'spraygpt-mini-btn';
+        downBtn.textContent = '👎';
+        downBtn.onclick = () => {
+          downBtn.classList.add('active');
+          spraygptSession.feedback.push({ ts: Date.now(), vote: 'down', text: text.slice(0, 120) });
+        };
+
+        actions.append(copyBtn, upBtn, downBtn);
+        meta.appendChild(actions);
+        div.appendChild(meta);
+      }
+
+      box.appendChild(div);
       box.scrollTop = box.scrollHeight;
-      spraygptSession.history.push({ role: 'bot', content: safeText });
+      spraygptSession.history.push({ role, content: text });
     }
 
     function showTypingAndReply(replyFn) {
@@ -4916,13 +4648,13 @@ researchers: {
       box.querySelectorAll('.spraygpt-chips').forEach(el => el.remove());
       const typing = document.createElement('div');
       typing.className = 'spraygpt-typing';
-      for (let i = 0; i < 3; i++) typing.appendChild(document.createElement('span'));
+      typing.innerHTML = '<span></span><span></span><span></span>';
       box.appendChild(typing);
       box.scrollTop = box.scrollHeight;
       setTimeout(() => {
         typing.remove();
         replyFn();
-      }, 260);
+      }, 320);
     }
 
     function renderSprayGPTChips(chips = []) {
@@ -5190,150 +4922,14 @@ researchers: {
       renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
     }
 
-    async function sendSprayGPT(e) {
+    function sendSprayGPT(e) {
       e.preventDefault();
       const input = document.getElementById('spraygptInput');
       const prompt = (input?.value || '').trim();
       if (!prompt) return;
       input.value = '';
-
-      const box = document.getElementById('spraygptMessages');
-      if (!box) return;
-
-      const historyPayload = spraygptSession.history
-        .slice(-(SPRAYGPT_CONFIG.maxHistory || 4))
-        .map(m => ({
-          role: m.role === 'user' ? 'user' : 'assistant',
-          text: String(m.content || '').slice(0, 320)
-        }));
-
       appendSprayGPTMsg('user', prompt);
-      box.querySelectorAll('.spraygpt-chips').forEach(el => el.remove());
-
-      if (!SPRAYGPT_CONFIG.hybridEnabled) {
-        showTypingAndReply(() => respondSprayGPT(prompt));
-        return;
-      }
-
-      if (spraygptAbortCtrl) spraygptAbortCtrl.abort();
-      spraygptAbortCtrl = new AbortController();
-
-      const typing = document.createElement('div');
-      typing.className = 'spraygpt-typing';
-      for (let i = 0; i < 3; i++) typing.appendChild(document.createElement('span'));
-      box.appendChild(typing);
-      box.scrollTop = box.scrollHeight;
-
-      try {
-        const res = await fetch(SPRAYGPT_CONFIG.endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'text/event-stream'
-          },
-          body: JSON.stringify({
-            message: prompt,
-            history: historyPayload,
-            stream: true
-          }),
-          signal: spraygptAbortCtrl.signal
-        });
-
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const contentType = res.headers.get('content-type') || '';
-
-        /* Instant JSON replies (greeting or deterministic unit converter) */
-        if (contentType.includes('application/json')) {
-          const data = await res.json();
-          typing.remove();
-          appendSprayGPTMsg(
-            'bot',
-            data.reply || 'No response received.',
-            data.action || null,
-            data.sourceSummary || 'TSGA Knowledge Base',
-            data.sources || []
-          );
-          renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
-          return;
-        }
-
-        if (!res.body) throw new Error('Missing stream body');
-
-        /* Live SSE streaming: meta -> delta -> done/error */
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = '';
-        let bubble = null;
-        let streamedText = '';
-        let streamError = '';
-
-        const ensureBubble = (label = 'TSGA Knowledge Base') => {
-          if (bubble) return bubble;
-          typing.remove();
-          bubble = createSprayGPTBotBubble('', label);
-          box.appendChild(bubble.div);
-          return bubble;
-        };
-
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-
-          const events = buffer.split('\n\n');
-          buffer = events.pop() || '';
-
-          for (const block of events) {
-            let evtName = 'message';
-            const dataLines = [];
-            block.split('\n').forEach(line => {
-              if (line.startsWith('event:')) evtName = line.slice(6).trim();
-              else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
-            });
-            if (!dataLines.length) continue;
-
-            let payload = {};
-            try { payload = JSON.parse(dataLines.join('\n')); } catch (_) { continue; }
-
-            if (evtName === 'meta') {
-              const b = ensureBubble(payload.sourceSummary || 'TSGA Knowledge Base');
-              if (payload.sourceSummary) b.sourceSpan.textContent = `Source: ${payload.sourceSummary}`;
-              sgAttachAction(b.actionSlot, payload.action || null);
-              sgAttachSources(b.sourcesSlot, payload.sources || []);
-              box.scrollTop = box.scrollHeight;
-            } else if (evtName === 'delta' && payload.text) {
-              const b = ensureBubble();
-              streamedText += payload.text;
-              b.setText(streamedText);
-              box.scrollTop = box.scrollHeight;
-            } else if (evtName === 'error') {
-              streamError = payload.error || 'Unable to generate response right now.';
-            }
-          }
-        }
-
-        typing.remove();
-        if (streamedText) {
-          spraygptSession.history.push({ role: 'bot', content: formatScientificText(streamedText) });
-          renderSprayGPTChips(SPRAYGPT_MENU_CHIPS);
-        } else if (streamError) {
-          if (bubble) {
-            bubble.div.remove();
-          }
-          throw new Error(streamError);
-        } else {
-          if (bubble) {
-            bubble.div.remove();
-          }
-          throw new Error('Empty stream');
-        }
-      } catch (err) {
-        typing.remove();
-        if (err && err.name === 'AbortError') return;
-        respondSprayGPT(prompt);
-      } finally {
-        spraygptAbortCtrl = null;
-      }
+      showTypingAndReply(() => respondSprayGPT(prompt));
     }
                   /* ========================================================================
        SPRAYGPT BANNER ANIMATION v4 — Slow Walk, No Coating, Hover/Click Flee
