@@ -5647,20 +5647,6 @@ researchers: {
                 hot: Math.random() < 0.45
               });
             }
-
-            // Spawn fallout directly under the gun nozzle in falloutCanvas coordinates
-            const headOffsetTop = headCanvas.offsetTop || 0;
-            if (Math.random() < 0.55) {
-              fallout.push({
-                x: gx - 4 + (Math.random() - 0.5) * 8,
-                y: headOffsetTop + gy + 2,
-                vx: -(0.6 + Math.random() * 1.1),
-                vy: 1.4 + Math.random() * 1.6,
-                r: 1.0 + Math.random() * 1.3,
-                a: 0.82,
-                hot: Math.random() < 0.35
-              });
-            }
                     } else if (mode === 'fleeing') {
             walkPhase += dt * 15.0;
             robotX += robotFacing * dt * 135;
@@ -5718,14 +5704,6 @@ researchers: {
             if (d.a <= 0) { dust.splice(i, 1); continue; }
             hCtx.fillStyle = `rgba(203,213,225,${d.a.toFixed(2)})`;
             hCtx.beginPath(); hCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); hCtx.fill();
-          }
-
-          for (let i = fallout.length - 1; i >= 0; i--) {
-            const f = fallout[i];
-            f.x += f.vx; f.y += f.vy; f.vy += 0.05; f.a -= 0.013;
-            if (f.a <= 0 || f.y > pRect.height - 56) { fallout.splice(i, 1); continue; }
-            fCtx.fillStyle = f.hot ? `rgba(253,186,116,${f.a.toFixed(2)})` : `rgba(184,82,32,${f.a.toFixed(2)})`;
-            fCtx.beginPath(); fCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); fCtx.fill();
           }
         }
         requestAnimationFrame(frame);
