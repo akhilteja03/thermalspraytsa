@@ -430,7 +430,7 @@
       .nav-wrapper { gap: 0.5rem; min-height: 44px; }
       .brand { gap: 0.5rem; min-width: 0; flex: 1; }
       .brand-logo-img { height: 34px; max-width: 195px; width: auto; }
-      .site-header .brand-text { display: none; }
+      .site-header .brand-text { display: flex; min-width: 0; }
       .nav-actions { gap: 0.35rem; flex-shrink: 0; }
       .nav-actions .btn { display: none; }
       .mobile-toggle { display: block; flex-shrink: 0; padding: 0.35rem 0.5rem; }
@@ -2457,7 +2457,7 @@
       <canvas id="sgBannerCanvas" aria-hidden="true"></canvas>
       <div>
         <strong>SprayGPT</strong>
-        <small>● TSGA Interactive Assistant</small>
+        <small id="spraygptPdfStatus">● TSGA Interactive Assistant · PDFs: checking</small>
       </div>
       <div style="display:flex; gap:0.4rem; align-items:center; align-self:flex-start; margin-top:-0.25rem;">
         <button type="button" style="color:#CBD5E1; font-size:0.78rem; font-family:var(--font-mono);" onclick="resetSprayGPT()" title="Reset Chat">Reset</button>
@@ -4442,6 +4442,9 @@ researchers: {
         if (!spraygptInitialized) {
           spraygptInitialized = true;
           greetSprayGPT();
+        }
+        if (SPRAYGPT_PDF_STATUS === 'idle' || SPRAYGPT_PDF_STATUS === 'error') {
+          SPRAYGPT_PDF_STATUS = 'idle';
           loadSprayGPTPdfIndex();
         }
         setTimeout(() => document.getElementById('spraygptInput')?.focus(), 120);
@@ -4482,17 +4485,29 @@ function saveSprayGPTMemory() {
 
 const spraygptSession = loadSprayGPTMemory();
 let SPRAYGPT_PDF_CHUNKS = [];
-let spraygptPdfLoaded = false;
+let SPRAYGPT_PDF_STATUS = 'idle'; // 'idle' | 'loading' | 'loaded' | 'error'
 
 async function loadSprayGPTPdfIndex() {
-  if (spraygptPdfLoaded) return;
-  spraygptPdfLoaded = true;
+  if (SPRAYGPT_PDF_STATUS === 'loaded' || SPRAYGPT_PDF_STATUS === 'loading') return;
+  SPRAYGPT_PDF_STATUS = 'loading';
+  const statusEl = document.getElementById('spraygptPdfStatus');
+  if (statusEl) statusEl.textContent = '● TSGA Interactive Assistant · PDFs: checking';
+
   try {
     const res = await fetch('./data/spraygpt-pdfs.json', { cache: 'no-store' });
-    if (!res.ok) return;
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    if (Array.isArray(data)) SPRAYGPT_PDF_CHUNKS = data;
-  } catch (_) {}
+    if (Array.isArray(data) && data.length) {
+      SPRAYGPT_PDF_CHUNKS = data;
+      SPRAYGPT_PDF_STATUS = 'loaded';
+      if (statusEl) statusEl.textContent = `● TSGA Interactive Assistant · PDFs: ready (${data.length.toLocaleString()} chunks)`;
+      return;
+    }
+    throw new Error('Empty PDF index');
+  } catch (_) {
+    SPRAYGPT_PDF_STATUS = 'error';
+    if (statusEl) statusEl.textContent = '● TSGA Interactive Assistant · PDFs: not found';
+  }
 }
 
     /* 1. Conversational & Identity Rules */
@@ -4738,33 +4753,33 @@ async function loadSprayGPTPdfIndex() {
       box.scrollTop = box.scrollHeight;
     }
     function searchSprayGPTPdfs(rawQuery) {
-  if (!SPRAYGPT_PDF_CHUNKS.length) return [];
-  const stop = new Set(['the','and','for','with','what','how','why','is','are','of','in','to','on','a','an']);
-  const terms = rawQuery
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, ' ')
-    .split(/\s+/)
-    .filter(t => t.length > 2 && !stop.has(t));
-  if (!terms.length) return [];
+      if (!SPRAYGPT_PDF_CHUNKS.length) return [];
+      const stop = new Set(['the','and','for','with','what','how','why','is','are','of','in','to','on','a','an']);
+      const terms = rawQuery
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .split(/\s+/)
+        .filter(t => t.length > 2 && !stop.has(t));
+      if (!terms.length) return [];
 
-  return SPRAYGPT_PDF_CHUNKS
-    .map(chunk => {
-      const hay = `${chunk.source} ${chunk.text}`.toLowerCase();
-      let score = 0;
-      let matchedTerms = 0;
-      for (const term of terms) {
-        const count = hay.split(term).length - 1;
-        if (count > 0) {
-          matchedTerms++;
-          score += count * (term.length >= 5 ? 2 : 1);
-        }
-      }
-      return { chunk, score, matchedTerms };
-    })
-    .filter(x => x.score > 0)
-    .sort((a, b) => (b.matchedTerms - a.matchedTerms) || (b.score - a.score))
-    .slice(0, 2);
-}
+      return SPRAYGPT_PDF_CHUNKS
+        .map(chunk => {
+          const hay = `${chunk.source} ${chunk.text}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+          let score = 0;
+          let matchedTerms = 0;
+          for (const term of terms) {
+            const count = hay.split(term).length - 1;
+            if (count > 0) {
+              matchedTerms++;
+              score += count * (term.length >= 5 ? 2 : 1);
+            }
+          }
+          return { chunk, score, matchedTerms };
+        })
+        .filter(x => x.score > 0)
+        .sort((a, b) => (b.matchedTerms - a.matchedTerms) || (b.score - a.score))
+        .slice(0, 2);
+    }
 
     /* 5. Main Offline Logical Engine */
     function respondSprayGPT(rawPrompt) {
